@@ -77,12 +77,9 @@ export const ORGANIZATION_ENTITY = {
   "foundingDate": "2026",
   "description": "Privacy-first portfolio tracker for Indian investors. Track Mutual Funds and Stocks with automated CAS statement import and zero broker credentials.",
   "sameAs": [
-    "https://x.com/arthavi_app",
-    "https://twitter.com/arthavi_app",
-    "https://www.linkedin.com/company/arthavi",
-    "https://github.com/arthavi",
-    "https://www.producthunt.com/products/arthavi",
-    "https://www.instagram.com/arthavi.app"
+    "https://www.instagram.com/arthavi.app",
+    "https://www.producthunt.com/products/arthavi-2",
+    "https://chat.whatsapp.com/H6QTnlcJLSIEBS6r8UG2Mi"
   ],
   "founder": {
     "@id": STABLE_IDS.founder
@@ -101,9 +98,7 @@ export const FOUNDER_ENTITY = {
   "description": "Full Stack Engineer & Quantitative Finance enthusiast building privacy-first portfolio analytics for Indian retail investors.",
   "sameAs": [
     "https://x.com/tejas038",
-    "https://twitter.com/tejas038",
-    "https://www.linkedin.com/in/tejas038",
-    "https://github.com/tejas038"
+    "https://www.linkedin.com/in/tejas038"
   ]
 };
 
