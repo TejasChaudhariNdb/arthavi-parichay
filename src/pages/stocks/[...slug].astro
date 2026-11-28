@@ -12,13 +12,19 @@ export function getStaticPaths() {
     for (const sub of subroutes) {
       const slugPath = sub ? `${stock.slug}/${sub}` : stock.slug;
       paths.push({ params: { slug: slugPath }, props: { stockSeed: stock, activeTabProp: sub || 'overview' } });
+      // Old ticker URLs (/stocks/tcs/) are still known to Google and 404 without this.
+      if (stock.short_symbol !== stock.slug) {
+        const oldPath = sub ? `${stock.short_symbol}/${sub}` : stock.short_symbol;
+        paths.push({ params: { slug: oldPath }, props: { stockSeed: stock, redirectTo: `/stocks/${slugPath}/` } });
+      }
     }
   }
 
   return paths;
 }
 
-const { stockSeed, activeTabProp } = Astro.props;
+const { stockSeed, activeTabProp, redirectTo } = Astro.props;
+if (redirectTo) return Astro.redirect(redirectTo, 301);
 const { slug: rawSlug } = Astro.params;
 
 // Parse slug parts safely
@@ -132,8 +138,9 @@ if (activeTab === 'share-price') {
   metaDescription = `Compare ${stockName} against top ${stockSector} competitors on P/E ratio, ROE, market capitalization, margins, and dividend yields.`;
 }
 
-// Canonical URL (Self-referencing for indexability)
-const canonicalUrl = `https://arthavi.com/stocks/${stockSlug}/${activeTab !== 'overview' ? activeTab + '/' : ''}`;
+// Canonical URL: share-price folds into the overview (Google already treats them as duplicates); other tabs self-reference
+const canonicalTab = activeTab === 'overview' || activeTab === 'share-price' ? '' : activeTab + '/';
+const canonicalUrl = `https://arthavi.com/stocks/${stockSlug}/${canonicalTab}`;
 
 // Dynamic FAQ list per tab for Unique HTML Content & Schema
 let tabFaqs = [];

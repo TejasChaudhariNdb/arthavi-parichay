@@ -9,9 +9,9 @@ export const GET: APIRoute = async () => {
   const lastmodDate = getLatestTradingDate();
   const baseUrl = 'https://arthavi.com';
 
-  // All stock pages are indexed (index, follow), so include all sub-pages in the sitemap.
+  // share-price pages canonicalise to the overview, so they are left out.
   // Overview pages get priority 1.0; sub-pages get 0.8.
-  const subroutes = ['', 'share-price', 'financials', 'dividend', 'shareholding-pattern', 'peer-comparison'];
+  const subroutes = ['', 'financials', 'dividend', 'shareholding-pattern', 'peer-comparison'];
   const urlEntries: string[] = [];
 
   for (const stock of STOCK_SEED_DATA) {

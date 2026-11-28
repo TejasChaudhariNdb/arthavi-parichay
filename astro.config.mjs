@@ -46,7 +46,6 @@ export default defineConfig({
     '/terms.html': '/terms/',
     '/top-10-mutual-funds-for-sip-2026.html': '/top-10-mutual-funds-for-sip-2026/',
     '/xirr-calculator-mutual-funds.html': '/tools/xirr-calculator/',
-    '/xirr-calculator/': '/tools/xirr-calculator/',
     
     // Blog pages
     '/blog/5-reasons-stop-using-excel-portfolio-tracking.html': '/blog/5-reasons-stop-using-excel-portfolio-tracking/',
