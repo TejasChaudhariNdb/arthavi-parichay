@@ -6,8 +6,8 @@ import NextSteps from '../components/NextSteps.astro';
 const page = { dateModified: '2026-11-27' };
 
 const seo = {
-  title: "Compare Best Portfolio Trackers in India (2026) | Arthavi vs MProfit, INDmoney, Kuvera, Dezerv",
-  description: "Comprehensive 2026 comparison of Indian portfolio trackers: Arthavi vs MProfit, INDmoney, Value Research, Dezerv, Kuvera, Zerodha, and Excel. See privacy, CAS import, family tracking, and pricing compared.",
+  title: "Best Portfolio Trackers in India Compared (2026)",
+  description: "Arthavi vs MProfit, INDmoney, Value Research, Dezerv, Kuvera, Zerodha and Excel, compared on privacy, CAS import, family tracking and price.",
 };
 
 const breadcrumbs = [
@@ -121,6 +121,14 @@ const schema = JSON.stringify({
     {
       "@type": "FAQPage",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "INDmoney, Kuvera, MProfit or Fold: which should I pick to track an external mutual fund portfolio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If you only want to track funds you already hold, pick a tool that reads your CAS statement rather than your email inbox or broker login. INDmoney asks for email access to auto-track, Kuvera (part of CRED since 2024) is mainly an investing platform, and MProfit's HNI plan costs ₹18,000 + GST a year. Arthavi imports your CAMS and KFintech CAS for free with no broker login. We have not reviewed Fold, so check its current features directly."
+          }
+        },
         {
           "@type": "Question",
           "name": "Which is the best portfolio tracker for Indian investors in 2026?",
@@ -389,6 +397,13 @@ const schema = JSON.stringify({
         </h2>
         
         <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+          <div style="border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 1.25rem;">
+            <h3 style="font-size: 1.15rem; color: #FFFFFF; margin-bottom: 0.5rem;">INDmoney, Kuvera, MProfit or Fold: which should I pick to track an external mutual fund portfolio?</h3>
+            <p style="color: var(--text-muted); line-height: 1.6; margin: 0;">
+              If you only want to track funds you already hold, pick a tool that reads your CAS statement rather than your email inbox or broker login. INDmoney asks for email access to auto-track, Kuvera (part of CRED since 2024) is mainly an investing platform, and MProfit's HNI plan costs ₹18,000 + GST a year. Arthavi imports your CAMS and KFintech CAS for free with no broker login. We have not reviewed Fold, so check its current features directly.
+            </p>
+          </div>
+
           <div style="border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 1.25rem;">
             <h3 style="font-size: 1.15rem; color: #FFFFFF; margin-bottom: 0.5rem;">How does Arthavi make money if it is completely free?</h3>
             <p style="color: var(--text-muted); line-height: 1.6; margin: 0;">

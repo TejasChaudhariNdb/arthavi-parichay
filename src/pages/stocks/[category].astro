@@ -27,7 +27,7 @@ const { category } = Astro.params;
 const { catInfo } = Astro.props;
 
 const categoryTitle = catInfo?.title || 'Indian Stock Categories';
-const metaDescription = `Explore top ${catInfo?.title || 'stocks'} in India with live share prices, P/E ratio, market cap, dividend yield, and financial performance metrics on Arthavi.`;
+const metaDescription = `Top ${catInfo?.title || 'stocks'} in India with share prices, P/E ratio, market cap and dividend yield on Arthavi.`;
 
 // Filter matching stocks
 let categoryStocks = STOCK_SEED_DATA.filter(s => {

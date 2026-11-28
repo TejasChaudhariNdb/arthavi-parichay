@@ -52,6 +52,8 @@ export function getCategorizedSitemaps() {
 
         // Check if page is a redirect
         if (content.includes('Astro.redirect(')) continue;
+        // Noindexed pages (e.g. <Layout noindex ...>) must not be in the sitemap.
+        if (/<Layout\b[^>]*\snoindex\b/.test(content)) continue;
 
         let rel = path.relative(pagesDir, full).replace(/\\/g, '/');
         let urlPath = '';

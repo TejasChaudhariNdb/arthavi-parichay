@@ -23,6 +23,9 @@ interface Props {
 }
 
 const { title, description, keywords, schema, canonical = "https://arthavi.com" + Astro.url.pathname, noindex = false, breadcrumb, dateModified } = Astro.props;
+// Google cuts titles after ~60 chars and descriptions after ~160; flag new pages at build time.
+if (title.length > 60) console.warn(`[seo] title ${title.length} chars on ${Astro.url.pathname}`);
+if (description && description.length > 160) console.warn(`[seo] description ${description.length} chars on ${Astro.url.pathname}`);
 
 // Generate or assemble unified single @graph schema
 let finalSchema = '';
@@ -98,7 +101,6 @@ if (schema) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{title}</title>
     <meta name="description" content={description}>
-    {keywords && <meta name="keywords" content={keywords}>}
     
     <link rel="canonical" href={canonical}>
     <link rel="sitemap" href="/sitemap-index.xml">

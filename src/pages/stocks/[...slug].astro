@@ -114,16 +114,16 @@ const cleanStockName = stockName.length > 25 ? shortSymbol.toUpperCase() : stock
 
 let pageH1 = `${stockName} (${shortSymbol.toUpperCase()}) Share Price & Analysis`;
 let metaTitle = `${shortSymbol.toUpperCase()}: ${cleanStockName} Share Price | Arthavi`;
-let metaDescription = `Track ${stockName} (${shortSymbol.toUpperCase()}) share price, valuation metrics, P/E ratio, market cap, dividend yield, company profile, and financial performance on Arthavi.`;
+let metaDescription = `${stockName} (${shortSymbol.toUpperCase()}) share price, P/E ratio, market cap, dividend yield and financials. Track it free on Arthavi.`;
 
 if (activeTab === 'share-price') {
   pageH1 = `${stockName} Share Price Today, 52-Week Range & Price Target`;
   metaTitle = `${cleanStockName} Share Price & 52W Range | Arthavi`;
-  metaDescription = `Check live ${stockName} share price today, 52-week high/low range, price target, analyst recommendations, and technical performance indicators on Arthavi.`;
+  metaDescription = `${stockName} share price today with the 52-week high/low range, price target and analyst recommendations.`;
 } else if (activeTab === 'financials') {
   pageH1 = `${stockName} Financial Statements, P/E Ratio & ROE Valuation`;
   metaTitle = `${cleanStockName} Financials, P/E & ROE | Arthavi`;
-  metaDescription = `Comprehensive financial analysis for ${stockName} including P/E ratio, ROE, profit margins, balance sheet metrics, cash flows, and EV/EBITDA multiples.`;
+  metaDescription = `${stockName} financials: P/E ratio, ROE, profit margins, balance sheet, cash flows and EV/EBITDA.`;
 } else if (activeTab === 'dividend') {
   pageH1 = `${stockName} Dividend History, Annual Yield & Ex-Date`;
   metaTitle = `${cleanStockName} Dividend History & Yield | Arthavi`;
@@ -131,7 +131,7 @@ if (activeTab === 'share-price') {
 } else if (activeTab === 'shareholding-pattern') {
   pageH1 = `${stockName} Shareholding Pattern: Promoter & FII Holding`;
   metaTitle = `${cleanStockName} Shareholding & FII Stake | Arthavi`;
-  metaDescription = `Analyze ${stockName} ownership structure including promoter holdings, FII/DII institutional stake, cash reserves, and debt-to-equity metrics.`;
+  metaDescription = `${stockName} shareholding pattern: promoter, FII and DII stakes, plus cash reserves and debt-to-equity.`;
 } else if (activeTab === 'peer-comparison') {
   pageH1 = `${stockName} Peer Comparison & Sector Competitors`;
   metaTitle = `${cleanStockName} vs Sector Competitors | Arthavi`;
