@@ -111,7 +111,7 @@ export const STOCK_SEED_DATA: StockSeed[] = [
   { symbol: "JIOFIN.NS", slug: "jio-financial-services", short_symbol: "jiofin", name: "Jio Financial Services", sector: "Finance" },
   { symbol: "ADANIPOWER.NS", slug: "adani-power", short_symbol: "adanipower", name: "Adani Power", sector: "Energy" },
   { symbol: "IDEA.NS", slug: "vodafone-idea", short_symbol: "idea", name: "Vodafone Idea", sector: "Telecom" },
-  { symbol: "ETERNAL.NS", slug: "eternal", short_symbol: "eternal", name: "Eternal", sector: "Consumer Services" },
+  { symbol: "ETERNAL.NS", slug: "eternal", short_symbol: "eternal", name: "Eternal (formerly Zomato)", sector: "Consumer Services" },
   { symbol: "VBL.NS", slug: "varun-beverages", short_symbol: "vbl", name: "Varun Beverages", sector: "FMCG" },
   { symbol: "DMART.NS", slug: "avenue-supermarts", short_symbol: "dmart", name: "Avenue Supermarts", sector: "Consumer Discretionary" },
   { symbol: "DIXON.NS", slug: "dixon-technologies", short_symbol: "dixon", name: "Dixon Technologies", sector: "Consumer Durables" },
@@ -173,7 +173,6 @@ export const STOCK_SEED_DATA: StockSeed[] = [
   { symbol: "LTIM.NS", slug: "ltimindtree", short_symbol: "ltim", name: "LTIMindtree", sector: "Technology" },
 
   { symbol: "OFSS.NS", slug: "oracle-financial-services-software", short_symbol: "ofss", name: "Oracle Financial Services Software", sector: "Technology" },
-  { symbol: "ZOMATO.NS", slug: "zomato", short_symbol: "zomato", name: "Zomato", sector: "Consumer Services" },
   { symbol: "NYKAA.NS", slug: "nykaa", short_symbol: "nykaa", name: "FSN E-Commerce Ventures", sector: "Consumer Services" },
   { symbol: "SWIGGY.NS", slug: "swiggy", short_symbol: "swiggy", name: "Swiggy", sector: "Consumer Services" },
   { symbol: "DELHIVERY.NS", slug: "delhivery", short_symbol: "delhivery", name: "Delhivery", sector: "Services" },

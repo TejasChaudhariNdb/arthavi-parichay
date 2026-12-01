@@ -79,7 +79,8 @@ export const ORGANIZATION_ENTITY = {
   "sameAs": [
     "https://www.instagram.com/arthavi.app",
     "https://www.producthunt.com/products/arthavi-2",
-    "https://chat.whatsapp.com/H6QTnlcJLSIEBS6r8UG2Mi"
+    "https://chat.whatsapp.com/H6QTnlcJLSIEBS6r8UG2Mi",
+    "https://play.google.com/store/apps/details?id=com.arthavi.app.twa"
   ],
   "founder": {
     "@id": STABLE_IDS.founder
@@ -120,6 +121,8 @@ export const SOFTWARE_APPLICATION_ENTITY = {
   "name": "Arthavi",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Web, Android, iOS",
+  "url": "https://app.arthavi.com/",
+  "downloadUrl": "https://play.google.com/store/apps/details?id=com.arthavi.app.twa",
   "offers": {
     "@type": "Offer",
     "price": "0",

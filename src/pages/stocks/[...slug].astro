@@ -19,6 +19,13 @@ export function getStaticPaths() {
       }
     }
   }
+  // Renamed companies: old slug pages 301 to the new name.
+  for (const [oldSlug, newSlug] of Object.entries({ zomato: 'eternal' })) {
+    for (const sub of subroutes) {
+      const tail = sub ? `/${sub}` : '';
+      paths.push({ params: { slug: `${oldSlug}${tail}` }, props: { redirectTo: `/stocks/${newSlug}${tail}/` } });
+    }
+  }
 
   return paths;
 }

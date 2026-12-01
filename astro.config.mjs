@@ -50,13 +50,13 @@ export default defineConfig({
     // Blog pages
     '/blog/5-reasons-stop-using-excel-portfolio-tracking.html': '/blog/5-reasons-stop-using-excel-portfolio-tracking/',
     '/blog/best-ad-free-portfolio-tracker-india-2026.html': '/blog/best-ad-free-portfolio-tracker-india-2026/',
-    '/blog/excel-vs-portfolio-tracker.html': '/blog/excel-vs-portfolio-tracker/',
+    '/blog/excel-vs-portfolio-tracker.html': '/blog/5-reasons-stop-using-excel-portfolio-tracking/',
     '/blog/guide-cams-cas-portfolio-tracker.html': '/blog/guide-cams-cas-portfolio-tracker/',
     '/blog/how-to-download-analyze-cams-cas-statement.html': '/blog/how-to-download-analyze-cams-cas-statement/',
     '/blog/how-to-track-everything-in-3-steps.html': '/blog/how-to-track-everything-in-3-steps/',
     '/blog/how-to-track-family-portfolio-india.html': '/blog/how-to-track-family-portfolio-india/',
     '/blog/privacy-alert-why-investment-apps-shouldnt-read-emails.html': '/blog/privacy-alert-why-investment-apps-shouldnt-read-emails/',
-    '/blog/track-family-investment-portfolio.html': '/blog/track-family-investment-portfolio/',
+    '/blog/track-family-investment-portfolio.html': '/blog/how-to-track-family-portfolio-india/',
     '/blog/track-stocks-mutual-funds-one-place-safely.html': '/blog/track-stocks-mutual-funds-one-place-safely/',
     '/blog/track-zerodha-groww-portfolio-together.html': '/blog/track-zerodha-groww-portfolio-together/'
   }

@@ -50,7 +50,7 @@ const seo = {
             <p>VRO's portfolio tracker exists as a secondary feature — it was built for research, not tracking. Its limitations are significant for active portfolio management:</p>
             <ul>
                 <li><strong>Manual transaction entry:</strong> VRO's portfolio requires you to enter every SIP transaction by hand. Miss a month and your returns are inaccurate.</li>
-                <li><strong>No CAS import:</strong> VRO does not support automatic import from CAMS or KFintech. Arthavi imports your entire history from your investment statement in seconds.</li>
+                <li><strong>Different import route:</strong> VRO imports mutual funds through MF Central with OTP verification. Arthavi imports your CAMS/KFintech CAS PDF directly, plus broker tradebooks for stocks.</li>
                 <li><strong>No AI layer:</strong> VRO offers static fund data. Arthavi lets you ask your portfolio questions: <em>"Am I over-exposed to mid-caps?"</em> or <em>"What is my sectoral concentration?"</em></li>
                 <li><strong>No Portfolio Health Score:</strong> VRO rates <em>funds</em>, not your <em>portfolio</em> as a whole. Arthavi combines your holdings into a single 0–100 health score with diversification and risk subscores.</li>
                 <li><strong>Desktop-primary UX:</strong> VRO's interface is designed for desktop research. Arthavi is mobile-first with biometric lock, Privacy Mode, and haptic-enabled Smart Insights.</li>
@@ -71,7 +71,7 @@ const seo = {
                         <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
                             <td style="padding:0.8rem 1rem; color:var(--text-body);">Import from investment statement (CAS)</td>
                             <td style="padding:0.8rem 1rem; color:#34d399;">✅ Automatic — all transactions</td>
-                            <td style="padding:0.8rem 1rem; color:var(--text-muted);">❌ Manual entry only</td>
+                            <td style="padding:0.8rem 1rem; color:var(--text-muted);">Via MF Central (OTP)</td>
                         </tr>
                         <tr style="border-bottom:1px solid rgba(255,255,255,0.05); background:rgba(255,255,255,0.02);">
                             <td style="padding:0.8rem 1rem; color:var(--text-body);">True XIRR (per-transaction)</td>
@@ -152,7 +152,7 @@ const seo = {
             <div class="faq-grid" style="margin:2rem 0;">
                 <div class="faq-item" style="margin-bottom:1.25rem;">
                     <h3 style="font-size:1.05rem; color:var(--text-head); margin-bottom:0.4rem;">Is Value Research good for portfolio tracking?</h3>
-                    <p class="text-sm">VRO is excellent for fund research and ratings. Its portfolio tracking feature is basic — requiring manual entry with no CAS import, no XIRR from actual cash flows, and no AI analytics. Arthavi is specifically built for tracking performance after you've invested.</p>
+                    <p class="text-sm">VRO is excellent for fund research and ratings. Its portfolio manager imports mutual funds through MF Central, but has no AI analytics or multi-asset family view like Arthavi's. Arthavi is specifically built for tracking performance after you've invested.</p>
                 </div>
                 <div class="faq-item" style="margin-bottom:1.25rem;">
                     <h3 style="font-size:1.05rem; color:var(--text-head); margin-bottom:0.4rem;">What is the difference between Arthavi and Value Research?</h3>
@@ -168,7 +168,7 @@ const seo = {
                 </div>
                 <div class="faq-item" style="margin-bottom:1.25rem;">
                     <h3 style="font-size:1.05rem; color:var(--text-head); margin-bottom:0.4rem;">Does Value Research calculate XIRR?</h3>
-                    <p class="text-sm">VRO's portfolio tracker returns are based on manually entered transactions and may not compute full cash-flow XIRR. Arthavi computes the correct XIRR automatically from your CAS — the authoritative record from CAMS or KFintech.</p>
+                    <p class="text-sm">VRO's portfolio manager is built around fund research rather than family-wide cash-flow analysis. Arthavi computes the correct XIRR automatically from your CAS — the authoritative record from CAMS or KFintech.</p>
                 </div>
             </div>
 

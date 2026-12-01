@@ -15,7 +15,7 @@ import Layout from '../layouts/Layout.astro';
       {
         "@type": "FAQPage",
         "mainEntity": [
-          { "@type": "Question", "name": "What are the income tax slabs for FY 2025-26 new regime?", "acceptedAnswer": { "@type": "Answer", "text": "New regime slabs for FY 2025-26: ₹0–3 lakh = 0%, ₹3–7 lakh = 5%, ₹7–10 lakh = 10%, ₹10–12 lakh = 15%, ₹12–15 lakh = 20%, above ₹15 lakh = 30%. Standard deduction of ₹75,000 is available. Tax rebate under Section 87A for income up to ₹7 lakh = zero tax payable." } },
+          { "@type": "Question", "name": "What are the income tax slabs for FY 2025-26 new regime?", "acceptedAnswer": { "@type": "Answer", "text": "New regime slabs for FY 2025-26 (Budget 2025): ₹0–4 lakh = 0%, ₹4–8 lakh = 5%, ₹8–12 lakh = 10%, ₹12–16 lakh = 15%, ₹16–20 lakh = 20%, ₹20–24 lakh = 25%, above ₹24 lakh = 30%. Standard deduction of ₹75,000 is available for salaried taxpayers. Section 87A rebate makes taxable income up to ₹12 lakh tax-free." } },
           { "@type": "Question", "name": "Which is better — old regime or new regime?", "acceptedAnswer": { "@type": "Answer", "text": "The new regime is better if your total deductions (80C + HRA + home loan interest + NPS + other) are less than approximately ₹3.75 lakh. The old regime is better if you have high deductions — e.g., home loan interest (up to ₹2 lakh under Section 24b), HRA, 80C investments up to ₹1.5 lakh, and NPS under 80CCD(1B) up to ₹50,000." } },
           { "@type": "Question", "name": "What is the standard deduction for FY 2025-26?", "acceptedAnswer": { "@type": "Answer", "text": "Standard deduction for salaried employees is ₹75,000 under the new tax regime (Budget 2024 enhanced from ₹50,000) and ₹50,000 under the old regime for FY 2025-26." } }
         ]
@@ -34,17 +34,18 @@ import Layout from '../layouts/Layout.astro';
             <span class="calc-badge">🧾 Tax Calculator</span>
             <h1>Income Tax Calculator<br><span style="font-size:0.65em;color:#a5b4fc">FY 2025-26 (AY 2026-27)</span></h1>
             <p class="calc-hero-desc">
-              Compare your tax liability under the <strong>old regime</strong> (with deductions like 80C, HRA) and the <strong>new regime</strong> (lower slabs, standard deduction ₹75,000). Updated for Budget 2025 — zero tax up to ₹7 lakh income under new regime.
+              Compare your tax liability under the <strong>old regime</strong> (with deductions like 80C, HRA) and the <strong>new regime</strong> (lower slabs, standard deduction ₹75,000). Updated for Budget 2025 — zero tax on taxable income up to ₹12 lakh under the new regime (₹12.75 lakh salary).
             </p>
             <div class="tax-slabs-quick">
               <div class="slab-col">
                 <p class="slab-title" style="color:#f59e0b">New Regime (FY 25-26)</p>
-                <div class="slab-row"><span>₹0 – 3L</span><span>0%</span></div>
-                <div class="slab-row"><span>₹3L – 7L</span><span>5%</span></div>
-                <div class="slab-row"><span>₹7L – 10L</span><span>10%</span></div>
-                <div class="slab-row"><span>₹10L – 12L</span><span>15%</span></div>
-                <div class="slab-row"><span>₹12L – 15L</span><span>20%</span></div>
-                <div class="slab-row"><span>Above ₹15L</span><span>30%</span></div>
+                <div class="slab-row"><span>₹0 – 4L</span><span>0%</span></div>
+                <div class="slab-row"><span>₹4L – 8L</span><span>5%</span></div>
+                <div class="slab-row"><span>₹8L – 12L</span><span>10%</span></div>
+                <div class="slab-row"><span>₹12L – 16L</span><span>15%</span></div>
+                <div class="slab-row"><span>₹16L – 20L</span><span>20%</span></div>
+                <div class="slab-row"><span>₹20L – 24L</span><span>25%</span></div>
+                <div class="slab-row"><span>Above ₹24L</span><span>30%</span></div>
               </div>
               <div class="slab-col">
                 <p class="slab-title" style="color:#a5b4fc">Old Regime</p>
@@ -128,11 +129,11 @@ import Layout from '../layouts/Layout.astro';
         <div class="faq-list">
           <div class="faq-item" onclick="this.classList.toggle('open')">
             <div class="faq-q">What are the income tax slabs for FY 2025-26 under the new regime? <span class="faq-icon">+</span></div>
-            <div class="faq-a">New regime slabs: ₹0–3L = 0%, ₹3–7L = 5%, ₹7–10L = 10%, ₹10–12L = 15%, ₹12–15L = 20%, above ₹15L = 30%. Standard deduction ₹75,000 is available. Section 87A rebate makes income up to ₹7 lakh tax-free after deduction.</div>
+            <div class="faq-a">New regime slabs: ₹0–4L = 0%, ₹4–8L = 5%, ₹8–12L = 10%, ₹12–16L = 15%, ₹16–20L = 20%, ₹20–24L = 25%, above ₹24L = 30%. Standard deduction ₹75,000 is available. Section 87A rebate makes taxable income up to ₹12 lakh tax-free.</div>
           </div>
           <div class="faq-item" onclick="this.classList.toggle('open')">
             <div class="faq-q">Which regime is better for ₹12 lakh salary? <span class="faq-icon">+</span></div>
-            <div class="faq-a">For ₹12 lakh salary with maximum 80C (₹1.5L), standard deduction (₹50K old / ₹75K new), and NPS (₹50K): New regime tax ≈ ₹83,200 vs Old regime ≈ ₹1,12,500. New regime saves ≈ ₹29,300. However if you also have HRA exemption or home loan interest, old regime may win.</div>
+            <div class="faq-a">For ₹12 lakh salary with maximum 80C (₹1.5L), standard deduction (₹50K old / ₹75K new), and NPS (₹50K): New regime tax = ₹0 (taxable ₹11.25 lakh is covered by the Section 87A rebate) vs Old regime ≈ ₹1,06,600 including cess. The new regime wins clearly at this salary.</div>
           </div>
           <div class="faq-item" onclick="this.classList.toggle('open')">
             <div class="faq-q">What is surcharge on income tax? <span class="faq-icon">+</span></div>
@@ -144,7 +145,7 @@ import Layout from '../layouts/Layout.astro';
           </div>
           <div class="faq-item" onclick="this.classList.toggle('open')">
             <div class="faq-q">What is Section 87A rebate? <span class="faq-icon">+</span></div>
-            <div class="faq-a">Section 87A provides a tax rebate making income up to ₹7 lakh effectively zero-tax under the new regime (after ₹75,000 standard deduction). So taxable income ≤ ₹7 lakh = ₹0 tax under new regime. Under old regime, rebate is available for income up to ₹5 lakh (rebate = ₹12,500).</div>
+            <div class="faq-a">Section 87A provides a rebate of up to ₹60,000, making taxable income up to ₹12 lakh zero-tax under the new regime (₹12.75 lakh salary after the ₹75,000 standard deduction). Just above ₹12 lakh, marginal relief caps tax at the income above ₹12 lakh. Under old regime, rebate is available for income up to ₹5 lakh (rebate = ₹12,500).</div>
           </div>
         </div>
       </div>
@@ -181,7 +182,7 @@ function calcNewRegimeTax(income) {
   // Standard deduction: 75,000
   const taxable = Math.max(0, income - 75000);
   let tax = 0;
-  const slabs = [[300000,0],[700000,0.05],[1000000,0.10],[1200000,0.15],[1500000,0.20],[Infinity,0.30]];
+  const slabs = [[400000,0],[800000,0.05],[1200000,0.10],[1600000,0.15],[2000000,0.20],[2400000,0.25],[Infinity,0.30]];
   let prev = 0;
   for (const [limit, rate] of slabs) {
     if (taxable <= prev) break;
@@ -189,8 +190,9 @@ function calcNewRegimeTax(income) {
     prev = limit;
     if (limit === Infinity) break;
   }
-  // Rebate 87A: if taxable income <= 7L, tax = 0
-  if (taxable <= 700000) tax = 0;
+  // Rebate 87A (Budget 2025): zero tax up to 12L taxable, marginal relief just above
+  if (taxable <= 1200000) tax = 0;
+  else tax = Math.min(tax, taxable - 1200000);
   // Surcharge
   let surcharge = 0;
   if (income > 5000000 && income <= 10000000) surcharge = tax * 0.10;
