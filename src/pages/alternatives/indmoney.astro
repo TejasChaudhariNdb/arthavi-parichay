@@ -60,6 +60,22 @@ const schema = JSON.stringify({
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "INDmoney, Kuvera, MProfit or Fold: which should I pick to track an external mutual fund portfolio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If you only want to track funds you already hold, pick a tool that reads your CAS statement rather than your email inbox or broker login. INDmoney asks for email access to auto-track, Kuvera (part of CRED since 2024) is mainly an investing platform, and MProfit's HNI plan costs ₹18,000 + GST a year. Arthavi imports your CAMS and KFintech CAS for free with no broker login. We have not reviewed Fold, so check its current features directly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there an app that reads my CAS and does a portfolio health check, not just XIRR?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Arthavi reads your CAMS or KFintech CAS PDF and, besides XIRR, gives a Portfolio Health Score (0–100) based on your equity/debt balance, fund house concentration and expense ratios. It flags when more than 35% of your mutual fund money sits with one AMC, shows fund overlap, and calculates capital gains. No broker login is needed."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "What is the best INDmoney alternative that doesn't read your emails?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -236,6 +252,12 @@ const schema = JSON.stringify({
 
     <section id="faq" style="margin-top: 4rem;">
       <h2>Frequently Asked Questions</h2>
+
+      <h3>INDmoney, Kuvera, MProfit or Fold: which should I pick to track an external mutual fund portfolio?</h3>
+      <p>If you only want to track funds you already hold, pick a tool that reads your CAS statement rather than your email inbox or broker login. INDmoney asks for email access to auto-track, Kuvera (part of CRED since 2024) is mainly an investing platform, and MProfit's HNI plan costs ₹18,000 + GST a year. Arthavi imports your CAMS and KFintech CAS for free with no broker login. We have not reviewed Fold, so check its current features directly.</p>
+
+      <h3>Is there an app that reads my CAS and does a portfolio health check, not just XIRR?</h3>
+      <p>Yes. Arthavi reads your CAMS or KFintech CAS PDF and, besides XIRR, gives a Portfolio Health Score (0–100) based on your equity/debt balance, fund house concentration and expense ratios. It flags when more than 35% of your mutual fund money sits with one AMC, shows fund overlap, and calculates capital gains. No broker login is needed.</p>
 
       <h3>What is the best INDmoney alternative that doesn't read your emails?</h3>
       <p>Arthavi is the best privacy-first INDmoney alternative. Unlike INDmoney which requests full Gmail read access to scrape investment emails, Arthavi imports your portfolio through direct CAS PDF upload — no email access, no broker passwords, and no data selling to lenders or insurance companies.</p>

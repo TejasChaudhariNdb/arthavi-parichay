@@ -29,6 +29,8 @@ if (description && description.length > 160) console.warn(`[seo] description ${d
 
 // Generate or assemble unified single @graph schema
 let finalSchema = '';
+// Visible "Last updated" for blog posts and guides, taken from the page's own Article dates (never invented).
+let shownDate: string | undefined = dateModified;
 
 if (schema) {
   try {
@@ -73,6 +75,11 @@ if (schema) {
       else nodes.push({ "@type": "WebPage", "@id": `${canonical}#webpage`, "url": canonical, "name": title, "description": description, "dateModified": dateModified });
     }
 
+    if (!shownDate) {
+      const art = nodes.find((n: any) => ['Article', 'BlogPosting', 'TechArticle', 'NewsArticle'].includes(n['@type']) && (n.dateModified || n.datePublished));
+      shownDate = art?.dateModified || art?.datePublished;
+    }
+
     finalSchema = JSON.stringify({
       "@context": "https://schema.org",
       "@graph": nodes
@@ -93,6 +100,7 @@ if (schema) {
     breadcrumbs: breadcrumb?.items
   });
 }
+const showUpdated = !!shownDate && /^\d{4}-\d{2}-\d{2}/.test(shownDate) && /^\/(blog|guides)\/.+/.test(Astro.url.pathname);
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -195,6 +203,11 @@ if (schema) {
 <body>
     <Header />
     <slot />
+    {showUpdated && (
+        <p class="container" style="color: var(--text-muted); font-size: 0.85rem; margin-top: 2rem; margin-bottom: 1rem;">
+            Last updated: <time datetime={shownDate!.slice(0, 10)}>{new Date(shownDate!.slice(0, 10)).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</time>
+        </p>
+    )}
     <Footer />
     <FloatingBottomBar />
     
