@@ -1,0 +1,9 @@
+---
+// App URLs typed or bookmarked on the marketing domain.
+export function getStaticPaths() {
+  return [undefined, 'mutual-funds', 'stocks', 'deposits', 'fixed-income', 'gold', 'insurance', 'nps', 'pms-aif', 'real-estate']
+    .map(sub => ({ params: { sub } }));
+}
+const { sub } = Astro.params;
+return Astro.redirect(`https://app.arthavi.com/holdings${sub ? `/${sub}` : ''}`, 301);
+---

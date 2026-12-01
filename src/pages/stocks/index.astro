@@ -198,10 +198,7 @@ const schemaGraph = JSON.stringify({
         ))}
       </div>
 
-      <div id="no-results" class="no-results hidden glass-panel text-center">
-        <h3>No matching stocks found</h3>
-        <p>Try searching for another ticker or clear the sector filter.</p>
-      </div>
+      <div id="no-results" class="no-results hidden glass-panel text-center"></div>
     </div>
 
     <!-- Comprehensive SEO & Educational Content Section -->
@@ -530,6 +527,7 @@ const schemaGraph = JSON.stringify({
     if (noResults) {
       if (visibleCount === 0) {
         noResults.classList.remove('hidden');
+        noResults.innerHTML = '<h3>No matching stocks found</h3><p>Try searching for another ticker or clear the sector filter.</p>';
       } else {
         noResults.classList.add('hidden');
       }

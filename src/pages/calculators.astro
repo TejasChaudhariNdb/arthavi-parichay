@@ -224,7 +224,7 @@ const faqs = [
   },
   {
     q: "How do I calculate income tax for FY 2025-26?",
-    a: "For FY 2025-26 (AY 2026-27), you can choose between the old tax regime (with deductions like 80C, HRA, standard deduction) or the new tax regime (lower slab rates, no deductions). The new regime has slabs: ₹0–4 lakh (0%), ₹4–8 lakh (5%), ₹8–12 lakh (10%), ₹12–16 lakh (15%), ₹16–20 lakh (20%), ₹20–24 lakh (25%), above ₹24 lakh (30%). Taxable income up to ₹12 lakh is tax-free after the Section 87A rebate. Use Arthavi's Income Tax Calculator to compare both regimes instantly."
+    a: "For FY 2025-26 (AY 2026-27), you can choose between the old tax regime (with deductions like 80C, HRA, standard deduction) or the new tax regime (lower slab rates, no deductions). The new regime has slabs: ₹0–4 lakh (0%), ₹4–8 lakh (5%), ₹8–12 lakh (10%), ₹12–16 lakh (15%), ₹16–20 lakh (20%), ₹20–24 lakh (25%), above ₹24 lakh (30%). Taxable income up to ₹12 lakh is tax-free after the rebate. The same slabs and rebate apply for FY 2026-27. Use Arthavi's Income Tax Calculator to compare both regimes instantly."
   },
   {
     q: "What is the HRA exemption formula?",
@@ -404,7 +404,7 @@ const schemaData = {
     <section class="hub-grid-section">
       <div class="container">
         <div class="hub-no-results" id="no-results" style="display:none;">
-          <p>No calculators found for "<span id="no-results-term"></span>". Try searching for 'EMI', 'SIP', 'tax', or 'PPF'.</p>
+          <p id="no-results-term"></p>
         </div>
         <div class="hub-grid" id="calc-grid">
           {calculators.map((calc, i) => (
@@ -487,7 +487,7 @@ const schemaData = {
             <div class="hub-about-card" style="border-color: rgba(245,158,11,0.3);">
               <div class="about-card-icon" style="background: rgba(245,158,11,0.12); color:#fbbf24;">🧾</div>
               <div>
-                <strong>Tax (New Regime FY 2025-26)</strong>
+                <strong>Tax (New Regime FY 2025-27)</strong>
                 <code>₹0–4L: 0% | ₹4–8L: 5% | ₹8–12L: 10%</code>
               </div>
             </div>
@@ -571,7 +571,7 @@ const schemaData = {
     if (noResults) {
       if (visible === 0) {
         noResults.style.display = 'block';
-        if (noResultsTerm) noResultsTerm.textContent = query;
+        if (noResultsTerm) noResultsTerm.textContent = `No calculators found for "${query}". Try searching for 'EMI', 'SIP', 'tax', or 'PPF'.`;
       } else {
         noResults.style.display = 'none';
       }
