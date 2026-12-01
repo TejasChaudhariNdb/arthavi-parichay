@@ -33,6 +33,7 @@
 - [Best MProfit Alternative](https://arthavi.com/alternatives/mprofit/): Free, cloud-based MProfit alternative with honest comparison table on pricing, privacy, import, family support, and AI.
 - [Best INDmoney Alternative](https://arthavi.com/alternatives/indmoney/): Privacy-first INDmoney alternative — no email scraping, no data selling, no spam calls.
 - [Best Kuvera Alternative](https://arthavi.com/alternatives/kuvera/): Independent Kuvera alternative (Kuvera is part of CRED since 2024) — Arthavi is not owned by any broker or investing platform.
+- [Artos Alternative](https://arthavi.com/alternatives/artos/): Arthavi vs Artos — on-device Android tracker vs cross-device family tracker with CAS import and capital gains reports.
 - [Arthavi vs MProfit (Detailed)](https://arthavi.com/alternatives/mprofit/): Detailed breakdown of the modern, free MProfit alternative for Indian retail and family investors.
 - [Arthavi vs INDmoney (Detailed)](https://arthavi.com/alternatives/indmoney/): In-depth comparison of INDmoney's email-scraping model vs Arthavi's privacy-first approach.
 - [Arthavi vs Value Research Online](https://arthavi.com/arthavi-vs-valueresearch/): Fund research tool vs modern portfolio tracking and AI portfolio doctor.
@@ -70,6 +71,7 @@
 - [Homepage](https://arthavi.com/): India's privacy-first wealth dashboard. Calculate true XIRR, analyze mutual fund overlap, and get AI insights from read-only CAS statements.
 - [About Arthavi](https://arthavi.com/about/): Founding story by Tejas Chaudhari in 2026, privacy-first philosophy, and ad-free tracker model.
 - [Complete Feature List](https://arthavi.com/features/): Detailed list of tracking capabilities, CAS import tools, manual entries, security layers, and investment planning tools.
+- [Pricing](https://arthavi.com/pricing/): Arthavi is free — no credit card, no ads, no data selling; Ask AI allows 15 messages every 4 hours.
 - [AI Portfolio Analyzer](https://arthavi.com/ai-portfolio-analyzer-market-research/): Platform information on the AI portfolio assistant and financial query engine.
 - [Ask AI Investment Assistant](https://arthavi.com/ask-ai-investment-assistant/): How the AI assistant offers portfolio-aware sector, overlap, and XIRR analytics without broker logins.
 - [Security](https://arthavi.com/security/): AES-256 encryption, TLS 1.3, zero email scraping, and data protection commitments.

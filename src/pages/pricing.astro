@@ -1,0 +1,111 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const lastUpdated = '2026-12-01';
+const seo = {
+  title: "Arthavi Pricing: Free Portfolio Tracker, No Ads (2026)",
+  description: "Is Arthavi free? Yes. Portfolio tracking, CAS import, family profiles, capital gains reports and Ask AI are free, with no ads and no data selling.",
+};
+
+const included = [
+  ["Mutual funds", "CAMS/KFintech CAS PDF import with full transaction history"],
+  ["Stocks", "NSE/BSE tracking, broker tradebook CSV/Excel import or manual trades"],
+  ["Other assets", "NPS, PMS & AIF, SIF, FDs, PPF/EPF, bonds, gold & SGBs, real estate, insurance & ULIPs"],
+  ["Family", "Profiles for each family member and HUF, plus a combined family view"],
+  ["Analytics", "Cash-flow XIRR, Nifty 50 / Nifty 500 benchmark, overlap and sector exposure"],
+  ["Tax", "FIFO capital gains report (LTCG/STCG) with Section 112A grandfathering"],
+  ["Ask AI", "Questions about your own holdings, up to 15 messages every 4 hours"],
+  ["Apps", "Web app on any device and Android app on Google Play"],
+];
+
+const faqs = [
+  { q: "Is Arthavi free?", a: "Yes. Every feature Arthavi has today is free: portfolio tracking, CAS and tradebook import, family profiles, XIRR and benchmark analytics, capital gains reports and Ask AI. There is no credit card, no trial period and no ads." },
+  { q: "How does Arthavi make money?", a: "It does not sell or share your data, show ads, or earn commission from funds or loans. In future Arthavi may add optional paid features for advanced analysis; the core portfolio tracking will stay free." },
+  { q: "Are there any limits on the free plan?", a: "Ask AI allows up to 15 messages every 4 hours per account to keep it free for everyone. Portfolio tracking, imports and reports have no paid tier." },
+  { q: "Does Arthavi charge for family profiles?", a: "No. You can add profiles for your spouse, parents, children and HUF and see a combined family view at no cost." },
+];
+
+const schema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://arthavi.com/pricing/#webpage",
+      "url": "https://arthavi.com/pricing/",
+      "name": seo.title,
+      "description": seo.description,
+      "dateModified": lastUpdated,
+      "about": { "@id": "https://arthavi.com/#software" },
+      "publisher": { "@id": "https://arthavi.com/#organization" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }))
+    }
+  ]
+});
+---
+<Layout
+  title={seo.title}
+  description={seo.description}
+  keywords="arthavi pricing, is arthavi free, free portfolio tracker india, arthavi cost, free mutual fund tracker"
+  schema={schema}
+  breadcrumb={{
+    items: [
+      { name: "Home", url: "https://arthavi.com/" },
+      { name: "Pricing", url: "https://arthavi.com/pricing/" }
+    ]
+  }}
+>
+
+<main class="container">
+  <section class="page-header fade-in" style="text-align: center; padding: 4rem 0 1.5rem; margin-top: 31px;">
+    <p style="font-size: 0.82rem; color: #10B981; font-weight: 600; margin-bottom: 0.5rem; display: inline-flex; gap: 0.4rem; background: rgba(16, 185, 129, 0.1); padding: 0.25rem 0.75rem; border-radius: 999px; border: 1px solid rgba(16, 185, 129, 0.2);">
+      Last updated: {lastUpdated}
+    </p>
+    <h1>Arthavi Pricing</h1>
+  </section>
+
+  <div class="aeo-answer-block fade-in" style="max-width: 780px; margin: 0 auto 3rem; padding: 1.5rem; border-radius: 16px; background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.2);">
+    <p style="margin: 0; font-size: 1.05rem; line-height: 1.7; color: var(--text-body);">
+      <strong style="color: var(--text-head);">Arthavi is free: ₹0, no credit card, no trial, no ads.</strong>
+      Every feature available today, from CAS import to family profiles, capital gains reports and Ask AI, is included. Arthavi never sells your data or earns commission on products.
+    </p>
+  </div>
+
+  <article class="prose fade-in delay-100" style="max-width: 900px; margin: 0 auto;">
+    <h2>What the free plan includes</h2>
+    <div class="compare-table-wrap" style="margin: 2rem 0;">
+      <table class="compare-table">
+        <thead><tr><th>Area</th><th class="col-arthavi">Included free</th></tr></thead>
+        <tbody>
+          {included.map(([k, v]) => (<tr><td><strong>{k}</strong></td><td class="col-arthavi">{v}</td></tr>))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>How Arthavi compares on price</h2>
+    <p>MProfit's family plans cost about ₹18,000 + GST a year, and wealth managers such as Dezerv charge a percentage of assets. Arthavi's tracking is free. See the <a href="/compare/">comparison hub</a> for details.</p>
+
+    <div style="text-align: center; margin: 3rem 0;">
+      <a href="https://app.arthavi.com/register" class="btn btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem;">Start Free</a>
+      <a href="https://app.arthavi.com/demo" class="btn btn-demo" style="padding: 1rem 2.5rem; font-size: 1.1rem; margin-left: 0.75rem;">Try Demo — No Signup</a>
+    </div>
+
+    <section id="faq" style="margin-top: 4rem;">
+      <h2>Frequently Asked Questions</h2>
+      {faqs.map(f => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+    </section>
+
+    <nav style="margin-top: 3rem; padding: 1.5rem; border-radius: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);">
+      <ul style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; padding: 0;">
+        <li><a href="/features/">All Features</a></li>
+        <li><a href="/privacy-model/">Privacy Model</a></li>
+        <li><a href="/family-portfolio-tracker/">Family Portfolio Tracker</a></li>
+        <li><a href="/compare/">Compare Trackers</a></li>
+      </ul>
+    </nav>
+  </article>
+</main>
+
+</Layout>

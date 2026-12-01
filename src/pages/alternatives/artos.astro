@@ -1,0 +1,157 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const lastUpdated = '2026-12-01';
+const seo = {
+  title: "Artos Alternative: Arthavi vs Artos Compared (2026)",
+  description: "Arthavi vs Artos: on-device Android tracking vs a cross-device family tracker with CAS import, capital gains reports and Ask AI. Honest comparison.",
+};
+
+const faqs = [
+  {
+    q: "What is the difference between Arthavi and Artos?",
+    a: "Artos is an Android app that keeps all portfolio data on your phone with no login, and also tracks expenses, loans, US stocks and crypto. Arthavi is a free web and Android tracker with an account, so your portfolio is available on any device, and it adds family profiles, CAMS/KFintech CAS PDF import, broker tradebook import, capital gains reports and an AI portfolio assistant."
+  },
+  {
+    q: "Is Artos more private than Arthavi?",
+    a: "Artos stores data only on your device (with optional Google Drive backup), so nothing sits on its servers. Arthavi stores your holdings in an encrypted cloud database so you can use it from any device and share a family view. Neither app asks for your broker password or reads your email."
+  },
+  {
+    q: "Can I use Arthavi on iPhone?",
+    a: "Yes. Arthavi runs in any browser, including Safari on iPhone and iPad, and can be added to the home screen. On Android it is also on the Google Play Store."
+  },
+  {
+    q: "Is Arthavi free like Artos?",
+    a: "Yes. Arthavi's portfolio tracking, CAS import, family profiles and reports are free with no ads. Artos is free with in-app purchases for some features."
+  }
+];
+
+const schema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://arthavi.com/alternatives/artos/#webpage",
+      "url": "https://arthavi.com/alternatives/artos/",
+      "name": seo.title,
+      "description": seo.description,
+      "dateModified": lastUpdated,
+      "publisher": { "@id": "https://arthavi.com/#organization" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }))
+    }
+  ]
+});
+---
+<Layout
+  title={seo.title}
+  description={seo.description}
+  keywords="artos alternative, arthavi vs artos, artos investment tracker, artos ios, privacy portfolio tracker india, family portfolio tracker"
+  schema={schema}
+  breadcrumb={{
+    items: [
+      { name: "Home", url: "https://arthavi.com/" },
+      { name: "Alternatives", url: "https://arthavi.com/compare/" },
+      { name: "Artos Alternative", url: "https://arthavi.com/alternatives/artos/" }
+    ]
+  }}
+>
+
+<main class="container">
+  <section class="page-header fade-in" style="text-align: center; padding: 4rem 0 1.5rem; margin-top: 31px;">
+    <p style="font-size: 0.82rem; color: #10B981; font-weight: 600; margin-bottom: 0.5rem; display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(16, 185, 129, 0.1); padding: 0.25rem 0.75rem; border-radius: 999px; border: 1px solid rgba(16, 185, 129, 0.2);">
+      <span>✓</span> Last verified: {lastUpdated} (Artos Google Play listing)
+    </p>
+    <h1>Arthavi vs Artos — Which Privacy-First Tracker Fits You? (2026)</h1>
+  </section>
+
+  <div class="aeo-answer-block fade-in" style="max-width: 780px; margin: 0 auto 3rem; padding: 1.5rem; border-radius: 16px; background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.2);">
+    <p style="margin: 0; font-size: 1.05rem; line-height: 1.7; color: var(--text-body);">
+      <strong style="color: var(--text-head);">Artos keeps everything on one Android phone with no login; Arthavi gives you the same portfolio on any device, with family profiles.</strong>
+      Pick Artos if on-device storage, expense tracking or US stocks and crypto matter most. Pick Arthavi if you want CAMS/KFintech CAS PDF import, broker tradebook import, capital gains reports, PMS/AIF and real estate tracking, or one view of your whole family's money.
+    </p>
+  </div>
+
+  <article class="prose fade-in delay-100" style="max-width: 900px; margin: 0 auto;">
+
+    <h2>What Artos offers</h2>
+    <p>Artos (by Rekisha) is an Android investment and expense tracker on Google Play with 10K+ downloads and a 3.7 rating (December 2026). According to its listing:</p>
+    <ul>
+      <li>Built as a completely client-side app: no login, and data stays on your device</li>
+      <li>Backup and restore through Google Drive, with PIN and fingerprint lock</li>
+      <li>Stocks (India and US), mutual funds and ETFs, crypto, FDs and RDs, EPF/PPF, NPS, gold, cash accounts and loans</li>
+      <li>Net worth over time, XIRR, dividends, asset allocation, stock and sector exposure</li>
+      <li>Expense tracking, mutual fund overlap check and market insights</li>
+      <li>Free, with in-app purchases</li>
+    </ul>
+
+    <h2>How Arthavi compares to Artos</h2>
+    <div class="compare-table-wrap" style="margin: 2rem 0;">
+      <table class="compare-table">
+        <thead>
+          <tr><th>Feature</th><th class="col-arthavi">Arthavi</th><th>Artos</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Price</strong></td><td class="col-arthavi">Free, no ads</td><td>Free with in-app purchases</td></tr>
+          <tr><td><strong>Platforms</strong></td><td class="col-arthavi">Web (any browser, incl. iPhone), Android app</td><td>Android app on Google Play</td></tr>
+          <tr><td><strong>Where data lives</strong></td><td class="col-arthavi">Encrypted cloud account, synced across devices</td><td>On your device, optional Google Drive backup</td></tr>
+          <tr><td><strong>Account needed</strong></td><td class="col-arthavi">Yes (email or Google sign-in)</td><td>No</td></tr>
+          <tr><td><strong>Mutual fund import</strong></td><td class="col-arthavi">CAMS/KFintech CAS PDF, full transaction history</td><td>Statement imports (see app)</td></tr>
+          <tr><td><strong>Stock import</strong></td><td class="col-arthavi">Broker tradebook CSV/Excel or manual trades</td><td>Supported in app</td></tr>
+          <tr><td><strong>Family profiles</strong></td><td class="col-arthavi">Multiple PANs and HUF, combined family view</td><td>Not listed</td></tr>
+          <tr><td><strong>Capital gains report</strong></td><td class="col-arthavi">FIFO LTCG/STCG with Section 112A grandfathering</td><td>Not listed</td></tr>
+          <tr><td><strong>PMS, AIF, SIF, real estate, insurance</strong></td><td class="col-arthavi">Yes</td><td>Not listed</td></tr>
+          <tr><td><strong>US stocks, crypto, expenses, loans</strong></td><td class="col-arthavi">No</td><td>Yes</td></tr>
+          <tr><td><strong>AI assistant</strong></td><td class="col-arthavi">Ask AI on your actual holdings</td><td>Not listed</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Where Artos is stronger</h2>
+    <ul>
+      <li><strong>Nothing leaves your phone</strong> — no account and no server copy of your portfolio.</li>
+      <li><strong>Wider asset list for some investors</strong> — US stocks, crypto, loans and multi-currency cash.</li>
+      <li><strong>Expense tracking</strong> — spending and investments in one app.</li>
+    </ul>
+
+    <h2>Where Arthavi is different</h2>
+    <ul>
+      <li><strong>Any device</strong> — the same portfolio on your laptop, iPhone and Android phone.</li>
+      <li><strong>Family in one view</strong> — separate profiles for spouse, parents, children and HUF, plus a combined total. <a href="/family-portfolio-tracker/">Family portfolio tracker</a>.</li>
+      <li><strong>CAS and tradebook import</strong> — your full mutual fund history from a CAMS/KFintech CAS and your stock trades from a broker tradebook. <a href="/cams-cas-statement-guide/">How to get your CAS</a>.</li>
+      <li><strong>Tax-ready reports</strong> — <a href="/capital-gains-tax-report/">capital gains report</a> with Section 112A grandfathering.</li>
+      <li><strong>More asset types</strong> — <a href="/pms-aif-tracker/">PMS and AIF</a>, SIF, <a href="/real-estate-tracker/">real estate</a>, insurance and ULIPs.</li>
+      <li><strong>Ask AI</strong> — questions about overlap, sector concentration and returns on your own holdings.</li>
+    </ul>
+
+    <h2>Which should you choose?</h2>
+    <p>Choose <strong>Artos</strong> if you use only an Android phone and want no account and no server copy of your data. Choose <strong>Arthavi</strong> if you want to see your portfolio on several devices, track your family together, or need CAS import, capital gains reports and alternative assets. Neither app asks for your broker password or reads your email.</p>
+
+    <div style="text-align: center; margin: 3rem 0;">
+      <a href="https://app.arthavi.com/demo" class="btn btn-demo" style="padding: 1rem 2.5rem; font-size: 1.1rem;">Try Arthavi Demo — No Signup Required</a>
+      <p style="margin-top: 0.75rem; font-size: 0.88rem; color: var(--text-muted);">Free. No broker login. No ads.</p>
+    </div>
+
+    <section id="faq" style="margin-top: 4rem;">
+      <h2>Frequently Asked Questions</h2>
+      {faqs.map(f => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+    </section>
+
+    <nav style="margin-top: 3rem; padding: 1.5rem; border-radius: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);">
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Compare other alternatives</h3>
+      <ul style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; padding: 0;">
+        <li><a href="/alternatives/mprofit/">Arthavi vs MProfit</a></li>
+        <li><a href="/alternatives/indmoney/">Arthavi vs INDmoney</a></li>
+        <li><a href="/alternatives/kuvera/">Arthavi vs Kuvera</a></li>
+        <li><a href="/alternatives/value-research/">Arthavi vs Value Research</a></li>
+        <li><a href="/private-portfolio-tracker/">Private Portfolio Tracker</a></li>
+        <li><a href="/pricing/">Pricing</a></li>
+        <li><a href="/compare/">Full Comparison Hub</a></li>
+      </ul>
+    </nav>
+  </article>
+</main>
+
+</Layout>
