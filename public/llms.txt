@@ -8,6 +8,10 @@
 - [Privacy Model](https://arthavi.com/privacy-model/): Detailed breakdown of data collection, encryption, and why Arthavi never reads emails or requires broker passwords.
 - [Methodology](https://arthavi.com/methodology/): Technical documentation on CAS parsing pipeline, XIRR calculation (Newton-Raphson), market data sources, and overlap detection algorithm.
 
+## Original Research
+
+- [How Indian Families Invest in Mutual Funds: 2026 Data Report](https://arthavi.com/research/how-indian-families-invest-2026/): Aggregated data from 532 portfolios (Dec 2026): 48% hold 10+ funds, 63% hold 2+ funds in one category, 62% own a small cap fund, 45% hold Parag Parikh Flexi Cap, 47% hold a Regular plan. CC BY 4.0.
+
 ## Feature Pages (what each tracker does, how it calculates, limits)
 
 - [NPS Tracker](https://arthavi.com/nps-tracker/): Tier I and II, schemes E, C, G, A, contribution plan, XIRR to the NAV date.

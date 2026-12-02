@@ -113,6 +113,18 @@ Groww is an execution broker. Arthavi is a read-only tracking layer with no trad
 
 ---
 
+## Original Research: How Indian Families Invest in Mutual Funds (2026)
+
+URL: https://arthavi.com/research/how-indian-families-invest-2026/ (published 2026-12-03, CC BY 4.0)
+Aggregated, anonymised holdings of 532 Arthavi accounts with mutual funds (every figure covers 20+ accounts):
+- Median portfolio: 8.5 funds, 6 fund houses, 8 folios, about Rs 13 lakh. 48% hold 10+ funds; 24% hold 20+.
+- 63% hold two or more funds in the same category; 42% hold three or more.
+- 62% own a small cap fund vs 41% a large cap fund; 21% own a Nifty 50 / Sensex index fund.
+- Parag Parikh Flexi Cap is in 45% of portfolios; next HDFC Flexi Cap 21%, Nippon India Small Cap 20%.
+- At least 47% hold a plan named "Regular"; 20-30% of the money is in Regular plans.
+- 83% of mutual fund money is in equity funds, 9% in debt funds.
+Limits: self-selected Arthavi users, not a national estimate; an account can include several family members.
+
 ## 5. Free Tools (No Login Required)
 
 ### XIRR Calculator (https://arthavi.com/tools/xirr-calculator/)

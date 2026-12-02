@@ -1,0 +1,201 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// Numbers: bugs/2026-12-03_data_report_numbers.md (production, read-only, aggregates only, every group >= 20 accounts).
+const URL = 'https://arthavi.com/research/how-indian-families-invest-2026/';
+const published = '2026-12-03';
+const BASE = 532;
+
+const seo = {
+  title: 'How Indian Families Invest in Mutual Funds: 2026 Data Report',
+  description: 'Anonymised data from 532 Indian mutual fund portfolios: 48% hold 10+ funds, 63% hold several funds in the same category, 62% own a small cap fund and 47% still hold a Regular plan.',
+};
+
+const findings = [
+  { n: '48%', h: 'hold 10 or more mutual funds', p: 'The median portfolio has 8.5 funds across 6 fund houses and 8 folios. One in four (24%) holds 20 or more.' },
+  { n: '63%', h: 'hold two or more funds in the same category', p: '42% hold three or more funds in a single category, such as three flexi cap or three small cap funds.' },
+  { n: '62%', h: 'own a small cap fund', p: 'More portfolios hold a small cap fund than a large cap fund (41%). Only 21% hold a Nifty 50 or Sensex index fund.' },
+  { n: '45%', h: 'hold Parag Parikh Flexi Cap', p: 'It is in 240 of the 532 portfolios, more than twice as many as the next fund (HDFC Flexi Cap, 21%).' },
+  { n: '47%', h: 'still hold at least one Regular plan', p: 'At least 20% of the money is in plans named "Regular", which include distributor commission in their expense ratio.' },
+  { n: '83%', h: 'of mutual fund money is in equity funds', p: 'Debt funds hold 9%. The median portfolio is worth about ₹13 lakh.' },
+];
+
+const categories = [
+  { c: 'Flexi / multi cap', any: 72.9, two: 42.1 },
+  { c: 'Mid cap', any: 65.6, two: 33.3 },
+  { c: 'Small cap', any: 62.0, two: 36.1 },
+  { c: 'Large cap', any: 41.2, two: 20.3 },
+  { c: 'ELSS (tax saver)', any: 33.1, two: 17.1 },
+  { c: 'Nifty 50 / Sensex index', any: 20.9, two: 5.5 },
+];
+
+const topFunds = [
+  ['Parag Parikh Flexi Cap', 45.1], ['HDFC Flexi Cap', 21.1], ['Nippon India Small Cap', 19.7], ['HDFC Mid Cap', 19.4],
+  ['Bandhan Small Cap', 17.9], ['Motilal Oswal Midcap', 16.2], ['quant Small Cap', 14.7], ['Mirae Asset Large & Midcap', 13.5],
+  ['ICICI Prudential Large Cap', 13.5], ['quant ELSS Tax Saver', 13.2],
+];
+
+const faqs = [
+  { q: 'How many mutual funds does a typical Indian investor hold?', a: 'In Arthavi data from 532 portfolios (December 2026), the median portfolio holds 8.5 mutual funds across 6 fund houses. 48% hold 10 or more funds and 24% hold 20 or more.' },
+  { q: 'How common is holding several funds in the same category?', a: '63% of portfolios hold two or more funds in the same category and 42% hold three or more. The most duplicated categories are flexi/multi cap (42% hold two or more) and small cap (36%).' },
+  { q: 'Which mutual fund is most commonly held by Indian families?', a: 'Parag Parikh Flexi Cap appears in 45% of the portfolios studied, followed by HDFC Flexi Cap (21%) and Nippon India Small Cap (20%). This describes what investors hold, not a recommendation.' },
+  { q: 'How many investors still hold Regular mutual fund plans?', a: 'At least 47% of portfolios hold one or more plans named "Regular", and at least 20% of the money studied is in such plans.' },
+  { q: 'Where does this data come from?', a: 'From anonymised, aggregated holdings of Arthavi users who imported CAMS/KFintech CAS statements. No individual data is published; every figure covers at least 20 accounts.' },
+];
+
+const schema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${URL}#article`,
+      headline: seo.title,
+      description: seo.description,
+      author: { '@id': 'https://arthavi.com/#founder' },
+      publisher: { '@id': 'https://arthavi.com/#organization' },
+      datePublished: published,
+      dateModified: published,
+      mainEntityOfPage: URL,
+    },
+    {
+      '@type': 'Dataset',
+      '@id': `${URL}#dataset`,
+      name: 'Arthavi Indian family mutual fund portfolios, December 2026',
+      description: 'Aggregated statistics from 532 Indian mutual fund portfolios imported into Arthavi from CAMS/KFintech CAS statements: number of funds, category duplication, most held funds, Regular vs Direct plans and equity share.',
+      url: URL,
+      creator: { '@id': 'https://arthavi.com/#organization' },
+      datePublished: published,
+      temporalCoverage: published,
+      spatialCoverage: 'India',
+      license: 'https://creativecommons.org/licenses/by/4.0/',
+      isAccessibleForFree: true,
+      variableMeasured: ['Mutual funds per portfolio', 'Funds per category', 'Share holding Regular plans', 'Share of value in equity funds', 'Most held mutual funds'],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+});
+---
+<Layout
+  title={seo.title}
+  description={seo.description}
+  keywords="how many mutual funds should i hold, mutual fund overlap india data, indian investors mutual fund study, most held mutual funds india, regular vs direct plan data, small cap fund popularity"
+  schema={schema}
+  breadcrumb={{ items: [
+    { name: 'Home', url: 'https://arthavi.com/' },
+    { name: 'How Indian Families Invest (2026)', url: URL },
+  ] }}
+>
+<main class="container">
+  <section class="page-header fade-in" style="text-align:center; padding:4rem 0 1.5rem; margin-top:31px;">
+    <p style="font-size:0.82rem; color:#10B981; font-weight:600; margin-bottom:0.5rem; display:inline-flex; background:rgba(16,185,129,0.1); padding:0.25rem 0.75rem; border-radius:999px; border:1px solid rgba(16,185,129,0.2);">
+      Arthavi data report · Published {published}
+    </p>
+    <h1>How Indian Families Invest in Mutual Funds: 2026 Data Report</h1>
+    <p style="max-width:720px; margin:1rem auto 0; color:var(--text-body);">Anonymised holdings from {BASE} mutual fund portfolios imported from CAMS/KFintech statements.</p>
+  </section>
+
+  <div class="aeo-answer-block fade-in" style="max-width:780px; margin:0 auto 3rem; padding:1.5rem; border-radius:16px; background:rgba(99,102,241,0.08); border:1px solid rgba(99,102,241,0.2);">
+    <p style="margin:0; font-size:1.05rem; line-height:1.7; color:var(--text-body);">
+      <strong style="color:var(--text-head);">Key finding:</strong> nearly half of Indian investors in our data (48%) hold 10 or more mutual funds, and 63% hold two or more funds in the same category. The median portfolio holds 8.5 funds and is worth about ₹13 lakh. 62% own a small cap fund, while only 21% own a Nifty 50 or Sensex index fund.
+    </p>
+  </div>
+
+  <article class="prose fade-in delay-100" style="max-width:900px; margin:0 auto;">
+    <h2>Six findings</h2>
+    <div class="report-grid">
+      {findings.map((f) => (
+        <div class="report-card">
+          <div class="report-num">{f.n}</div>
+          <h3>{f.h}</h3>
+          <p>{f.p}</p>
+        </div>
+      ))}
+    </div>
+
+    <h2>Same-category funds: where portfolios double up</h2>
+    <p>Share of the {BASE} portfolios holding at least one fund in each category, and two or more different funds in it.</p>
+    <figure class="bars" aria-label="Share of portfolios holding each fund category">
+      {categories.map((c) => (
+        <div class="bar-row">
+          <span class="bar-label">{c.c}</span>
+          <span class="bar-track">
+            <span class="bar any" style={`width:${c.any}%`}></span>
+            <span class="bar two" style={`width:${c.two}%`}></span>
+          </span>
+          <span class="bar-val">{c.any.toFixed(0)}% · {c.two.toFixed(0)}%</span>
+        </div>
+      ))}
+      <figcaption><span class="key any"></span> hold any fund in the category <span class="key two"></span> hold two or more different funds</figcaption>
+    </figure>
+    <p>Funds in the same category often own many of the same stocks, so a second or third flexi cap or small cap fund may add less diversification than it seems. You can check the stock-level overlap between any two funds with the free <a href="/tools/mutual-fund-overlap/">mutual fund overlap tool</a>.</p>
+
+    <h2>The 10 most held mutual funds</h2>
+    <p>Share of portfolios holding each fund (any plan or option). This shows what investors hold, not what they should buy.</p>
+    <table class="report-table">
+      <thead><tr><th>#</th><th>Fund</th><th>Share of portfolios</th></tr></thead>
+      <tbody>
+        {topFunds.map(([name, pct], i) => (<tr><td>{i + 1}</td><td>{name}</td><td>{pct}%</td></tr>))}
+      </tbody>
+    </table>
+    <p>Three of the ten most held funds are small cap funds and two are mid cap funds; only one is a pure large cap fund.</p>
+
+    <h2>Regular plans are still common</h2>
+    <p>At least 47% of portfolios hold one or more plans named "Regular", and at least 20% of the money studied sits in them. Regular plans include distributor commission in their expense ratio, so the same fund's Direct plan costs less each year. Some older scheme names say neither "Direct" nor "Regular"; counting all of those as Regular would raise the money share to 30%, so the true figure is between 20% and 30%.</p>
+
+    <h2>What this means for your own portfolio</h2>
+    <ul>
+      <li><strong>Count your funds by category,</strong> not just in total. Three funds in one category are worth a closer look at overlap.</li>
+      <li><strong>Check plan names in your CAS.</strong> A plan without "Direct" in its name may be a Regular plan.</li>
+      <li><strong>Measure your real return as <a href="/tools/xirr-calculator/">XIRR</a></strong>, which accounts for the date of every SIP instalment.</li>
+    </ul>
+    <p>Arthavi shows all three for every family member after a single <a href="/guides/how-to-import-cas-cams-kfintech-nsdl/">CAS import</a>. <a href="https://app.arthavi.com/demo">Try the demo</a> without signing up.</p>
+
+    <h2 id="methodology">Methodology</h2>
+    <ul>
+      <li><strong>Data:</strong> current mutual fund holdings (units above zero) in Arthavi accounts on {published}, imported mainly from CAMS/KFintech Consolidated Account Statements. Internal, test and demo accounts are excluded. Base: {BASE} accounts with mutual funds.</li>
+      <li><strong>Unit of analysis:</strong> an Arthavi account, which may include several family members (13% of accounts track two or more members). A fund held by two members of the same account is counted once.</li>
+      <li><strong>Categories</strong> are taken from scheme names (for example "Small Cap"). Funds were grouped across Direct and Regular plans and Growth and IDCW options.</li>
+      <li><strong>Privacy:</strong> only aggregates are published. Every figure covers at least 20 accounts, and no individual holdings, amounts or identities are shared.</li>
+      <li><strong>Limits:</strong> Arthavi users are self-selected and are likely more engaged than the average investor, so the figures describe this group and are not a national estimate.</li>
+    </ul>
+
+    <h2>Cite this report</h2>
+    <p style="padding:1rem; border-radius:12px; background:var(--bg-card, rgba(0,0,0,0.04));">Arthavi (2026). <em>How Indian Families Invest in Mutual Funds: 2026 Data Report.</em> {URL}</p>
+    <p>The figures are free to use under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a> with a link to this page. Journalists and researchers can write to support@arthavi.com for more detail.</p>
+
+    <section id="faq" style="margin-top:3rem;">
+      <h2>Frequently asked questions</h2>
+      {faqs.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+    </section>
+
+    <p style="margin-top:2.5rem; font-size:0.88rem; color:var(--text-muted);">Arthavi is a portfolio tracker, not a SEBI-registered investment adviser. This report describes what investors hold and is not a recommendation to buy or sell any scheme. Mutual fund investments are subject to market risks; read all scheme-related documents carefully.</p>
+  </article>
+</main>
+</Layout>
+
+<style>
+  .report-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1rem; margin:1.5rem 0 2.5rem; }
+  .report-card { padding:1.25rem; border-radius:14px; border:1px solid rgba(99,102,241,0.2); background:rgba(99,102,241,0.05); }
+  .report-card h3 { margin:0.25rem 0 0.5rem; font-size:1.05rem; }
+  .report-card p { margin:0; font-size:0.95rem; }
+  .report-num { font-size:2.2rem; font-weight:700; color:#6366F1; line-height:1; }
+  .bars { margin:1.5rem 0; }
+  .bar-row { display:grid; grid-template-columns:minmax(120px, 190px) 1fr 90px; gap:0.75rem; align-items:center; margin:0.5rem 0; }
+  .bar-label { font-size:0.92rem; }
+  .bar-track { position:relative; height:22px; border-radius:6px; background:rgba(127,127,127,0.12); overflow:hidden; }
+  .bar { position:absolute; left:0; top:0; bottom:0; border-radius:6px; }
+  .bar.any { background:rgba(99,102,241,0.35); }
+  .bar.two { background:#6366F1; }
+  .bar-val { font-size:0.85rem; font-variant-numeric:tabular-nums; }
+  .bars figcaption { font-size:0.85rem; margin-top:0.75rem; color:var(--text-muted); }
+  .key { display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:middle; margin:0 0.3rem 0 0.75rem; }
+  .key.any { background:rgba(99,102,241,0.35); }
+  .key.two { background:#6366F1; }
+  .report-table { width:100%; border-collapse:collapse; margin:1rem 0; font-size:0.95rem; }
+  .report-table th, .report-table td { text-align:left; padding:0.55rem 0.75rem; border-bottom:1px solid rgba(127,127,127,0.18); }
+  .report-table td:last-child, .report-table th:last-child { text-align:right; font-variant-numeric:tabular-nums; }
+  @media (max-width:560px) { .bar-row { grid-template-columns:1fr 70px; } .bar-label { grid-column:1 / -1; } }
+</style>
