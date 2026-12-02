@@ -1,11 +1,17 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 
-const lastUpdated = '2026-11-09';
+const lastUpdated = '2026-12-02';
 const seo = {
   title: "Arthavi vs ET Money (2026) — Portfolio Tracker Comparison",
-  description: "Compare Arthavi vs ET Money. Understand ET Money's mid-November 2026 relaunch and see how both platforms compare on mutual funds, stocks, and privacy.",
+  description: "Arthavi vs ET Money: both track external mutual funds free. See how they differ on Indian stocks, gold, property, family profiles and privacy.",
 };
+
+const faqs = [
+  { q: "Is ET Money portfolio tracking free?", a: "Yes. ET Money's app listing says external mutual fund tracking with current and lifetime XIRR, and capital gains statements, are free. Arthavi is also free." },
+  { q: "Can ET Money track Indian stocks?", a: "ET Money's app listing does not mention tracking Indian (NSE/BSE) stocks; it offers US stocks and ETFs through its own platform. Arthavi imports Indian stock tradebooks (CSV or Excel) from Zerodha, Groww, Upstox and other brokers." },
+  { q: "What is the main difference between Arthavi and ET Money?", a: "ET Money is an investing platform, part of the 360 ONE Wealth group, that sells mutual funds, SIFs, FDs, bonds, NPS, PMS, AIFs and US stocks. Arthavi does not sell any product: it is a tracker for investments held anywhere, including Indian stocks, gold, property, EPF, PPF and insurance, with separate profiles for each family member." },
+];
 
 const schema = JSON.stringify({
   "@context": "https://schema.org",
@@ -17,6 +23,11 @@ const schema = JSON.stringify({
       "name": seo.title,
       "description": seo.description,
       "dateModified": lastUpdated
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://arthavi.com/compare/arthavi-vs-et-money/#faq",
+      "mainEntity": faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }))
     }
   ]
 });
@@ -24,7 +35,7 @@ const schema = JSON.stringify({
 <Layout
   title={seo.title}
   description={seo.description}
-  keywords="arthavi vs et money, et money alternative, et money portfolio tracker, et money relaunch 2026"
+  keywords="arthavi vs et money, et money alternative, et money portfolio tracker, et money external fund tracking"
   schema={schema}
   breadcrumb={{
     items: [
@@ -38,11 +49,11 @@ const schema = JSON.stringify({
 <main class="container" style="padding-top: calc(var(--header-height) + 2rem); padding-bottom: 5rem;">
   <section class="page-header fade-in" style="text-align: center; margin-bottom: 2.5rem;">
     <p style="font-size: 0.82rem; color: #10B981; font-weight: 600; margin-bottom: 0.5rem; display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(16, 185, 129, 0.1); padding: 0.25rem 0.75rem; border-radius: 999px; border: 1px solid rgba(16, 185, 129, 0.2);">
-      <span>✓</span> Verified: {lastUpdated} (Competitor Relaunch Monitor)
+      <span>✓</span> Last checked: <time datetime={lastUpdated}>2 December 2026</time> against ET Money's App Store listing
     </p>
     <h1>Arthavi vs ET Money (2026 Comparison)</h1>
     <p class="text-muted" style="max-width: 720px; margin: 0 auto; font-size: 1.15rem;">
-      ET Money's founder announced a major mid-November 2026 relaunch making external mutual fund tracking and capital gains free. Here is how Arthavi compares.
+      Both apps track mutual funds bought anywhere, for free. ET Money is an investing platform; Arthavi is a tracker for every asset your family owns. Here is how they compare.
     </p>
   </section>
 
@@ -50,7 +61,7 @@ const schema = JSON.stringify({
 
     <div class="note" style="border-left: 2px solid #a78bfa; padding: 1rem 1.5rem; margin-bottom: 2.5rem; background: rgba(99,102,241,0.06); border-radius: 8px;">
       <p style="margin: 0; font-size: 0.95rem; color: var(--text-body);">
-        <strong>Market Intelligence Note:</strong> ET Money announced a mid-November 2026 relaunch with free external mutual fund tracking, portfolio allocation, and capital gains statements. This page reflects verified announcements and will be updated with live hands-on tests as soon as the release ships.
+        <strong>Note:</strong> ET Money relaunched its app in November 2025 and made external mutual fund tracking and capital gains statements free. The ET Money column below is based on its App Store listing as of 2 December 2026, not on hands-on testing.
       </p>
     </div>
 
@@ -67,31 +78,44 @@ const schema = JSON.stringify({
           <tr>
             <td><strong>External MF Tracking</strong></td>
             <td class="col-arthavi">Free — CAMS &amp; KFintech CAS PDF Import</td>
-            <td>Announced free external MF tracking (Relaunch)</td>
+            <td>Free, with current and lifetime XIRR</td>
           </tr>
           <tr>
-            <td><strong>NSE &amp; BSE Stock Tracking</strong></td>
-            <td class="col-arthavi">Yes — Broker Tradebook CSV (Zerodha, Groww, etc.)</td>
-            <td>Primarily mutual funds &amp; NPS ecosystem</td>
+            <td><strong>Indian Stock Tracking (NSE &amp; BSE)</strong></td>
+            <td class="col-arthavi">Yes — broker tradebook CSV or Excel (Zerodha, Groww, Upstox, etc.)</td>
+            <td>Not mentioned in its listing (US stocks and ETFs offered on its platform)</td>
           </tr>
           <tr>
             <td><strong>Multi-Asset Scope</strong></td>
-            <td class="col-arthavi">Gold, SGB, FDs, RDs, Real Estate, SIF, AIF</td>
-            <td>Mutual funds, NPS, Term Insurance, Fixed Deposits</td>
+            <td class="col-arthavi">Tracks funds, stocks, gold, SGB, FDs, RDs, NPS, EPF, PPF, real estate, SIF, PMS, AIF, ULIPs and insurance held anywhere</td>
+            <td>Sells mutual funds, SIFs, FDs, bonds, NPS, PMS, AIFs and US stocks on its own platform</td>
+          </tr>
+          <tr>
+            <td><strong>Business Model</strong></td>
+            <td class="col-arthavi">Independent tracker; sells no investment products</td>
+            <td>Investing platform, part of the 360 ONE Wealth group</td>
+          </tr>
+          <tr>
+            <td><strong>Capital Gains Report</strong></td>
+            <td class="col-arthavi">FIFO per folio, Schedule 112A CSV, free</td>
+            <td>Capital gains statement, free</td>
           </tr>
           <tr>
             <td><strong>CAS Duplicate Prevention</strong></td>
             <td class="col-arthavi">CAS Delta Import with SHA-256 fingerprinting</td>
-            <td>Standard statement sync</td>
+            <td>Not stated in its listing</td>
           </tr>
           <tr>
             <td><strong>AI Wealth Assistant</strong></td>
             <td class="col-arthavi">Ask AI Portfolio Analyst on actual portfolio holdings</td>
-            <td>Portfolio health scores &amp; Genius subscription</td>
+            <td>Portfolio Health Check, Fund Report Card and Fund Verdict</td>
           </tr>
         </tbody>
       </table>
     </div>
+
+    <h2>Frequently asked questions</h2>
+    {faqs.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
 
     <div style="text-align: center; margin: 3rem 0;">
       <a href="https://app.arthavi.com/register" class="btn btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem; margin-right: 1rem;">Track on Arthavi Free</a>
