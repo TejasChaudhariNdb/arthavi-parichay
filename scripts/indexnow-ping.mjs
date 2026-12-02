@@ -1,93 +1,58 @@
 #!/usr/bin/env node
+// Submits only the pages changed by the pushed commits to IndexNow (Bing, Yandex).
+// Runs after GitHub Pages deploy so crawlers fetch the new version. Scheduled
+// rebuilds and local builds submit nothing: Bing flags full-site batches.
 import fs from 'fs';
-import path from 'path';
 
 const KEY = 'c4a9f987e9124a98a3b8d1b28e67a14e';
 const HOST = 'arthavi.com';
-const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
-const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow';
 
-async function pingIndexNow() {
-  console.log('[IndexNow] Starting search engine notification for Bing & Yandex...');
+// src/pages/blog/foo.astro -> /blog/foo/ ; src/pages/index.astro -> /
+export function pageUrl(file) {
+  const m = file.match(/^src\/pages\/(.+)\.astro$/);
+  if (!m || m[1].includes('[') || m[1] === '404') return null;
+  const p = m[1].replace(/(^|\/)index$/, '');
+  return `https://${HOST}/${p ? p + '/' : ''}`;
+}
 
-  // Read URLs from dist or key URLs
-  const distDir = path.resolve('dist');
-  let urlList = [
-    `https://${HOST}/`,
-    `https://${HOST}/tools/xirr-calculator/`,
-    `https://${HOST}/tools/sip-return-calculator/`,
-    `https://${HOST}/tools/mutual-fund-overlap/`,
-    `https://${HOST}/tools/ltcg-stcg-calculator/`,
-    `https://${HOST}/guides/how-to-track-mutual-funds-and-stocks-in-one-place/`,
-    `https://${HOST}/guides/how-to-import-cas-cams-kfintech-nsdl/`,
-    `https://${HOST}/guides/cas-statement-explained/`,
-    `https://${HOST}/alternatives/mprofit/`,
-    `https://${HOST}/alternatives/indmoney/`,
-    `https://${HOST}/alternatives/kuvera/`,
-    `https://${HOST}/blog/`,
-    `https://${HOST}/stocks/`
-  ];
+function changedFiles() {
+  const eventPath = process.env.GITHUB_EVENT_PATH;
+  if (process.env.GITHUB_EVENT_NAME !== 'push' || !eventPath) return [];
+  const event = JSON.parse(fs.readFileSync(eventPath, 'utf8'));
+  return (event.commits || []).flatMap(c => [...(c.added || []), ...(c.modified || [])]);
+}
 
-  if (fs.existsSync(distDir)) {
-    function getHtmlFiles(dir) {
-      let results = [];
-      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-        const full = path.join(dir, entry.name);
-        if (entry.isDirectory()) {
-          results = results.concat(getHtmlFiles(full));
-        } else if (entry.name === 'index.html') {
-          const rel = path.relative(distDir, path.dirname(full)).replace(/\\/g, '/');
-          const pagePath = rel ? `/${rel}/` : '/';
-          results.push(`https://${HOST}${pagePath}`);
-        }
-      }
-      return results;
-    }
-    const foundUrls = getHtmlFiles(distDir);
-    if (foundUrls.length > 0) {
-      urlList = foundUrls;
-    }
-  }
-
-  // IndexNow allows max 10,000 URLs per request
-  const submitList = urlList.slice(0, 1000);
-
-  const payload = {
-    host: HOST,
-    key: KEY,
-    keyLocation: KEY_LOCATION,
-    urlList: submitList
-  };
-
-  console.log(`[IndexNow] Prepared ${submitList.length} URLs for instant submission.`);
-
-  if (process.env.INDEXNOW_DRY_RUN === 'true' || process.env.CI === 'false' && !process.env.INDEXNOW_SUBMIT) {
-    console.log('[IndexNow] Dry run active. Skipping remote HTTP request.');
+async function main() {
+  const urls = [...new Set(changedFiles().map(pageUrl).filter(Boolean))];
+  if (urls.length === 0) {
+    console.log('[IndexNow] No changed pages to submit.');
     return;
   }
-
+  console.log(`[IndexNow] Submitting ${urls.length} changed URL(s):\n  ${urls.join('\n  ')}`);
   try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 10000);
-
-    const response = await fetch(INDEXNOW_ENDPOINT, {
+    const res = await fetch('https://api.indexnow.org/indexnow', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json; charset=utf-8'
-      },
-      body: JSON.stringify(payload),
-      signal: controller.signal
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({ host: HOST, key: KEY, keyLocation: `https://${HOST}/${KEY}.txt`, urlList: urls }),
+      signal: AbortSignal.timeout(10000),
     });
-    clearTimeout(timeout);
-
-    if (response.ok || response.status === 200 || response.status === 202) {
-      console.log(`[IndexNow] Successfully notified IndexNow API (status ${response.status}).`);
-    } else {
-      console.warn(`[IndexNow] Search engines returned HTTP ${response.status}: ${await response.text()}`);
-    }
+    console.log(`[IndexNow] HTTP ${res.status}`);
   } catch (err) {
-    console.warn(`[IndexNow] Network notification skipped or timed out: ${err.message}`);
+    console.warn(`[IndexNow] Skipped: ${err.message}`);
   }
 }
 
-pingIndexNow();
+if (process.argv[2] === '--self-test') {
+  const cases = [
+    ['src/pages/index.astro', 'https://arthavi.com/'],
+    ['src/pages/blog/index.astro', 'https://arthavi.com/blog/'],
+    ['src/pages/pricing.astro', 'https://arthavi.com/pricing/'],
+    ['src/pages/stocks/[...slug].astro', null],
+    ['src/pages/404.astro', null],
+    ['src/components/Footer.astro', null],
+  ];
+  for (const [f, want] of cases) console.assert(pageUrl(f) === want, `${f} -> ${pageUrl(f)}`);
+  console.log('self-test done');
+} else {
+  main();
+}

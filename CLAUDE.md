@@ -9,12 +9,12 @@ Marketing and SEO site for Arthavi at `https://arthavi.com` (Astro 6, static out
 ```bash
 npm install
 npm run dev               # localhost:4321
-npm run build             # astro build, then postbuild: validate-schema + indexnow-ping
+npm run build             # astro build, then postbuild: validate-schema
 npm run validate:schema   # re-run JSON-LD validation against an existing dist/
 npm run preview
 ```
 
-There are no tests. **`postbuild` submits URLs to IndexNow** (`scripts/indexnow-ping.mjs`), so a local `npm run build` pings search engines. For a local-only check, use `npx astro build && npm run validate:schema`.
+There are no tests. IndexNow (`scripts/indexnow-ping.mjs`) runs only in the deploy job after a push, submitting just the `src/pages` files changed in that push (Bing flags full-site batches).
 
 Deployment: `.github/workflows/` builds with `withastro/action` and deploys to GitHub Pages on push to `main`, plus a weekday cron (12:30 UTC) so NSE pages and sitemap `lastmod` stay fresh. `CNAME` = arthavi.com. `dist/` is gitignored. Env: `PUBLIC_POSTHOG_KEY`, `PUBLIC_POSTHOG_HOST` (set in the workflow).
 

@@ -9,7 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "validate:schema": "node scripts/validate-schema.mjs",
-    "postbuild": "node scripts/validate-schema.mjs && node scripts/indexnow-ping.mjs",
+    "postbuild": "node scripts/validate-schema.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

@@ -42,3 +42,9 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Checkout for IndexNow
+        if: github.event_name == 'push'
+        uses: actions/checkout@v4
+      - name: Submit changed pages to IndexNow
+        if: github.event_name == 'push'
+        run: node scripts/indexnow-ping.mjs
