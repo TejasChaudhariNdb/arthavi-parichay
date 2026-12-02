@@ -70,8 +70,9 @@ const stockData = {
   executives: []
 };
 
-// Most-visited stocks: bake real numbers into the HTML at build time (crawlers do not run the browser update below)
+// Bake real numbers into the HTML at build time (crawlers do not run the browser update below)
 const snap = await getStockSnapshot(stockSlug);
+const noPriceData = snap === false; // API has no price for this stock: noindex instead of showing ₹0.00
 const round2 = (o: Record<string, any>) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === 'number' && !Number.isInteger(v) ? +v.toFixed(2) : v]));
 if (snap) {
   Object.assign(stockData, { price: snap.price, change: snap.change ?? 0, changePercent: snap.changePercent ?? 0, executives: snap.executives || [] });
@@ -82,7 +83,7 @@ if (snap) {
     stockData.dividend.exDate = new Date(Number(stockData.dividend.exDate) * 1000).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
   }
 }
-const dataAsOf = snap?.lastUpdated ? new Date(snap.lastUpdated + 'Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }) : null;
+const dataAsOf = snap && snap.lastUpdated ? new Date(snap.lastUpdated + 'Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }) : null;
 
 // Formatted helper functions
 const formatCurrency = (val: number | null | undefined) => {
@@ -369,6 +370,7 @@ const breadcrumb = { items: breadcrumbItems };
   canonical={canonicalUrl}
   schema={schemaGraph}
   breadcrumb={breadcrumb}
+  noindex={noPriceData}
 >
   <!-- Sticky Stock Header Bar on Scroll -->
   <div id="sticky-stock-bar" class="sticky-stock-bar hidden">

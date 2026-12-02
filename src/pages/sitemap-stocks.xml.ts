@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { STOCK_SEED_DATA } from '../data/stockSeedData';
+import { getStockSnapshot } from '../data/topStocks';
 
 function getLatestTradingDate(): string {
   return new Date().toISOString().split('T')[0];
@@ -15,6 +16,7 @@ export const GET: APIRoute = async () => {
   const urlEntries: string[] = [];
 
   for (const stock of STOCK_SEED_DATA) {
+    if ((await getStockSnapshot(stock.slug)) === false) continue; // noindexed: no price data
     for (const sub of subroutes) {
       const path = sub ? `/stocks/${stock.slug}/${sub}/` : `/stocks/${stock.slug}/`;
       const priority = sub === '' ? '1.0' : '0.8';
