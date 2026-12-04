@@ -4,8 +4,8 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import RelatedContent from '../../components/RelatedContent.astro';
 
 const seo = {
-  title: "How to Import CAS from CAMS, KFintech & NSDL (Steps)",
-  description: "How to download your CAS from CAMS, KFintech or NSDL and import it into Arthavi, step by step. Your whole mutual fund portfolio in minutes.",
+  title: "How to Import CAS from CAMS & KFintech (Steps)",
+  description: "How to download your Detailed CAS from CAMS or KFintech and import it into Arthavi, step by step. Your whole mutual fund portfolio in minutes.",
 };
 
 const breadcrumbs = [
@@ -20,7 +20,7 @@ const schema = JSON.stringify({
     {
       "@type": "Article",
       "@id": "https://arthavi.com/guides/how-to-import-cas-cams-kfintech-nsdl/#article",
-      "headline": "How to Import CAS from CAMS, KFintech & NSDL (Step-by-Step)",
+      "headline": "How to Import CAS from CAMS & KFintech (Step-by-Step)",
       "description": "Step-by-step tutorial on generating and importing your CAS statements into Arthavi portfolio tracker.",
       "url": "https://arthavi.com/guides/how-to-import-cas-cams-kfintech-nsdl/",
       "datePublished": "2026-02-16",
@@ -42,7 +42,7 @@ const schema = JSON.stringify({
         { "@type": "HowToStep", "name": "Enter your email and PAN", "text": "Enter the email address registered with your mutual fund folios and your PAN number." },
         { "@type": "HowToStep", "name": "Choose date range", "text": "Select 'Since Inception' for complete transaction history, or specify a custom date range." },
         { "@type": "HowToStep", "name": "Submit and receive email", "text": "Click Submit. CAMS sends the password-protected CAS PDF to your email within 2-5 minutes." },
-        { "@type": "HowToStep", "name": "Upload to Arthavi", "text": "Log into Arthavi, click 'Import CAS', upload the PDF, and enter your PAN as the password. Your portfolio appears in under 30 seconds." }
+        { "@type": "HowToStep", "name": "Upload to Arthavi", "text": "Log into Arthavi, click 'Import CAS', upload the PDF, and enter the password you set when requesting it. Your portfolio appears in under 30 seconds." }
       ]
     },
     {
@@ -50,9 +50,9 @@ const schema = JSON.stringify({
       "mainEntity": [
         { "@type": "Question", "name": "How to import CAS from CAMS to a portfolio tracker?", "acceptedAnswer": { "@type": "Answer", "text": "Visit camsonline.com, request a detailed CAS with your PAN and email, receive it via email, then upload the PDF to Arthavi. The parser extracts all transactions automatically in under 30 seconds." } },
         { "@type": "Question", "name": "How to get CAS from KFintech?", "acceptedAnswer": { "@type": "Answer", "text": "Visit kfintech.com (mfs.kfintech.com), go to 'General' → 'Consolidated Account Statement', enter your PAN and email, select 'Detailed' type, and submit. The CAS PDF arrives via email within minutes." } },
-        { "@type": "Question", "name": "How to get CAS from NSDL for demat mutual funds?", "acceptedAnswer": { "@type": "Answer", "text": "For mutual funds held in demat mode, request your CAS from NSDL's website (nsdl.co.in). However, most retail investors hold mutual funds in statement mode (non-demat), so CAMS/KFintech CAS covers the vast majority of holdings." } },
+        { "@type": "Question", "name": "Can I import an NSDL or CDSL CAS?", "acceptedAnswer": { "@type": "Answer", "text": "Not yet. Arthavi imports the Detailed CAS from CAMS or KFintech, which covers mutual funds held in statement (non-demat) mode, as most retail investors hold them. For funds held in demat mode, add them in Arthavi manually." } },
         { "@type": "Question", "name": "Why is my CAS not showing all mutual funds?", "acceptedAnswer": { "@type": "Answer", "text": "This usually happens when the email or PAN you entered doesn't match all your folios. Some investors have funds registered under different email addresses. Try requesting CAS using your PAN (which covers all folios regardless of email) from both CAMS and KFintech." } },
-        { "@type": "Question", "name": "Can Arthavi parse password-protected CAS files?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Arthavi asks for the CAS password (your PAN) during upload. The PDF and password are sent over an encrypted HTTPS connection, used only to read the statement, and not stored." } }
+        { "@type": "Question", "name": "Can Arthavi parse password-protected CAS files?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Arthavi asks for the CAS password during upload (the one you set for CAMS; usually your PAN for KFintech). The PDF and password are sent over an encrypted HTTPS connection, used only to read the statement, and not stored." } }
       ]
     }
   ]
@@ -61,7 +61,7 @@ const schema = JSON.stringify({
 <Layout
   title={seo.title}
   description={seo.description}
-  keywords="how to import cas, import cas cams, import cas kfintech, import cas nsdl, download cas statement, cas import portfolio tracker, how to get cas pdf, cams cas download"
+  keywords="how to import cas, import cas cams, import cas kfintech, download cas statement, cas import portfolio tracker, how to get cas pdf, cams cas download"
   schema={schema}
   breadcrumb={{ items: breadcrumbs }}
 >
@@ -69,7 +69,7 @@ const schema = JSON.stringify({
 <main class="container" style="padding-top: calc(var(--header-height) + 1.5rem);">
   <Breadcrumbs items={breadcrumbs} />
   <section class="page-header fade-in" style="text-align: center; padding: 2rem 0 1.5rem;">
-    <h1>How to Import CAS from CAMS, KFintech & NSDL</h1>
+    <h1>How to Import CAS from CAMS &amp; KFintech</h1>
   </section>
 
   <div class="aeo-answer-block fade-in" style="max-width: 780px; margin: 0 auto 2rem; padding: 1.5rem; border-radius: 16px; background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.2);">
@@ -85,10 +85,10 @@ const schema = JSON.stringify({
     <ol>
       <li><strong>Go to CAMS Online</strong> — Visit <a href="https://www.camsonline.com/Investors/Statements/Consolidated-Account-Statement" target="_blank" rel="noopener">camsonline.com → CAS</a></li>
       <li><strong>Select "Detailed" statement</strong> — Choose "CAMS+KFintech" option to include all AMCs</li>
-      <li><strong>Enter email and PAN</strong> — Use the email registered with your folios</li>
+      <li><strong>Enter email, PAN and a password</strong> — Use the email registered with your folios; the password you choose here opens the PDF</li>
       <li><strong>Choose "Since Inception"</strong> — This gives your complete transaction history</li>
       <li><strong>Submit</strong> — CAS PDF arrives in your email within 2–5 minutes</li>
-      <li><strong>Upload to Arthavi</strong> — Click "Import CAS", upload the PDF, enter your PAN as password</li>
+      <li><strong>Upload to Arthavi</strong> — Click "Import CAS", upload the PDF, and enter the password you set in step 3</li>
     </ol>
 
     <h2>How to import CAS from KFintech</h2>
@@ -101,25 +101,20 @@ const schema = JSON.stringify({
       <li><strong>Upload to Arthavi</strong> — Same as CAMS: import, enter password, done</li>
     </ol>
 
-    <h2>How to get CAS from NSDL (for demat mutual funds)</h2>
-    <p>If your mutual funds are held in <strong>demat mode</strong> (through your depository participant), request CAS from NSDL:</p>
-    <ol>
-      <li>Visit <a href="https://nsdl.co.in" target="_blank" rel="noopener">nsdl.co.in</a> → Investor Services → CAS</li>
-      <li>Enter your DP ID and Client ID</li>
-      <li>Download the generated CAS PDF</li>
-    </ol>
-    <p><strong>Note:</strong> Most retail investors hold mutual funds in "statement mode" (non-demat), so CAMS/KFintech CAS covers 95%+ of holdings. NSDL CAS is only needed for demat-held mutual fund units.</p>
+    <h2>What about NSDL or CDSL statements?</h2>
+    <p>Arthavi imports the <strong>Detailed CAS from CAMS or KFintech</strong>. It can't read NSDL or CDSL (demat) statements yet. If you upload one, Arthavi tells you and shows how to request the CAMS + KFintech CAS instead.</p>
+    <p>Most retail investors hold mutual funds in "statement mode" (non-demat), so the CAMS + KFintech CAS covers them. If some of your units are held in <strong>demat mode</strong> through a broker, add those funds in Arthavi manually.</p>
 
     <h2>Why is my CAS not showing all mutual funds?</h2>
     <p>Common reasons:</p>
     <ul>
       <li><strong>Different email addresses</strong> — Some funds may be registered under a different email. Try requesting with PAN only.</li>
-      <li><strong>Demat-held funds</strong> — Funds bought via Zerodha/Groww in demat mode won't appear in CAMS/KFintech CAS. Use NSDL CAS for those.</li>
+      <li><strong>Demat-held funds</strong> — Funds bought via Zerodha/Groww in demat mode won't appear in CAMS/KFintech CAS. Add those funds in Arthavi manually.</li>
       <li><strong>Closed folios</strong> — Fully redeemed funds may not appear in a "current holdings" view. Request "since inception" detailed statement.</li>
     </ul>
 
     <h2>Can Arthavi parse password-protected CAS files?</h2>
-    <p>Yes. When you upload your CAS, Arthavi asks for the password (your PAN). The PDF and password are sent over an <strong>encrypted HTTPS connection</strong> used only to read the statement, and <strong>not stored</strong>. Arthavi never needs access to your email, unlike trackers that read your inbox.</p>
+    <p>Yes. When you upload your CAS, Arthavi asks for its password. The PDF and password are sent over an <strong>encrypted HTTPS connection</strong> used only to read the statement, and <strong>not stored</strong>. Arthavi never needs access to your email, unlike trackers that read your inbox.</p>
 
     <div style="text-align: center; margin: 3rem 0;">
       <a href="https://app.arthavi.com/demo" class="btn btn-demo" style="padding: 1rem 2.5rem; font-size: 1.1rem;">
@@ -135,9 +130,9 @@ const schema = JSON.stringify({
       <h3>How to get CAS from KFintech?</h3>
       <p>Visit kfintech.com → CAS, enter PAN and email, select "Detailed", submit. PDF arrives in minutes.</p>
       <h3>What is the CAS password?</h3>
-      <p>Your PAN number in uppercase (e.g., ABCDE1234F).</p>
+      <p>For CAMS, the password you set when requesting the statement. For KFintech, usually your PAN in uppercase (e.g., ABCDE1234F).</p>
       <h3>Why is my CAS not showing all mutual funds?</h3>
-      <p>Check if funds are under different email or held in demat mode (use NSDL CAS for demat).</p>
+      <p>Check if funds are under a different email, or held in demat mode (add those manually).</p>
       <h3>Can Arthavi parse password-protected CAS files?</h3>
       <p>Yes. Enter the password with the upload; it is sent over an encrypted HTTPS connection.</p>
     </section>
