@@ -1,134 +1,153 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import RelatedContent from '../../components/RelatedContent.astro';
+
+// Single guide for "download / import CAMS or KFintech CAS" searches.
+// /blog/guide-cams-cas-portfolio-tracker/ and /guides/how-to-import-cas-cams-kfintech-nsdl/ redirect here (2026-12-06).
+const url = "https://arthavi.com/blog/how-to-download-analyze-cams-cas-statement/";
 
 const seo = {
-  title: "How to Download Your CAMS CAS Statement (Step by Step)",
-  description: "Step-by-step guide to downloading your Consolidated Account Statement (CAS) from CAMS or KFintech. Learn how to use it to track your mutual fund portfolio.",
+  title: "How to Download CAMS CAS Statement & Import It (2026)",
+  description: "Download your Detailed CAS from CAMS or KFintech in 5 minutes: exact steps, the PDF password, why funds go missing, and how to track every SIP and XIRR.",
 };
+
+const breadcrumbs = [
+  { name: "Home", url: "https://arthavi.com/" },
+  { name: "CAS Statement Hub", url: "https://arthavi.com/cas-statement-portfolio-tracker/" },
+  { name: "Download & Import CAS", url },
+];
+
+const faqs = [
+  { q: "How do I download my CAMS CAS statement?", a: "Go to camsonline.com → Investors → Statements → CAS - CAMS+KFintech. Choose 'Detailed', period 'Since Inception', enter the email registered with your folios and your PAN, set a password and submit. The PDF reaches your email within a few minutes." },
+  { q: "What is the password of the CAMS CAS PDF?", a: "For CAMS, it is the password you typed when you requested the statement. For a KFintech CAS it is usually your PAN in capital letters (for example ABCDE1234F)." },
+  { q: "Should I choose a Detailed or Summary CAS?", a: "Detailed. A Summary CAS shows only current units and value, without dated transactions, so no tracker can calculate your XIRR, SIP history or capital gains from it." },
+  { q: "Does the CAMS CAS include KFintech funds?", a: "Yes, if you pick the 'CAMS+KFintech' option. One Detailed CAS then covers mutual funds from all AMCs, whichever RTA services them." },
+  { q: "Why is my CAS not showing all my mutual funds?", a: "Usually because some folios are registered under a different email, or because the units are held in demat form through a broker such as Zerodha or Groww. Request a CAS for each email you have used, and add demat-held funds manually." },
+  { q: "Can I import an NSDL or CDSL CAS into Arthavi?", a: "Not yet. Arthavi reads the Detailed CAS from CAMS or KFintech, which covers mutual funds held in statement (non-demat) form, as most retail investors hold them. Add demat-held funds manually." },
+  { q: "How often should I import a new CAS?", a: "Once a month, after your SIP dates, is enough for most investors. Mutual fund NAVs change once a day, and Arthavi updates prices daily between imports." },
+];
+
+const schema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": url + "#article",
+      "headline": "How to Download Your CAMS or KFintech CAS Statement and Import It",
+      "description": seo.description,
+      "url": url,
+      "datePublished": "2026-02-16",
+      "dateModified": "2026-12-06",
+      "image": "https://arthavi.com/images/og-image.png",
+      "author": { "@id": "https://arthavi.com/#founder" },
+      "publisher": { "@id": "https://arthavi.com/#organization" },
+      "inLanguage": "en-IN"
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to download a Detailed CAS from CAMS and import it into Arthavi",
+      "totalTime": "PT5M",
+      "step": [
+        { "@type": "HowToStep", "name": "Open the CAMS CAS page", "text": "Go to camsonline.com → Investors → Statements → CAS - CAMS+KFintech." },
+        { "@type": "HowToStep", "name": "Choose Detailed, Since Inception", "text": "Select statement type 'Detailed' and period 'Since Inception' so every transaction is included." },
+        { "@type": "HowToStep", "name": "Enter email, PAN and a password", "text": "Use the email registered with your folios and your PAN, and choose a password for the PDF." },
+        { "@type": "HowToStep", "name": "Download the PDF from your email", "text": "CAMS emails the password-protected PDF within a few minutes." },
+        { "@type": "HowToStep", "name": "Import it into Arthavi", "text": "In Arthavi, click Import CAS, choose the PDF and enter its password. Your funds, SIPs and XIRR appear in under a minute." }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }))
+    }
+  ]
+});
 ---
 <Layout
   title={seo.title}
   description={seo.description}
-  keywords="cams cas statement download, kfintech cas statement, how to get cas statement, mutual fund statement analysis, parse cas pdf, track mutual funds via cas"
-  schema={JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "How to Download & Analyze Your CAMS/KFintech CAS Statement",
-    "image": "https://arthavi.com/images/og-image.png",
-    "author": {
-      "@type": "Organization",
-        "name": "Arthavi"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Arthavi",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://arthavi.com/images/logo.png"
-        }
-      },
-      "datePublished": "2026-02-16",
-      "description": "A complete guide to downloading and analyzing your mutual fund history using the CAS statement."
-    })}
-  breadcrumb={{
-    items: [
-      { name: "Home", url: "https://arthavi.com/" },
-      { name: "Blog", url: "https://arthavi.com/blog/how-to-download-analyze-cams-cas-statement" }
-    ]
-  }}
+  keywords="cams cas statement download, camscas, cams consolidated account statement, cams online statement, kfintech cas statement, cas password, import cas portfolio tracker"
+  schema={schema}
+  breadcrumb={{ items: breadcrumbs }}
 >
 
-    <main class="container" style="padding-top: calc(var(--header-height) + 2rem);">
-        <article class="prose fade-in" style="max-width: 800px; margin: 0 auto;">
-            <h1 style="font-size: 2.5rem; margin-bottom: 1.5rem;">How to Download & Analyze Your CAMS/KFintech CAS
-                Statement</h1>
+<main class="container" style="padding-top: calc(var(--header-height) + 1.5rem);">
+  <Breadcrumbs items={breadcrumbs} />
+  <section class="page-header fade-in" style="text-align: center; padding: 2rem 0 1.5rem;">
+    <h1>How to Download Your CAMS CAS Statement (and Import It)</h1>
+    <p style="color: var(--text-muted);">Updated 6 December 2026 · 5-minute guide · CAMS and KFintech</p>
+  </section>
 
-            <p style="font-size: 1.2rem; color: var(--text-muted); margin-bottom: 2rem;">
-                Your mutual fund portfolio is likely scattered across apps like Groww, Coin, Kuvera, or directly with
-                AMCs. The <strong>Consolidated Account Statement (CAS)</strong> is the single source of truth that ties
-                it all together.
-            </p>
+  <div class="aeo-answer-block fade-in" style="max-width: 780px; margin: 0 auto 2rem; padding: 1.5rem; border-radius: 16px; background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.2);">
+    <p style="margin: 0; font-size: 1.05rem; line-height: 1.7; color: var(--text-body);">
+      <strong style="color: var(--text-head);">Short answer:</strong> on camsonline.com open <em>Investors → Statements → CAS - CAMS+KFintech</em>, choose <strong>Detailed</strong> and <strong>Since Inception</strong>, enter your registered email, PAN and a password, and submit. The PDF arrives by email in a few minutes, and it covers mutual funds from every AMC. Upload it to a tracker such as Arthavi to see every SIP, redemption and your true XIRR.
+    </p>
+  </div>
 
-            <p>In this guide, we'll explain what a CAS is, how to download it for free, and how to use it to audit your
-                wealth.</p>
+  <article class="prose fade-in delay-100" style="max-width: 800px; margin: 0 auto;">
 
-            <div
-                style="margin: 3rem 0; padding: 2rem; background: var(--bg-surface); border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
-                <h2 style="margin-top: 0;">What is a CAS?</h2>
-                <p>A <strong>Consolidated Account Statement (CAS)</strong> is a document issued by depositories
-                    (NSDL/CDSL) or RTAs (CAMS/KFintech) that lists:</p>
-                <ul style="margin-bottom: 0;">
-                    <li>Every mutual fund unit you own (across all AMCs).</li>
-                    <li>Every stock you hold in your Demat account (if requested).</li>
-                    <li>All financial transactions (SIPs, redemptions, dividends).</li>
-                </ul>
-                <p style="margin-top: 1rem;">It is the "master record" of your financial life.</p>
-            </div>
+    <h2>What is a CAS?</h2>
+    <p>A <strong>Consolidated Account Statement (CAS)</strong> lists every mutual fund folio linked to your PAN, across all AMCs, with every purchase, SIP instalment, switch, redemption and dividend. It is issued free by the two registrars (RTAs), <strong>CAMS</strong> and <strong>KFintech</strong>. The depositories, NSDL and CDSL, issue a separate demat CAS that also includes shares. See <a href="/guides/cas-statement-explained/">CAS statement explained</a> for the differences.</p>
 
-            <h2>Step 1: Request Your Mailback CAS</h2>
-            <p>You don't need to log in or create an account. You can request a "Mailback CAS" directly from the RTA
-                websites.</p>
+    <h2>Step 1: Request a Detailed CAS from CAMS</h2>
+    <ol>
+      <li><strong>Open the CAMS CAS page</strong>: <a href="https://www.camsonline.com/Investors/Statements/Consolidated-Account-Statement" target="_blank" rel="noopener nofollow">camsonline.com → Investors → Statements → CAS - CAMS+KFintech</a>. No login is needed.</li>
+      <li><strong>Statement type: Detailed</strong>, and keep the <strong>CAMS+KFintech</strong> option so funds serviced by both RTAs are included.</li>
+      <li><strong>Period: Since Inception</strong>, for your complete history.</li>
+      <li><strong>Folio listing</strong>: include folios with zero balance if you want past redemptions and capital gains to show.</li>
+      <li><strong>Email, PAN and password</strong>: use the email registered with your folios. The password you choose here opens the PDF.</li>
+      <li><strong>Submit.</strong> The PDF comes from <code>donotreply@camsonline.com</code>, usually within a few minutes.</li>
+    </ol>
 
-            <h3>Option A: Via CAMS Online (Recommended)</h3>
-            <ol>
-                <li>Go to the <a href="https://www.camsonline.com/Investors/Statements/Consolidated-Account-Statement"
-                        target="_blank" rel="nofollow">CAMS CAS Request Page</a>.</li>
-                <li>Select <strong>"Detailed"</strong> statement type to see transaction history (crucial for XIRR).
-                </li>
-                <li>Enter your registered <strong>Email</strong> and <strong>PAN</strong>.</li>
-                <li>Set a <strong>Password</strong> (you will need this to open the PDF).</li>
-                <li>Click Submit.</li>
-            </ol>
+    <h2>Or request it from KFintech</h2>
+    <ol>
+      <li>Open <a href="https://mfs.kfintech.com/investor/General/ConsolidatedAccountStatement" target="_blank" rel="noopener nofollow">mfs.kfintech.com → Consolidated Account Statement</a>.</li>
+      <li>Choose <strong>Detailed</strong> and the full date range.</li>
+      <li>Enter your PAN and registered email and submit.</li>
+      <li>The PDF password is usually your <strong>PAN in capital letters</strong> (for example ABCDE1234F).</li>
+    </ol>
+    <p>One CAS from either RTA, with the combined option, is enough. You don't need both. For the RTA-specific details see the <a href="/cams-cas-statement-guide/">CAMS CAS guide</a> and the <a href="/kfintech-cas-statement-guide/">KFintech CAS guide</a>.</p>
 
-            <h3>Option B: Via KFintech</h3>
-            <ol>
-                <li>Visit the <a href="https://mfs.kfintech.com/investor/General/ConsolidatedAccountStatement"
-                        target="_blank" rel="nofollow">KFintech CAS Page</a>.</li>
-                <li>Choose "Detailed CAS".</li>
-                <li>Enter your details and password.</li>
-            </ol>
+    <h2>Detailed or Summary: which one?</h2>
+    <p>Always <strong>Detailed</strong>. A Summary CAS shows only today's units and value. Without dated transactions no tracker can calculate XIRR, SIP history, holding periods or short and long term capital gains.</p>
 
-            <h2>Step 2: Download the PDF</h2>
-            <p>Within 10-15 minutes, you will receive an email from <code>donotreply@camsonline.com</code> or KFintech.
-            </p>
-            <p>Open the email and download the attachment. The password to open the file is the one you set during the
-                request (or sometimes your PAN number, check the email instructions).</p>
+    <h2>Step 2: Import the CAS into a tracker</h2>
+    <p>Reading a 20-page PDF by hand is slow. In <a href="https://app.arthavi.com/register">Arthavi</a>:</p>
+    <ol>
+      <li>Click <strong>Import CAS</strong>.</li>
+      <li>Choose the PDF and enter its password.</li>
+      <li>Every folio, SIP, redemption and dividend is read, and your portfolio, <a href="/portfolio-xirr-tracker/">XIRR</a>, <a href="/capital-gains-tax-report/">capital gains</a> and <a href="/tools/mutual-fund-overlap/">fund overlap</a> appear in under a minute.</li>
+    </ol>
+    <p>The file and password go over an encrypted HTTPS connection and are used only to read the statement. Arthavi never asks for your broker login or access to your email. You can add a CAS for each family member and see them together in one <a href="/family-portfolio-tracker/">family view</a>.</p>
 
-            <div class="glass-panel" style="margin: 3rem 0; padding: 2.5rem; border: 1px solid var(--primary-glow);">
-                <h2 style="margin-top: 0; color: var(--primary-glow);">Step 3: Analyze with Arthavi</h2>
-                <p>Reading a raw PDF statement is tedious. It's pages and pages of tables.</p>
-                <p>Instead, use Arthavi's <strong>secure local parser</strong> to turn that PDF into a powerful
-                    dashboard.</p>
+    <h2>Why is my CAS not showing all my mutual funds?</h2>
+    <ul>
+      <li><strong>Different email on some folios.</strong> A CAS goes to the email you enter and covers the folios linked to it. Request one for each email you have used, or ask the AMC to update old folios.</li>
+      <li><strong>Funds held in demat form.</strong> Units bought through a broker in demat mode (some Zerodha Coin or Groww orders) are in the NSDL/CDSL CAS, not the CAMS/KFintech one. Add those funds manually in Arthavi.</li>
+      <li><strong>Summary instead of Detailed</strong>, or a date range that doesn't start at inception.</li>
+      <li><strong>Zero-balance folios excluded</strong>, so fully redeemed funds are missing.</li>
+    </ul>
 
-                <ol style="margin-top: 1.5rem;">
-                    <li>Go to <strong><a href="https://app.arthavi.com" style="color: var(--text-head);">Arthavi
-                                Dashboard</a></strong>.</li>
-                    <li>Click <strong>"Import Investments"</strong>.</li>
-                    <li>Select your downloaded PDF file and enter the password.</li>
-                </ol>
+    <h2>Can I import an NSDL or CDSL CAS?</h2>
+    <p>Not yet. Arthavi reads the Detailed CAS from CAMS or KFintech. If you upload an NSDL or CDSL statement, Arthavi tells you and shows how to request the CAMS + KFintech CAS instead. Stocks come in separately from your <a href="/stock-tradebook-import/">broker tradebook</a>.</p>
 
-                <p style="background: rgba(99, 102, 241, 0.1); padding: 1rem; border-radius: 8px; font-size: 0.9rem;">
-                    <strong>🔒 Security Note:</strong> Arthavi processes this file <em>inside your browser</em>. The
-                    file is uploaded over an encrypted connection and your financial data is never sold or shared.
-                </p>
+    <h2>How often should you download a new CAS?</h2>
+    <p>Once a month, after your SIP dates, is enough for most investors. Each new CAS confirms that every SIP instalment was credited and keeps your XIRR exact. Between imports, Arthavi updates NAVs daily, and <a href="/cas-delta-import/">re-importing a CAS</a> only adds what is new.</p>
 
-                <div style="margin-top: 2rem; text-align: center;">
-                    <a href="https://app.arthavi.com/register" class="btn btn-primary">Import My Investments</a>
-                </div>
-            </div>
+    <div style="text-align: center; margin: 3rem 0;">
+      <a href="https://app.arthavi.com/demo" class="btn btn-demo" style="padding: 1rem 2.5rem; font-size: 1.1rem;">
+        Try Arthavi Demo — No Signup Required
+      </a>
+      <p style="margin-top: 0.75rem; font-size: 0.88rem; color: var(--text-muted);">Free. No broker login. No ads.</p>
+    </div>
 
-            <h2>Why You Should Do This Monthly</h2>
-            <p>We verify your portfolio against the official RTA records to ensure:</p>
-            <ul>
-                <li><strong>No Missing Units:</strong> Ensure every SIP installment was actually credited.</li>
-                <li><strong>Dividend Checks:</strong> Verify if dividend payouts hit your bank account.</li>
-                <li><strong>True XIRR:</strong> Calculate returns based on actual transaction dates, not just current
-                    value.</li>
-            </ul>
+    <section id="faq" style="margin-top: 3rem;">
+      <h2>Frequently Asked Questions</h2>
+      {faqs.map(f => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+    </section>
 
-            <p>Stop guessing your net worth. Download your CAS today and see the full picture.</p>
-
-        </article>
-    </main>
+    <RelatedContent hub="cas" currentUrl="/blog/how-to-download-analyze-cams-cas-statement/" />
+  </article>
+</main>
 
 </Layout>

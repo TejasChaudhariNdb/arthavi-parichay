@@ -51,7 +51,7 @@ export default defineConfig({
     '/blog/5-reasons-stop-using-excel-portfolio-tracking.html': '/blog/5-reasons-stop-using-excel-portfolio-tracking/',
     '/blog/best-ad-free-portfolio-tracker-india-2026.html': '/blog/best-ad-free-portfolio-tracker-india-2026/',
     '/blog/excel-vs-portfolio-tracker.html': '/blog/5-reasons-stop-using-excel-portfolio-tracking/',
-    '/blog/guide-cams-cas-portfolio-tracker.html': '/blog/guide-cams-cas-portfolio-tracker/',
+    '/blog/guide-cams-cas-portfolio-tracker.html': '/blog/how-to-download-analyze-cams-cas-statement/',
     '/blog/how-to-download-analyze-cams-cas-statement.html': '/blog/how-to-download-analyze-cams-cas-statement/',
     '/blog/how-to-track-everything-in-3-steps.html': '/blog/how-to-track-everything-in-3-steps/',
     '/blog/how-to-track-family-portfolio-india.html': '/blog/how-to-track-family-portfolio-india/',

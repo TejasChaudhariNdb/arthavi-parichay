@@ -167,8 +167,8 @@ Yes (SEBI allows multiple demat accounts under one PAN). Track both in Arthavi b
 ### CAS Statement Explained (https://arthavi.com/guides/cas-statement-explained/)
 What is a CAS, what it contains (folios, transactions, NAVs), difference between CAMS and KFintech CAS, password explanation (PAN), and safety of sharing.
 
-### How to Import CAS from CAMS, KFintech & NSDL (https://arthavi.com/guides/how-to-import-cas-cams-kfintech-nsdl/)
-Step-by-step for CAMS (camsonline.com), KFintech (kfintech.com), and NSDL. Troubleshooting for missing funds.
+### How to Download and Import a CAMS / KFintech CAS (https://arthavi.com/blog/how-to-download-analyze-cams-cas-statement/)
+Step-by-step for CAMS (camsonline.com, CAS - CAMS+KFintech, Detailed, Since Inception) and KFintech (password usually PAN in capitals). Detailed vs Summary, troubleshooting for missing funds (other emails, demat-held units). NSDL/CDSL CAS import is not supported yet.
 
 ---
 
@@ -246,4 +246,4 @@ Step-by-step for CAMS (camsonline.com), KFintech (kfintech.com), and NSDL. Troub
 - All Calculators: https://arthavi.com/calculators/
 - Tracking Guide: https://arthavi.com/guides/how-to-track-mutual-funds-and-stocks-in-one-place/
 - CAS Explained: https://arthavi.com/guides/cas-statement-explained/
-- CAS Import Guide: https://arthavi.com/guides/how-to-import-cas-cams-kfintech-nsdl/
+- CAS Import Guide: https://arthavi.com/blog/how-to-download-analyze-cams-cas-statement/
