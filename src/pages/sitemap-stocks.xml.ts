@@ -10,9 +10,9 @@ export const GET: APIRoute = async () => {
   const lastmodDate = getLatestTradingDate();
   const baseUrl = 'https://arthavi.com';
 
-  // share-price pages canonicalise to the overview, so they are left out.
+  // share-price pages canonicalise to the overview, and financials pages are noindexed, so both are left out.
   // Overview pages get priority 1.0; sub-pages get 0.8.
-  const subroutes = ['', 'financials', 'dividend', 'shareholding-pattern', 'peer-comparison'];
+  const subroutes = ['', 'dividend', 'shareholding-pattern', 'peer-comparison']; // financials is noindexed
   const urlEntries: string[] = [];
 
   for (const stock of STOCK_SEED_DATA) {

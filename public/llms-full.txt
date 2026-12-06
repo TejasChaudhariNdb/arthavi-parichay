@@ -144,7 +144,7 @@ Calculate capital gains tax on equity and debt mutual fund redemptions for FY 20
 ## 6. Guides
 
 ### CAMS CAS Statement Guide (https://arthavi.com/cams-cas-statement-guide/)
-How to request the detailed CAMS Consolidated Account Statement (since inception), summary vs detailed, password, and what happens after upload to Arthavi.
+How to request the detailed CAMS Consolidated Account Statement (Specific Period from before the first investment), summary vs detailed, password, and what happens after upload to Arthavi.
 
 ### 9 Best Online Investment Tracker Tools in India (https://arthavi.com/blog/best-online-investment-tracker-india/)
 Comparison of Arthavi, INDmoney, Value Research, Groww, MFCentral, Zerodha Console, Kuvera, ET Money and MProfit by asset coverage, privacy, accuracy and cost.
@@ -165,10 +165,10 @@ Yes (SEBI allows multiple demat accounts under one PAN). Track both in Arthavi b
 5-step guide: Download CAS → Upload to Arthavi → Add stocks → View unified dashboard → Ask AI for insights.
 
 ### CAS Statement Explained (https://arthavi.com/guides/cas-statement-explained/)
-What is a CAS, what it contains (folios, transactions, NAVs), difference between CAMS and KFintech CAS, password explanation (PAN), and safety of sharing.
+What is a CAS, what it contains (folios, transactions, NAVs), difference between CAMS and KFintech CAS, password explanation (the password set on the request form; PAN only for NSDL/CDSL), and safety of sharing.
 
 ### How to Download and Import a CAMS / KFintech CAS (https://arthavi.com/blog/how-to-download-analyze-cams-cas-statement/)
-Step-by-step for CAMS (camsonline.com, CAS - CAMS+KFintech, Detailed, Since Inception) and KFintech (password usually PAN in capitals). Detailed vs Summary, troubleshooting for missing funds (other emails, demat-held units). NSDL/CDSL CAS import is not supported yet.
+Step-by-step for CAMS (camsonline.com, CAS - CAMS+KFintech, Detailed, Period: Specific Period from before the first investment, With zero balance folios) and KFintech (same options; PDF password is the one the investor sets on the form, not the PAN). Detailed vs Summary, troubleshooting for missing funds (other emails, demat-held units). NSDL/CDSL CAS import is not supported yet.
 
 ---
 

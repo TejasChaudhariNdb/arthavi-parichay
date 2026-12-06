@@ -8,6 +8,7 @@ import '@fontsource/inter/600.css';
 import '@fontsource/outfit/600.css';
 
 import { buildPageGraph, STABLE_IDS, ORGANIZATION_ENTITY, FOUNDER_ENTITY, WEBSITE_ENTITY, SOFTWARE_APPLICATION_ENTITY } from '../utils/schemaGenerator';
+import AuthorBox from '../components/AuthorBox.astro';
 
 interface Props {
   title: string;
@@ -101,6 +102,8 @@ if (schema) {
   });
 }
 const showUpdated = !!shownDate && /^\d{4}-\d{2}-\d{2}/.test(shownDate) && /^\/(blog|guides)\/.+/.test(Astro.url.pathname);
+// Author box on content pages: guides, blog posts, comparisons, calculators.
+const showAuthor = !noindex && /^\/(blog\/.+|guides\/.+|alternatives\/.+|compare\/.+|arthavi-vs-|tools\/.+|[a-z-]*calculator[a-z-]*\/|how-to-|cams-cas|kfintech-cas|research\/.+)/.test(Astro.url.pathname);
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -203,7 +206,7 @@ const showUpdated = !!shownDate && /^\d{4}-\d{2}-\d{2}/.test(shownDate) && /^\/(
 <body>
     <Header />
     <slot />
-    {showUpdated && (
+    {showAuthor ? <AuthorBox date={showUpdated ? shownDate : undefined} /> : showUpdated && (
         <p class="container" style="color: var(--text-muted); font-size: 0.85rem; margin-top: 2rem; margin-bottom: 1rem;">
             Last updated: <time datetime={shownDate!.slice(0, 10)}>{new Date(shownDate!.slice(0, 10)).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</time>
         </p>

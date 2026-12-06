@@ -19,8 +19,8 @@ const breadcrumbs = [
 ];
 
 const faqs = [
-  { q: "How do I download my CAMS CAS statement?", a: "Go to camsonline.com → Investors → Statements → CAS - CAMS+KFintech. Choose 'Detailed', period 'Since Inception', enter the email registered with your folios and your PAN, set a password and submit. The PDF reaches your email within a few minutes." },
-  { q: "What is the password of the CAMS CAS PDF?", a: "For CAMS, it is the password you typed when you requested the statement. For a KFintech CAS it is usually your PAN in capital letters (for example ABCDE1234F)." },
+  { q: "How do I download my CAMS CAS statement?", a: "Go to camsonline.com → Investors → Statements → CAS - CAMS+KFintech. Choose 'Detailed', set Period to 'Specific Period' with a From Date before your first investment, choose 'With zero balance folios', enter the email registered with your folios (PAN is optional), set a password and submit. The PDF reaches your email within a few minutes." },
+  { q: "What is the password of the CAMS CAS PDF?", a: "It is the password you typed on the request form. Both the CAMS and the KFintech forms ask you to set one; it is not your PAN. (NSDL and CDSL demat statements are different: they are usually locked with your PAN.)" },
   { q: "Should I choose a Detailed or Summary CAS?", a: "Detailed. A Summary CAS shows only current units and value, without dated transactions, so no tracker can calculate your XIRR, SIP history or capital gains from it." },
   { q: "Does the CAMS CAS include KFintech funds?", a: "Yes, if you pick the 'CAMS+KFintech' option. One Detailed CAS then covers mutual funds from all AMCs, whichever RTA services them." },
   { q: "Why is my CAS not showing all my mutual funds?", a: "Usually because some folios are registered under a different email, or because the units are held in demat form through a broker such as Zerodha or Groww. Request a CAS for each email you have used, and add demat-held funds manually." },
@@ -50,8 +50,8 @@ const schema = JSON.stringify({
       "totalTime": "PT5M",
       "step": [
         { "@type": "HowToStep", "name": "Open the CAMS CAS page", "text": "Go to camsonline.com → Investors → Statements → CAS - CAMS+KFintech." },
-        { "@type": "HowToStep", "name": "Choose Detailed, Since Inception", "text": "Select statement type 'Detailed' and period 'Since Inception' so every transaction is included." },
-        { "@type": "HowToStep", "name": "Enter email, PAN and a password", "text": "Use the email registered with your folios and your PAN, and choose a password for the PDF." },
+        { "@type": "HowToStep", "name": "Choose Detailed and a Specific Period", "text": "Select statement type 'Detailed', then Period 'Specific Period' with a From Date before your first investment, so every transaction is included." },
+        { "@type": "HowToStep", "name": "Enter your email and a password", "text": "Use the email registered with your folios (PAN is optional) and choose a password for the PDF." },
         { "@type": "HowToStep", "name": "Download the PDF from your email", "text": "CAMS emails the password-protected PDF within a few minutes." },
         { "@type": "HowToStep", "name": "Import it into Arthavi", "text": "In Arthavi, click Import CAS, choose the PDF and enter its password. Your funds, SIPs and XIRR appear in under a minute." }
       ]
@@ -80,7 +80,7 @@ const schema = JSON.stringify({
 
   <div class="aeo-answer-block fade-in" style="max-width: 780px; margin: 0 auto 2rem; padding: 1.5rem; border-radius: 16px; background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.2);">
     <p style="margin: 0; font-size: 1.05rem; line-height: 1.7; color: var(--text-body);">
-      <strong style="color: var(--text-head);">Short answer:</strong> on camsonline.com open <em>Investors → Statements → CAS - CAMS+KFintech</em>, choose <strong>Detailed</strong> and <strong>Since Inception</strong>, enter your registered email, PAN and a password, and submit. The PDF arrives by email in a few minutes, and it covers mutual funds from every AMC. Upload it to a tracker such as Arthavi to see every SIP, redemption and your true XIRR.
+      <strong style="color: var(--text-head);">Short answer:</strong> on camsonline.com open <em>Investors → Statements → CAS - CAMS+KFintech</em>, choose <strong>Detailed</strong>, set the period to <strong>Specific Period</strong> starting before your first investment, enter your registered email and a password, and submit. The PDF arrives by email in a few minutes, and it covers mutual funds from every AMC. Upload it to a tracker such as Arthavi to see every SIP, redemption and your true XIRR.
     </p>
   </div>
 
@@ -93,23 +93,28 @@ const schema = JSON.stringify({
     <ol>
       <li><strong>Open the CAMS CAS page</strong>: <a href="https://www.camsonline.com/Investors/Statements/Consolidated-Account-Statement" target="_blank" rel="noopener nofollow">camsonline.com → Investors → Statements → CAS - CAMS+KFintech</a>. No login is needed.</li>
       <li><strong>Statement type: Detailed</strong>, and keep the <strong>CAMS+KFintech</strong> option so funds serviced by both RTAs are included.</li>
-      <li><strong>Period: Since Inception</strong>, for your complete history.</li>
-      <li><strong>Folio listing</strong>: include folios with zero balance if you want past redemptions and capital gains to show.</li>
-      <li><strong>Email, PAN and password</strong>: use the email registered with your folios. The password you choose here opens the PDF.</li>
+      <li><strong>Period: Specific Period.</strong> The form defaults to the current financial year, which misses older purchases. Pick <em>Specific Period</em> and set the From Date before your first investment.</li>
+      <li><strong>Folio listing: With zero balance folios.</strong> The default, <em>Without zero balance folios</em>, leaves out funds you have fully redeemed, so their gains go missing.</li>
+      <li><strong>Email and password</strong>: the email is required and must be the one registered with your folios. PAN is optional. The password you choose here opens the PDF.</li>
       <li><strong>Submit.</strong> The PDF comes from <code>donotreply@camsonline.com</code>, usually within a few minutes.</li>
     </ol>
+
+    <figure style="margin: 1.5rem 0;">
+      <img src="/images/cams-cas-detailed-form-2026-12.webp" width="920" height="535" loading="lazy" alt="CAMS CAS request form with statement type Detailed selected, showing the Period options (Current Financial Year, Previous Financial Year, Specific Period), Folio listing options, Email (required) and PAN (optional)" style="width:100%; height:auto; border-radius: 10px; border: 1px solid rgba(255,255,255,.1);">
+      <figcaption style="font-size: .82rem; color: var(--text-muted); margin-top: .5rem;">The CAMS form as of 6 December 2026, with Detailed selected. Note the defaults you need to change: Period (current financial year) and Folio listing (without zero balance folios).</figcaption>
+    </figure>
 
     <h2>Or request it from KFintech</h2>
     <ol>
       <li>Open <a href="https://mfs.kfintech.com/investor/General/ConsolidatedAccountStatement" target="_blank" rel="noopener nofollow">mfs.kfintech.com → Consolidated Account Statement</a>.</li>
-      <li>Choose <strong>Detailed</strong> and the full date range.</li>
-      <li>Enter your PAN and registered email and submit.</li>
-      <li>The PDF password is usually your <strong>PAN in capital letters</strong> (for example ABCDE1234F).</li>
+      <li>Choose <strong>Detailed</strong> and a date range that starts before your first investment.</li>
+      <li>Tick <strong>With zero balance folio</strong>, enter your registered email, fill in the security check and submit.</li>
+      <li>Set a password on the form. That password, not your PAN, opens the PDF. PAN is optional here too.</li>
     </ol>
     <p>One CAS from either RTA, with the combined option, is enough. You don't need both. For the RTA-specific details see the <a href="/cams-cas-statement-guide/">CAMS CAS guide</a> and the <a href="/kfintech-cas-statement-guide/">KFintech CAS guide</a>.</p>
 
     <h2>Detailed or Summary: which one?</h2>
-    <p>Always <strong>Detailed</strong>. A Summary CAS shows only today's units and value. Without dated transactions no tracker can calculate XIRR, SIP history, holding periods or short and long term capital gains.</p>
+    <p>Always <strong>Detailed</strong>. The CAMS form selects Summary by default, so change it. A Summary CAS shows only today's units and value. Without dated transactions no tracker can calculate XIRR, SIP history, holding periods or short and long term capital gains.</p>
 
     <h2>Step 2: Import the CAS into a tracker</h2>
     <p>Reading a 20-page PDF by hand is slow. In <a href="https://app.arthavi.com/register">Arthavi</a>:</p>
@@ -120,12 +125,14 @@ const schema = JSON.stringify({
     </ol>
     <p>The file and password go over an encrypted HTTPS connection and are used only to read the statement. Arthavi never asks for your broker login or access to your email. You can add a CAS for each family member and see them together in one <a href="/family-portfolio-tracker/">family view</a>.</p>
 
+    <p>Why this matters: in the 532 family portfolios behind our <a href="/research/how-indian-families-invest-2026/">2026 investor data report</a>, 48% held 10 or more funds and 63% held two or more funds in the same category. Spread across AMCs and apps, that is hard to see without one combined statement.</p>
+
     <h2>Why is my CAS not showing all my mutual funds?</h2>
     <ul>
       <li><strong>Different email on some folios.</strong> A CAS goes to the email you enter and covers the folios linked to it. Request one for each email you have used, or ask the AMC to update old folios.</li>
       <li><strong>Funds held in demat form.</strong> Units bought through a broker in demat mode (some Zerodha Coin or Groww orders) are in the NSDL/CDSL CAS, not the CAMS/KFintech one. Add those funds manually in Arthavi.</li>
-      <li><strong>Summary instead of Detailed</strong>, or a date range that doesn't start at inception.</li>
-      <li><strong>Zero-balance folios excluded</strong>, so fully redeemed funds are missing.</li>
+      <li><strong>Summary instead of Detailed</strong>, or the default period (current financial year) instead of a Specific Period that starts before your first investment.</li>
+      <li><strong>"Without zero balance folios"</strong> (the default) was left selected, so fully redeemed funds are missing.</li>
     </ul>
 
     <h2>Can I import an NSDL or CDSL CAS?</h2>

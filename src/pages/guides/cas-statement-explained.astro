@@ -38,9 +38,9 @@ const schema = JSON.stringify({
       "totalTime": "PT3M",
       "step": [
         { "@type": "HowToStep", "name": "Visit CAMS or KFintech website", "text": "Go to camsonline.com or kfintech.com and navigate to the CAS/Consolidated Statement section." },
-        { "@type": "HowToStep", "name": "Enter your email and PAN", "text": "Provide the email address and PAN registered with your mutual fund folios." },
+        { "@type": "HowToStep", "name": "Enter your email and PAN", "text": "Provide the email address registered with your mutual fund folios (PAN is optional) and set a password for the PDF." },
         { "@type": "HowToStep", "name": "Select statement type", "text": "Choose 'Detailed Statement' with transaction history (not just summary)." },
-        { "@type": "HowToStep", "name": "Download the PDF", "text": "The CAS PDF is emailed to you within minutes. It's password-protected with your PAN." },
+        { "@type": "HowToStep", "name": "Download the PDF", "text": "The CAS PDF is emailed to you within minutes. It's protected with the password you set on the request form." },
         { "@type": "HowToStep", "name": "Upload to Arthavi", "text": "Upload the CAS PDF to Arthavi for automatic portfolio import in under 30 seconds." }
       ]
     },
@@ -51,7 +51,7 @@ const schema = JSON.stringify({
         { "@type": "Question", "name": "What is the difference between CAS from CAMS and CAS from KFintech?", "acceptedAnswer": { "@type": "Answer", "text": "CAMS and KFintech are the two Registrar and Transfer Agents (RTAs) in India. Each covers different AMCs. To get a complete CAS covering all your mutual funds, you can request it from either — both provide a consolidated view of holdings across all AMCs regardless of the RTA." } },
         { "@type": "Question", "name": "Is CAS statement safe to share with a portfolio tracker?", "acceptedAnswer": { "@type": "Answer", "text": "A CAS is a read-only document that contains transaction history but not your bank account details, passwords, or trading credentials. It's safe to upload to a trusted tracker like Arthavi, which uses it only to build your portfolio, does not store the PDF, and never sells or shares it." } },
         { "@type": "Question", "name": "How often is CAS generated?", "acceptedAnswer": { "@type": "Answer", "text": "CAMS and KFintech can generate a CAS on-demand whenever you request it. SEBI also mandates that RTAs send a monthly CAS via email if you've had transactions during the month, and a half-yearly CAS in September and March." } },
-        { "@type": "Question", "name": "What is the password for CAS PDF?", "acceptedAnswer": { "@type": "Answer", "text": "The CAS PDF is password-protected with your PAN number (in uppercase). For example, if your PAN is ABCDE1234F, that's the PDF password." } }
+        { "@type": "Question", "name": "What is the password for CAS PDF?", "acceptedAnswer": { "@type": "Answer", "text": "A CAMS or KFintech CAS opens with the password you set on the request form; both forms ask you to choose one. An NSDL or CDSL demat CAS is usually locked with your PAN in capital letters (for example ABCDE1234F)." } }
       ]
     }
   ]
@@ -99,7 +99,7 @@ const schema = JSON.stringify({
       <li><strong>Visit CAMS or KFintech</strong> — Go to <a href="https://www.camsonline.com/Investors/Statements/Consolidated-Account-Statement" target="_blank" rel="noopener">camsonline.com</a> or <a href="https://mfs.kfintech.com/investor/General/ConsolidatedAccountStatement" target="_blank" rel="noopener">kfintech.com</a></li>
       <li><strong>Enter your email and PAN</strong> — Use the email registered with your mutual fund folios</li>
       <li><strong>Select "Detailed" statement</strong> — Choose the detailed/transaction-level option, not just summary</li>
-      <li><strong>Receive via email</strong> — The PDF arrives in minutes, password-protected with your PAN</li>
+      <li><strong>Receive via email</strong> — The PDF arrives in minutes, protected with the password you set on the request form</li>
       <li><strong>Upload to Arthavi</strong> — Import the PDF for instant portfolio tracking</li>
     </ol>
     <p>For step-by-step screenshots, see: <a href="/blog/how-to-download-analyze-cams-cas-statement/">How to import CAS from CAMS, KFintech, and NSDL</a>.</p>
@@ -111,7 +111,7 @@ const schema = JSON.stringify({
     <p>Yes. A CAS is a <strong>read-only document</strong> — it does not contain your bank account details, trading passwords, or demat credentials. Uploading it to a trusted tracker like Arthavi (which receives it over an encrypted connection) is far safer than sharing broker login credentials or granting Gmail read access.</p>
 
     <h2>What is the password for CAS PDF?</h2>
-    <p>The CAS PDF is password-protected with your <strong>PAN number in uppercase</strong>. For example, if your PAN is ABCDE1234F, enter that as the PDF password. Enter the same password when you upload it to Arthavi; the upload uses an encrypted HTTPS connection.</p>
+    <p>A CAMS or KFintech CAS opens with the <strong>password you set on the request form</strong>; both forms ask you to choose one. An NSDL or CDSL demat CAS is usually locked with your PAN in capital letters (for example ABCDE1234F). Enter the same password when you upload it to Arthavi; the upload uses an encrypted HTTPS connection.</p>
 
     <div style="text-align: center; margin: 3rem 0;">
       <a href="https://app.arthavi.com/demo" class="btn btn-demo" style="padding: 1rem 2.5rem; font-size: 1.1rem;">
@@ -125,7 +125,7 @@ const schema = JSON.stringify({
       <h3>What is a CAS statement?</h3>
       <p>A Consolidated Account Statement (CAS) is an official SEBI document from CAMS or KFintech with your complete mutual fund history across all AMCs.</p>
       <h3>What is the CAS PDF password?</h3>
-      <p>Your PAN number in uppercase (e.g., ABCDE1234F).</p>
+      <p>For a CAMS or KFintech CAS, the password you set when requesting it. For an NSDL or CDSL demat CAS, usually your PAN in capital letters (e.g., ABCDE1234F).</p>
       <h3>Is CAS safe to share with a portfolio tracker?</h3>
       <p>Yes. CAS is read-only and doesn't contain bank/trading credentials. Arthavi receives it over an encrypted connection.</p>
       <h3>How often should I download CAS?</h3>

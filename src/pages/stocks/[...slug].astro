@@ -73,6 +73,7 @@ const stockData = {
 // Bake real numbers into the HTML at build time (crawlers do not run the browser update below)
 const snap = await getStockSnapshot(stockSlug);
 const noPriceData = snap === false; // API has no price for this stock: noindex instead of showing ₹0.00
+// financials tab: Google barely shows it (89 pages, 371 impressions, 2 clicks in 90 days to 2026-12-06), keep it out of the index.
 const round2 = (o: Record<string, any>) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === 'number' && !Number.isInteger(v) ? +v.toFixed(2) : v]));
 if (snap) {
   Object.assign(stockData, { price: snap.price, change: snap.change ?? 0, changePercent: snap.changePercent ?? 0, executives: snap.executives || [] });
@@ -370,7 +371,7 @@ const breadcrumb = { items: breadcrumbItems };
   canonical={canonicalUrl}
   schema={schemaGraph}
   breadcrumb={breadcrumb}
-  noindex={noPriceData}
+  noindex={noPriceData || activeTab === 'financials'}
 >
   <!-- Sticky Stock Header Bar on Scroll -->
   <div id="sticky-stock-bar" class="sticky-stock-bar hidden">

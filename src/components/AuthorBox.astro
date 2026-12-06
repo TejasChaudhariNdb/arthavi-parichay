@@ -1,0 +1,32 @@
+---
+// Visible author for guides, blog posts, comparisons and calculators (same person as FOUNDER_ENTITY in schemaGenerator.ts).
+interface Props { date?: string }
+const { date } = Astro.props;
+const shown = date && /^\d{4}-\d{2}-\d{2}/.test(date)
+  ? new Date(date.slice(0, 10)).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+  : null;
+---
+<aside class="container author-box" aria-label="About the author">
+  <div class="author-avatar" aria-hidden="true">T</div>
+  <div>
+    <p class="author-name">Written by <a href="/about/" rel="author">Tejas Chaudhari</a>, founder of Arthavi</p>
+    <p class="author-bio">Full stack developer from Pune with 7+ years of building web applications. He built Arthavi to solve his own portfolio tracking problem, and answers its users' support questions himself.</p>
+    <p class="author-meta">
+      {shown && <>Last updated <time datetime={date!.slice(0, 10)}>{shown}</time> · </>}
+      <a href="https://x.com/tejas038" target="_blank" rel="noopener">X</a> ·
+      <a href="https://www.linkedin.com/in/tejas038" target="_blank" rel="noopener">LinkedIn</a> ·
+      <a href="/methodology/">How we calculate</a>
+    </p>
+  </div>
+</aside>
+
+<style>
+  .author-box { display: flex; gap: 1rem; align-items: flex-start; max-width: 800px; margin: 2.5rem auto 1rem; padding: 1.1rem 1.25rem; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; background: rgba(255,255,255,.02); }
+  .author-avatar { width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .author-box p { margin: 0; }
+  .author-name { font-weight: 600; color: var(--text-head); font-size: .92rem; }
+  .author-name a { color: var(--text-head); }
+  .author-bio { color: var(--text-muted); font-size: .85rem; line-height: 1.6; margin: .3rem 0 !important; }
+  .author-meta { color: var(--text-muted); font-size: .8rem; }
+  .author-meta a { color: #a5b4fc; }
+</style>
