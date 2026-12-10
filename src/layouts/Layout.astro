@@ -277,7 +277,7 @@ const showAuthor =
           capture_pageview: true,
         });
 
-        // Track custom CTA events globally across the site
+        // tTrack custom CTA events globally across the site
         document.addEventListener("click", (event) => {
           const target = event.target as HTMLElement;
           const link = target.closest("a");
