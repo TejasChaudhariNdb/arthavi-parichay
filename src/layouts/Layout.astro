@@ -1,14 +1,21 @@
 ---
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import FloatingBottomBar from '../components/FloatingBottomBar.astro';
-import '../styles/global.css';
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/600.css';
-import '@fontsource/outfit/600.css';
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import FloatingBottomBar from "../components/FloatingBottomBar.astro";
+import "../styles/global.css";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/outfit/600.css";
 
-import { buildPageGraph, STABLE_IDS, ORGANIZATION_ENTITY, FOUNDER_ENTITY, WEBSITE_ENTITY, SOFTWARE_APPLICATION_ENTITY } from '../utils/schemaGenerator';
-import AuthorBox from '../components/AuthorBox.astro';
+import {
+  buildPageGraph,
+  STABLE_IDS,
+  ORGANIZATION_ENTITY,
+  FOUNDER_ENTITY,
+  WEBSITE_ENTITY,
+  SOFTWARE_APPLICATION_ENTITY,
+} from "../utils/schemaGenerator";
+import AuthorBox from "../components/AuthorBox.astro";
 
 interface Props {
   title: string;
@@ -23,13 +30,26 @@ interface Props {
   dateModified?: string; // YYYY-MM-DD; sets dateModified on the page's WebPage/Article node (adds a WebPage if none)
 }
 
-const { title, description, keywords, schema, canonical = "https://arthavi.com" + Astro.url.pathname, noindex = false, breadcrumb, dateModified } = Astro.props;
+const {
+  title,
+  description,
+  keywords,
+  schema,
+  canonical = "https://arthavi.com" + Astro.url.pathname,
+  noindex = false,
+  breadcrumb,
+  dateModified,
+} = Astro.props;
 // Google cuts titles after ~60 chars and descriptions after ~160; flag new pages at build time.
-if (title.length > 60) console.warn(`[seo] title ${title.length} chars on ${Astro.url.pathname}`);
-if (description && description.length > 160) console.warn(`[seo] description ${description.length} chars on ${Astro.url.pathname}`);
+if (title.length > 60)
+  console.warn(`[seo] title ${title.length} chars on ${Astro.url.pathname}`);
+if (description && description.length > 160)
+  console.warn(
+    `[seo] description ${description.length} chars on ${Astro.url.pathname}`,
+  );
 
 // Generate or assemble unified single @graph schema
-let finalSchema = '';
+let finalSchema = "";
 // Visible "Last updated" for blog posts and guides, taken from the page's own Article dates (never invented).
 let shownDate: string | undefined = dateModified;
 
@@ -39,58 +59,89 @@ if (schema) {
     let existingNodes: any[] = [];
     if (Array.isArray(parsed)) {
       existingNodes = parsed;
-    } else if (parsed['@graph'] && Array.isArray(parsed['@graph'])) {
-      existingNodes = parsed['@graph'];
+    } else if (parsed["@graph"] && Array.isArray(parsed["@graph"])) {
+      existingNodes = parsed["@graph"];
     } else {
       existingNodes = [parsed];
     }
     const nodes = [...existingNodes];
 
-    const hasOrg = nodes.some((n: any) => n['@id'] === STABLE_IDS.organization);
-    const hasFounder = nodes.some((n: any) => n['@id'] === STABLE_IDS.founder);
-    const hasWebsite = nodes.some((n: any) => n['@id'] === STABLE_IDS.website);
-    const hasSoftware = nodes.some((n: any) => n['@id'] === STABLE_IDS.software);
+    const hasOrg = nodes.some((n: any) => n["@id"] === STABLE_IDS.organization);
+    const hasFounder = nodes.some((n: any) => n["@id"] === STABLE_IDS.founder);
+    const hasWebsite = nodes.some((n: any) => n["@id"] === STABLE_IDS.website);
+    const hasSoftware = nodes.some(
+      (n: any) => n["@id"] === STABLE_IDS.software,
+    );
 
     if (!hasOrg) nodes.unshift(ORGANIZATION_ENTITY);
     if (!hasFounder) nodes.unshift(FOUNDER_ENTITY);
     if (!hasWebsite) nodes.unshift(WEBSITE_ENTITY);
     if (!hasSoftware) nodes.unshift(SOFTWARE_APPLICATION_ENTITY);
 
-    if (breadcrumb && !nodes.some((n: any) => n['@type'] === 'BreadcrumbList')) {
+    if (
+      breadcrumb &&
+      !nodes.some((n: any) => n["@type"] === "BreadcrumbList")
+    ) {
       nodes.push({
         "@type": "BreadcrumbList",
         "@id": `${canonical}#breadcrumb`,
-        "itemListElement": breadcrumb.items.map((item, index) => ({
+        itemListElement: breadcrumb.items.map((item, index) => ({
           "@type": "ListItem",
-          "position": index + 1,
-          "name": item.name,
-          "item": item.url
-        }))
+          position: index + 1,
+          name: item.name,
+          item: item.url,
+        })),
       });
     }
 
     if (dateModified) {
-      const pageTypes = ['WebPage', 'Article', 'BlogPosting', 'CollectionPage', 'TechArticle', 'NewsArticle'];
-      const pageNodes = nodes.filter((n: any) => pageTypes.includes(n['@type']));
-      if (pageNodes.length) pageNodes.forEach((n: any) => { n.dateModified = dateModified; });
-      else nodes.push({ "@type": "WebPage", "@id": `${canonical}#webpage`, "url": canonical, "name": title, "description": description, "dateModified": dateModified });
+      const pageTypes = [
+        "WebPage",
+        "Article",
+        "BlogPosting",
+        "CollectionPage",
+        "TechArticle",
+        "NewsArticle",
+      ];
+      const pageNodes = nodes.filter((n: any) =>
+        pageTypes.includes(n["@type"]),
+      );
+      if (pageNodes.length)
+        pageNodes.forEach((n: any) => {
+          n.dateModified = dateModified;
+        });
+      else
+        nodes.push({
+          "@type": "WebPage",
+          "@id": `${canonical}#webpage`,
+          url: canonical,
+          name: title,
+          description: description,
+          dateModified: dateModified,
+        });
     }
 
     if (!shownDate) {
-      const art = nodes.find((n: any) => ['Article', 'BlogPosting', 'TechArticle', 'NewsArticle'].includes(n['@type']) && (n.dateModified || n.datePublished));
+      const art = nodes.find(
+        (n: any) =>
+          ["Article", "BlogPosting", "TechArticle", "NewsArticle"].includes(
+            n["@type"],
+          ) &&
+          (n.dateModified || n.datePublished),
+      );
       shownDate = art?.dateModified || art?.datePublished;
     }
 
     finalSchema = JSON.stringify({
       "@context": "https://schema.org",
-      "@graph": nodes
+      "@graph": nodes,
     });
   } catch {
     finalSchema = buildPageGraph({
       canonical,
       title,
       description,
-      breadcrumbs: breadcrumb?.items
+      breadcrumbs: breadcrumb?.items,
     });
   }
 } else {
@@ -98,122 +149,188 @@ if (schema) {
     canonical,
     title,
     description,
-    breadcrumbs: breadcrumb?.items
+    breadcrumbs: breadcrumb?.items,
   });
 }
-const showUpdated = !!shownDate && /^\d{4}-\d{2}-\d{2}/.test(shownDate) && /^\/(blog|guides)\/.+/.test(Astro.url.pathname);
+const showUpdated =
+  !!shownDate &&
+  /^\d{4}-\d{2}-\d{2}/.test(shownDate) &&
+  /^\/(blog|guides)\/.+/.test(Astro.url.pathname);
 // Author box on content pages: guides, blog posts, comparisons, calculators.
-const showAuthor = !noindex && /^\/(blog\/.+|guides\/.+|alternatives\/.+|compare\/.+|arthavi-vs-|tools\/.+|[a-z-]*calculator[a-z-]*\/|how-to-|cams-cas|kfintech-cas|research\/.+)/.test(Astro.url.pathname);
+const showAuthor =
+  !noindex &&
+  /^\/(blog\/.+|guides\/.+|alternatives\/.+|compare\/.+|arthavi-vs-|tools\/.+|[a-z-]*calculator[a-z-]*\/|how-to-|cams-cas|kfintech-cas|research\/.+)/.test(
+    Astro.url.pathname,
+  );
 ---
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
-    <meta name="description" content={description}>
-    
-    <link rel="canonical" href={canonical}>
-    <link rel="sitemap" href="/sitemap-index.xml">
-    <link rel="icon" href="/images/favicon.ico">
-    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+    <meta name="description" content={description} />
+
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href="/images/favicon.ico" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/images/apple-touch-icon.png"
+    />
 
     <!-- LCP Image Preload for Mobile & Desktop -->
-    <link rel="preload" as="image" href="/images/app/dashboard.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
-    <link rel="preload" as="image" href="/images/app/dashboard_laptop.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
+    <link
+      rel="preload"
+      as="image"
+      href="/images/app/dashboard.webp"
+      type="image/webp"
+      media="(max-width: 768px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/images/app/dashboard_laptop.webp"
+      type="image/webp"
+      media="(min-width: 769px)"
+      fetchpriority="high"
+    />
 
-    {finalSchema && <script type="application/ld+json" set:html={finalSchema} />}
+    {finalSchema && (
+      <script type="application/ld+json" set:html={finalSchema} />
+    )}
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content={canonical}>
-    <meta property="og:title" content={title}>
-    <meta property="og:description" content={description}>
-    <meta property="og:image" content="https://arthavi.com/images/og-image.png">
-    <meta property="og:site_name" content="Arthavi">
-    <meta property="og:locale" content="en_IN">
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta
+      property="og:image"
+      content="https://arthavi.com/images/og-image.png"
+    />
+    <meta property="og:site_name" content="Arthavi" />
+    <meta property="og:locale" content="en_IN" />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content={canonical}>
-    <meta property="twitter:title" content={title}>
-    <meta property="twitter:description" content={description}>
-    <meta property="twitter:image" content="https://arthavi.com/images/og-image.png">
-    <meta name="twitter:creator" content="@tejas038">
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonical} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta
+      property="twitter:image"
+      content="https://arthavi.com/images/og-image.png"
+    />
+    <meta name="twitter:creator" content="@tejas038" />
 
-    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"}>
-    <meta name="theme-color" content="#0B0E14">
-
-
-
+    <meta
+      name="robots"
+      content={noindex ? "noindex, follow" : "index, follow"}
+    />
+    <meta name="theme-color" content="#0B0E14" />
 
     <!-- HTTPS redirect -->
     <script is:inline>
-        if (location.protocol === 'http:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
-            location.replace('https:' + location.href.substring(location.protocol.length));
-        }
+      if (
+        location.protocol === "http:" &&
+        location.hostname !== "localhost" &&
+        location.hostname !== "127.0.0.1"
+      ) {
+        location.replace(
+          "https:" + location.href.substring(location.protocol.length),
+        );
+      }
     </script>
 
     <!-- Google tag (gtag.js) -->
-    <script async is:inline src="https://www.googletagmanager.com/gtag/js?id=G-RQMEP6S2H9"></script>
+    <script
+      async
+      is:inline
+      src="https://www.googletagmanager.com/gtag/js?id=G-RQMEP6S2H9"
+    ></script>
     <script is:inline>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-RQMEP6S2H9');
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-RQMEP6S2H9");
     </script>
 
     <!-- PostHog Integration -->
     <script>
-        import posthog from 'posthog-js';
-        const key = import.meta.env.PUBLIC_POSTHOG_KEY;
-        const host = import.meta.env.PUBLIC_POSTHOG_HOST || 'https://us.i.posthog.com';
-        // Local previews must not send events to the production project.
-        const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
-        if (key && !isLocal) {
-            posthog.init(key, {
-                api_host: host,
-                persistence: 'cookie',
-                cross_subdomain_cookie: true,
-                autocapture: false,
-                capture_pageview: true,
-            });
+      import posthog from "posthog-js";
+      const key = import.meta.env.PUBLIC_POSTHOG_KEY;
+      const host =
+        import.meta.env.PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com";
+      // Local previews must not send events to the production project.
+      const isLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
+      if (key && !isLocal) {
+        posthog.init(key, {
+          api_host: host,
+          persistence: "cookie",
+          cross_subdomain_cookie: true,
+          autocapture: false,
+          capture_pageview: true,
+        });
 
-            // Track custom CTA events globally across the site
-            document.addEventListener('click', (event) => {
-                const target = event.target as HTMLElement;
-                const link = target.closest('a');
-                if (link && link.href) {
-                    if (link.href.includes('app.arthavi.com/demo')) {
-                        posthog.capture('demo_clicked', {
-                            target_url: link.href,
-                            button_text: link.innerText?.trim() || link.textContent?.trim(),
-                            page_path: window.location.pathname
-                        });
-                    } else if (link.href.includes('app.arthavi.com/register') || link.href === 'https://app.arthavi.com' || link.href === 'https://app.arthavi.com/') {
-                        posthog.capture('create_account_clicked', {
-                            target_url: link.href,
-                            button_text: link.innerText?.trim() || link.textContent?.trim(),
-                            page_path: window.location.pathname
-                        });
-                    }
-                }
-            });
-        }
+        // Track custom CTA events globally across the site
+        document.addEventListener("click", (event) => {
+          const target = event.target as HTMLElement;
+          const link = target.closest("a");
+          if (link && link.href) {
+            if (link.href.includes("app.arthavi.com/demo")) {
+              posthog.capture("demo_clicked", {
+                target_url: link.href,
+                button_text: link.innerText?.trim() || link.textContent?.trim(),
+                page_path: window.location.pathname,
+              });
+            } else if (
+              link.href.includes("app.arthavi.com/register") ||
+              link.href === "https://app.arthavi.com" ||
+              link.href === "https://app.arthavi.com/"
+            ) {
+              posthog.capture("create_account_clicked", {
+                target_url: link.href,
+                button_text: link.innerText?.trim() || link.textContent?.trim(),
+                page_path: window.location.pathname,
+              });
+            }
+          }
+        });
+      }
     </script>
-</head>
+  </head>
 
-<body>
+  <body>
     <Header />
     <slot />
-    {showAuthor ? <AuthorBox date={showUpdated ? shownDate : undefined} /> : showUpdated && (
-        <p class="container" style="color: var(--text-muted); font-size: 0.85rem; margin-top: 2rem; margin-bottom: 1rem;">
-            Last updated: <time datetime={shownDate!.slice(0, 10)}>{new Date(shownDate!.slice(0, 10)).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</time>
+    {showAuthor ? (
+      <AuthorBox date={showUpdated ? shownDate : undefined} />
+    ) : (
+      showUpdated && (
+        <p
+          class="container"
+          style="color: var(--text-muted); font-size: 0.85rem; margin-top: 2rem; margin-bottom: 1rem;"
+        >
+          Last updated:{" "}
+          <time datetime={shownDate!.slice(0, 10)}>
+            {new Date(shownDate!.slice(0, 10)).toLocaleDateString("en-IN", {
+              day: "numeric",
+              month: "short",
+              year: "numeric",
+              timeZone: "UTC",
+            })}
+          </time>
         </p>
+      )
     )}
     <Footer />
     <FloatingBottomBar />
-    
+
     <script is:inline src="/scripts.js" defer></script>
-</body>
+  </body>
 </html>
