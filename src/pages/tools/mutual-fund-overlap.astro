@@ -77,12 +77,12 @@ const schema = JSON.stringify({
   </div>
 
   <div id="overlap-tool" class="fade-in delay-100" style="max-width: 800px; margin: 0 auto 3rem;">
-    <div style="background: var(--bg-surface); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 2rem;">
+    <div style="background: var(--bg-surface); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.08); border-radius: 16px; padding: 2rem;">
       <h2 style="font-size: 1.1rem; margin-bottom: 1.5rem;">Compare Two Mutual Funds</h2>
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
         <div>
           <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 0.4rem;">Fund 1</label>
-          <select id="fund1" style="width: 100%; padding: 0.65rem; border-radius: 10px; background: var(--bg-main); border: 1px solid rgba(255,255,255,0.1); color: var(--text-head); font-size: 0.9rem;">
+          <select id="fund1" style="width: 100%; padding: 0.65rem; border-radius: 10px; background: var(--bg-main); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.1); color: var(--text-head); font-size: 0.9rem;">
             <option value="parag-parikh-flexi">Parag Parikh Flexi Cap Fund</option>
             <option value="mirae-large-mid">Mirae Asset Large & Midcap Fund</option>
             <option value="axis-bluechip">Axis Bluechip Fund</option>
@@ -95,7 +95,7 @@ const schema = JSON.stringify({
         </div>
         <div>
           <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 0.4rem;">Fund 2</label>
-          <select id="fund2" style="width: 100%; padding: 0.65rem; border-radius: 10px; background: var(--bg-main); border: 1px solid rgba(255,255,255,0.1); color: var(--text-head); font-size: 0.9rem;">
+          <select id="fund2" style="width: 100%; padding: 0.65rem; border-radius: 10px; background: var(--bg-main); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.1); color: var(--text-head); font-size: 0.9rem;">
             <option value="mirae-large-mid">Mirae Asset Large & Midcap Fund</option>
             <option value="parag-parikh-flexi">Parag Parikh Flexi Cap Fund</option>
             <option value="axis-bluechip">Axis Bluechip Fund</option>
@@ -110,7 +110,7 @@ const schema = JSON.stringify({
       <button id="check-overlap-btn" type="button" style="width: 100%; padding: 0.85rem; border-radius: 12px; background: linear-gradient(135deg, #5457e5, #7c3aed); color: white; font-weight: 600; font-size: 1rem; border: none; cursor: pointer; box-shadow: 0 8px 20px rgba(99,102,241,0.3);">Check Overlap</button>
     </div>
 
-    <div id="overlap-result" style="display: none; margin-top: 1.5rem; background: var(--bg-surface); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 2rem;">
+    <div id="overlap-result" style="display: none; margin-top: 1.5rem; background: var(--bg-surface); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.08); border-radius: 16px; padding: 2rem;">
       <div style="text-align: center; margin-bottom: 1.5rem;">
         <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Portfolio Overlap</p>
         <p id="overlap-pct" style="font-size: 3rem; font-weight: 700; color: var(--text-head); margin: 0; font-family: var(--font-heading);"></p>
@@ -190,20 +190,20 @@ const schema = JSON.stringify({
     pctEl.textContent = pct + '%';
     const verdictEl = document.getElementById('overlap-verdict');
     if (f1 === f2) {
-      pctEl.textContent = '100%'; pctEl.style.color = '#f87171';
-      verdictEl.textContent = 'Same fund selected. Choose different funds.'; verdictEl.style.color = '#f87171';
+      pctEl.textContent = '100%'; pctEl.style.color = 'var(--lt-red, #f87171)';
+      verdictEl.textContent = 'Same fund selected. Choose different funds.'; verdictEl.style.color = 'var(--lt-red, #f87171)';
     } else if (pct > 50) {
-      pctEl.style.color = '#f87171';
-      verdictEl.textContent = '⚠ High overlap — consider keeping only one of these funds.'; verdictEl.style.color = '#f87171';
+      pctEl.style.color = 'var(--lt-red, #f87171)';
+      verdictEl.textContent = '⚠ High overlap — consider keeping only one of these funds.'; verdictEl.style.color = 'var(--lt-red, #f87171)';
     } else if (pct > 30) {
-      pctEl.style.color = '#fbbf24';
-      verdictEl.textContent = '⚡ Moderate overlap — review if both are necessary.'; verdictEl.style.color = '#fbbf24';
+      pctEl.style.color = 'var(--lt-amber, #fbbf24)';
+      verdictEl.textContent = '⚡ Moderate overlap — review if both are necessary.'; verdictEl.style.color = 'var(--lt-amber, #fbbf24)';
     } else {
-      pctEl.style.color = '#34d399';
-      verdictEl.textContent = '✓ Low overlap — good diversification.'; verdictEl.style.color = '#34d399';
+      pctEl.style.color = 'var(--lt-green, #34d399)';
+      verdictEl.textContent = '✓ Low overlap — good diversification.'; verdictEl.style.color = 'var(--lt-green, #34d399)';
     }
     const stocksDiv = document.getElementById('common-stocks');
-    stocksDiv.innerHTML = common.length > 0 ? common.map(s => `<span style="padding:0.35rem 0.75rem;border-radius:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);font-size:0.85rem;color:var(--text-body);">${s}</span>`).join('') : '<p style="color:var(--text-muted);font-size:0.9rem;">No common stocks found — great diversification!</p>';
+    stocksDiv.innerHTML = common.length > 0 ? common.map(s => `<span style="padding:0.35rem 0.75rem;border-radius:8px;background:rgba(var(--lt-fg-rgb, 255,255,255),0.06);border:1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.1);font-size:0.85rem;color:var(--text-body);">${s}</span>`).join('') : '<p style="color:var(--text-muted);font-size:0.9rem;">No common stocks found — great diversification!</p>';
   };
 })();
 </script>

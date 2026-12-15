@@ -471,21 +471,21 @@ const schemaData = {
           </div>
           <div class="hub-about-cards">
             <div class="hub-about-card" style="border-color: rgba(99,102,241,0.3);">
-              <div class="about-card-icon" style="background: rgba(99,102,241,0.12); color:#818cf8;">💳</div>
+              <div class="about-card-icon" style="background: rgba(99,102,241,0.12); color:var(--lt-indigo, #818cf8);">💳</div>
               <div>
                 <strong>EMI Formula</strong>
                 <code>EMI = [P × R × (1+R)^N] / [(1+R)^N – 1]</code>
               </div>
             </div>
             <div class="hub-about-card" style="border-color: rgba(16,185,129,0.3);">
-              <div class="about-card-icon" style="background: rgba(16,185,129,0.12); color:#34d399;">📈</div>
+              <div class="about-card-icon" style="background: rgba(16,185,129,0.12); color:var(--lt-green, #34d399);">📈</div>
               <div>
                 <strong>SIP Formula</strong>
                 <code>FV = P × [(1 + r)^n – 1] / r × (1 + r)</code>
               </div>
             </div>
             <div class="hub-about-card" style="border-color: rgba(245,158,11,0.3);">
-              <div class="about-card-icon" style="background: rgba(245,158,11,0.12); color:#fbbf24;">🧾</div>
+              <div class="about-card-icon" style="background: rgba(245,158,11,0.12); color:var(--lt-amber, #fbbf24);">🧾</div>
               <div>
                 <strong>Tax (New Regime FY 2025-27)</strong>
                 <code>₹0–4L: 0% | ₹4–8L: 5% | ₹8–12L: 10%</code>
@@ -646,7 +646,7 @@ const schemaData = {
     display: inline-block;
     background: rgba(16,185,129,0.1);
     border: 1px solid rgba(16,185,129,0.25);
-    color: #34d399;
+    color: var(--lt-green, #34d399);
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -658,7 +658,7 @@ const schemaData = {
   .hub-title {
     font-size: clamp(2.2rem, 5vw, 3.5rem);
     font-weight: 800;
-    background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.7) 100%);
+    background: linear-gradient(135deg, var(--lt-head, #fff) 0%, rgba(var(--lt-fg-rgb, 255,255,255),0.7) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -683,8 +683,8 @@ const schemaData = {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(var(--lt-fg-rgb, 255,255,255),0.04);
+    border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.1);
     border-radius: 14px;
     padding: 0.85rem 1.25rem;
     transition: all 0.2s ease;
@@ -712,8 +712,8 @@ const schemaData = {
   }
   .hub-search input::placeholder { color: var(--text-muted); }
   .hub-search-kbd {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(var(--lt-fg-rgb, 255,255,255),0.06);
+    border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.1);
     border-radius: 6px;
     padding: 0.15rem 0.45rem;
     font-size: 0.7rem;
@@ -731,8 +731,8 @@ const schemaData = {
     flex-wrap: wrap;
   }
   .hub-tab {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(var(--lt-fg-rgb, 255,255,255),0.04);
+    border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.08);
     color: var(--text-muted);
     border-radius: 100px;
     padding: 0.45rem 1.1rem;
@@ -752,11 +752,11 @@ const schemaData = {
   .hub-tab.active {
     background: rgba(99,102,241,0.15);
     border-color: rgba(99,102,241,0.4);
-    color: #a5b4fc;
+    color: var(--lt-indigo2, #a5b4fc);
     font-weight: 600;
   }
   .tab-count {
-    background: rgba(255,255,255,0.07);
+    background: rgba(var(--lt-fg-rgb, 255,255,255),0.07);
     border-radius: 100px;
     padding: 0.05rem 0.4rem;
     font-size: 0.72rem;
@@ -765,9 +765,9 @@ const schemaData = {
   /* Stats Bar */
   .hub-stats-bar {
     padding: 1.25rem 0;
-    border-top: 1px solid rgba(255,255,255,0.05);
-    border-bottom: 1px solid rgba(255,255,255,0.05);
-    background: rgba(255,255,255,0.02);
+    border-top: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.05);
+    border-bottom: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.05);
+    background: rgba(var(--lt-fg-rgb, 255,255,255),0.02);
     margin-bottom: 3rem;
   }
   .hub-stats {
@@ -797,7 +797,7 @@ const schemaData = {
   }
   .hub-stat-divider {
     width: 1px; height: 36px;
-    background: rgba(255,255,255,0.08);
+    background: rgba(var(--lt-fg-rgb, 255,255,255),0.08);
   }
 
   /* Grid */
@@ -818,8 +818,8 @@ const schemaData = {
     display: flex;
     flex-direction: column;
     padding: 1.5rem;
-    background: rgba(255,255,255,0.025);
-    border: 1px solid rgba(255,255,255,0.07);
+    background: rgba(var(--lt-fg-rgb, 255,255,255),0.025);
+    border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.07);
     border-radius: 16px;
     text-decoration: none;
     transition: all 0.25s ease;
@@ -830,7 +830,7 @@ const schemaData = {
     position: absolute;
     inset: 0;
     border-radius: 16px;
-    background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, transparent 60%);
+    background: linear-gradient(135deg, rgba(var(--lt-fg-rgb, 255,255,255),0.03) 0%, transparent 60%);
     opacity: 0;
     transition: opacity 0.25s;
   }
@@ -846,7 +846,7 @@ const schemaData = {
     top: 1rem; right: 1rem;
     background: rgba(16,185,129,0.15);
     border: 1px solid rgba(16,185,129,0.3);
-    color: #34d399;
+    color: var(--lt-green, #34d399);
     font-size: 0.65rem;
     font-weight: 700;
     letter-spacing: 0.05em;
@@ -876,7 +876,7 @@ const schemaData = {
   }
   .hub-card:hover .hub-card-arrow {
     transform: translateX(4px);
-    color: #a5b4fc;
+    color: var(--lt-indigo2, #a5b4fc);
   }
   .hub-card-name {
     font-size: 1.1rem;
@@ -899,7 +899,7 @@ const schemaData = {
   }
   .hub-tag {
     font-size: 0.7rem;
-    color: rgba(165,180,252,0.8);
+    color: var(--lt-indigo2, var(--lt-indigo2, rgba(165,180,252,0.8)));
     background: rgba(99,102,241,0.08);
     border: 1px solid rgba(99,102,241,0.12);
     padding: 0.15rem 0.55rem;
@@ -909,7 +909,7 @@ const schemaData = {
   /* About Section */
   .hub-about-section {
     padding: 4rem 0;
-    border-top: 1px solid rgba(255,255,255,0.05);
+    border-top: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.05);
   }
   .hub-about-grid {
     display: grid;
@@ -945,7 +945,7 @@ const schemaData = {
     color: var(--text-muted);
   }
   .point-icon {
-    color: #34d399;
+    color: var(--lt-green, #34d399);
     font-weight: 700;
     font-size: 0.9rem;
   }
@@ -958,7 +958,7 @@ const schemaData = {
     display: flex;
     align-items: center;
     gap: 1rem;
-    background: rgba(255,255,255,0.025);
+    background: rgba(var(--lt-fg-rgb, 255,255,255),0.025);
     border: 1px solid;
     border-radius: 12px;
     padding: 1rem 1.25rem;
@@ -982,7 +982,7 @@ const schemaData = {
     font-size: 0.75rem;
     color: var(--text-muted);
     font-family: 'Courier New', monospace;
-    background: rgba(255,255,255,0.04);
+    background: rgba(var(--lt-fg-rgb, 255,255,255),0.04);
     padding: 0.1rem 0.35rem;
     border-radius: 4px;
   }
@@ -990,7 +990,7 @@ const schemaData = {
   /* FAQ */
   .hub-faq-section {
     padding: 4rem 0;
-    border-top: 1px solid rgba(255,255,255,0.05);
+    border-top: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.05);
   }
   .hub-faq-header {
     text-align: center;
@@ -1011,8 +1011,8 @@ const schemaData = {
     gap: 0.75rem;
   }
   .hub-faq-item {
-    background: rgba(255,255,255,0.025);
-    border: 1px solid rgba(255,255,255,0.07);
+    background: rgba(var(--lt-fg-rgb, 255,255,255),0.025);
+    border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.07);
     border-radius: 12px;
     overflow: hidden;
     transition: border-color 0.2s;
@@ -1036,7 +1036,7 @@ const schemaData = {
     gap: 1rem;
     font-family: inherit;
   }
-  .hub-faq-q:hover { color: #a5b4fc; }
+  .hub-faq-q:hover { color: var(--lt-indigo2, #a5b4fc); }
   .faq-chevron {
     width: 18px; height: 18px;
     color: var(--text-muted);
@@ -1091,8 +1091,8 @@ const schemaData = {
     flex-shrink: 0;
   }
   .cta-badge {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(var(--lt-fg-rgb, 255,255,255),0.05);
+    border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.1);
     border-radius: 8px;
     padding: 0.5rem 1rem;
     font-size: 0.82rem;

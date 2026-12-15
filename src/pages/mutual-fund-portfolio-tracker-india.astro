@@ -255,7 +255,7 @@ const schema = JSON.stringify({
     display: inline-block;
     background: rgba(0, 208, 156, 0.12);
     border: 1px solid rgba(0, 208, 156, 0.3);
-    color: var(--accent-primary, #00D09C);
+    color: var(--accent-primary, var(--lt-teal2, #00D09C));
     font-size: 0.8rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -269,13 +269,13 @@ const schema = JSON.stringify({
     font-weight: 800;
     line-height: 1.15;
     letter-spacing: -0.02em;
-    color: var(--text-heading, #fff);
+    color: var(--text-heading, var(--lt-head, #fff));
     margin: 0 0 1.25rem;
   }
   .pillar-subtitle {
     font-size: 1.2rem;
     line-height: 1.6;
-    color: var(--text-muted, #94a3b8);
+    color: var(--text-muted, var(--lt-body, #94a3b8));
     max-width: 760px;
     margin: 0 auto 2rem;
   }
@@ -293,8 +293,8 @@ const schema = JSON.stringify({
     margin-bottom: 3.5rem;
   }
   .stat-card {
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(var(--lt-fg-rgb, 255,255,255), 0.02);
+    border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255), 0.08);
     border-radius: 14px;
     padding: 1.5rem 1.25rem;
     text-align: center;
@@ -307,19 +307,19 @@ const schema = JSON.stringify({
   .stat-val {
     font-size: 2.2rem;
     font-weight: 800;
-    color: var(--accent-primary, #00D09C);
+    color: var(--accent-primary, var(--lt-teal2, #00D09C));
     line-height: 1;
     margin-bottom: 0.4rem;
   }
   .stat-label {
     font-size: 0.95rem;
     font-weight: 600;
-    color: var(--text-heading, #fff);
+    color: var(--text-heading, var(--lt-head, #fff));
     margin-bottom: 0.25rem;
   }
   .stat-sub {
     font-size: 0.8rem;
-    color: var(--text-muted, #94a3b8);
+    color: var(--text-muted, var(--lt-body, #94a3b8));
     margin: 0;
   }
   .feature-box-grid {
@@ -329,8 +329,8 @@ const schema = JSON.stringify({
     margin: 2.5rem 0;
   }
   .feature-box {
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(var(--lt-fg-rgb, 255,255,255), 0.02);
+    border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255), 0.08);
     border-radius: 12px;
     padding: 1.5rem;
   }
@@ -340,12 +340,12 @@ const schema = JSON.stringify({
   }
   .feature-box h3 {
     font-size: 1.15rem;
-    color: #fff;
+    color: var(--lt-head, #fff);
     margin: 0 0 0.5rem;
   }
   .feature-box p {
     font-size: 0.9rem;
-    color: var(--text-muted, #94a3b8);
+    color: var(--text-muted, var(--lt-body, #94a3b8));
     line-height: 1.5;
     margin: 0;
   }
@@ -357,37 +357,37 @@ const schema = JSON.stringify({
     width: 100%;
     border-collapse: collapse;
     font-size: 0.95rem;
-    background: rgba(255, 255, 255, 0.01);
+    background: rgba(var(--lt-fg-rgb, 255,255,255), 0.01);
     border-radius: 12px;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255), 0.08);
   }
   .comparison-table th, .comparison-table td {
     padding: 1rem 1.25rem;
     text-align: left;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(var(--lt-fg-rgb, 255,255,255), 0.06);
   }
   .comparison-table th {
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(var(--lt-fg-rgb, 255,255,255), 0.04);
     font-weight: 600;
-    color: #fff;
+    color: var(--lt-head, #fff);
   }
   .text-positive {
-    color: var(--accent-primary, #00D09C);
+    color: var(--accent-primary, var(--lt-teal2, #00D09C));
     font-weight: 600;
   }
   .text-neutral {
-    color: #cbd5e1;
+    color: var(--lt-text2, #cbd5e1);
   }
   .text-negative {
-    color: #f87171;
+    color: var(--lt-red, #f87171);
   }
   .faq-accordion {
     margin-top: 2rem;
   }
   .faq-item {
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(var(--lt-fg-rgb, 255,255,255), 0.02);
+    border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255), 0.06);
     border-radius: 12px;
     padding: 1.5rem;
     margin-bottom: 1rem;
@@ -395,12 +395,12 @@ const schema = JSON.stringify({
   .faq-question {
     font-size: 1.15rem;
     font-weight: 600;
-    color: #fff;
+    color: var(--lt-head, #fff);
     margin: 0 0 0.75rem;
   }
   .faq-answer {
     font-size: 0.95rem;
-    color: var(--text-muted, #94a3b8);
+    color: var(--text-muted, var(--lt-body, #94a3b8));
     line-height: 1.6;
     margin: 0;
   }

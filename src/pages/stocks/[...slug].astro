@@ -485,10 +485,10 @@ const breadcrumb = { items: breadcrumbItems };
         <!-- GEO / AEO Direct Answer Executive Summary Box -->
         <section class="container section-space" style="margin-bottom: 1rem;">
           <div class="glass-panel content-box" style="padding: 1.5rem 1.8rem; background: rgba(56, 189, 248, 0.04); border: 1px solid rgba(56, 189, 248, 0.2);">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 0.5rem;">
-              <span style="color: #38BDF8; font-weight: 700; font-size: 0.95rem;">✨ Executive Direct Answer Summary — {stockName}</span>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; border-bottom: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.06); padding-bottom: 0.5rem;">
+              <span style="color: var(--lt-sky, #38BDF8); font-weight: 700; font-size: 0.95rem;">✨ Executive Direct Answer Summary — {stockName}</span>
             </div>
-            <p style="color: #F3F4F6; font-size: 0.95rem; line-height: 1.6; margin: 0;">
+            <p style="color: var(--lt-head, #F3F4F6); font-size: 0.95rem; line-height: 1.6; margin: 0;">
               <strong>{stockName} ({shortSymbol.toUpperCase()})</strong> is currently trading at <strong>₹{stockData.price.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</strong> in the <strong>{stockSector}</strong> sector. It has a market cap of <strong>{formatCurrency(stockData.fundamentals.marketCap)}</strong>, a P/E ratio of <strong>{stockData.fundamentals.pe || 'N/A'}</strong>, an ROE of <strong>{stockData.fundamentals.roe ? stockData.fundamentals.roe + '%' : 'N/A'}</strong>, and a 52-week trading range between <strong>₹{stockData.performance.low52 || 'N/A'}</strong> and <strong>₹{stockData.performance.high52 || 'N/A'}</strong>.
               {dataAsOf && <> Figures last updated <time datetime={snap.lastUpdated.slice(0, 10)}>{dataAsOf}</time> (market data from Yahoo Finance).</>}
             </p>
@@ -911,15 +911,15 @@ const breadcrumb = { items: breadcrumbItems };
     <!-- Conversion Callout: Track this stock on Arthavi -->
     <section class="container section-space">
       <div class="glass-panel stock-cta-banner" style="background: linear-gradient(135deg, rgba(99,102,241,0.15) 0%, rgba(139,92,246,0.1) 100%); border: 1px solid rgba(99,102,241,0.3); border-radius: 16px; padding: 2.5rem 1.5rem; text-align: center; margin: 2rem auto;">
-        <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(99,102,241,0.2); border: 1px solid rgba(99,102,241,0.4); border-radius: 9999px; padding: 0.35rem 1rem; font-size: 0.85rem; font-weight: 600; color: #c7d2fe; margin-bottom: 1rem;">
+        <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(99,102,241,0.2); border: 1px solid rgba(99,102,241,0.4); border-radius: 9999px; padding: 0.35rem 1rem; font-size: 0.85rem; font-weight: 600; color: var(--lt-text2, #c7d2fe); margin-bottom: 1rem;">
           <span>🔒 Privacy-First Indian Portfolio Tracker</span>
         </div>
-        <h2 style="font-size: 1.85rem; font-weight: 700; color: #fff; margin-bottom: 0.75rem;">
+        <h2 style="font-size: 1.85rem; font-weight: 700; color: var(--lt-head, #fff); margin-bottom: 0.75rem;">
           Hold {stockName} in Zerodha, Groww, or Upstox?
         </h2>
-        <p style="font-size: 1.05rem; color: #94a3b8; max-width: 680px; margin: 0 auto 1.75rem auto; line-height: 1.6;">
+        <p style="font-size: 1.05rem; color: var(--lt-body, #94a3b8); max-width: 680px; margin: 0 auto 1.75rem auto; line-height: 1.6;">
           Consolidate your {shortSymbol.toUpperCase()} shares alongside all your mutual funds into a single, private dashboard. 
-          Upload your broker's <a href="/stock-tradebook-import/" style="color: #a5b4fc;">tradebook or holdings file</a> and see true XIRR and a <a href="/capital-gains-tax-report/" style="color: #a5b4fc;">capital gains report</a> — with <strong>zero broker credentials or password sharing</strong>.
+          Upload your broker's <a href="/stock-tradebook-import/" style="color: var(--lt-indigo2, #a5b4fc);">tradebook or holdings file</a> and see true XIRR and a <a href="/capital-gains-tax-report/" style="color: var(--lt-indigo2, #a5b4fc);">capital gains report</a> — with <strong>zero broker credentials or password sharing</strong>.
         </p>
         <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
           <a href="https://app.arthavi.com/register" class="btn btn-primary" style="padding: 0.75rem 2rem; font-size: 1rem; font-weight: 600; text-decoration: none;">
@@ -933,7 +933,7 @@ const breadcrumb = { items: breadcrumbItems };
           <span>✓ 100% Free Forever</span>
           <span>✓ Tradebook (CSV / Excel) & CAS Import</span>
           <span>✓ No Bank/Broker Logins</span>
-          <a href="/portfolio-tracker-india/" style="color: #a5b4fc;">How Arthavi works →</a>
+          <a href="/portfolio-tracker-india/" style="color: var(--lt-indigo2, #a5b4fc);">How Arthavi works →</a>
         </div>
       </div>
     </section>
@@ -958,13 +958,13 @@ const breadcrumb = { items: breadcrumbItems };
   .stock-page-container {
     padding-top: calc(var(--header-height, 80px) + 2rem);
     padding-bottom: 5rem;
-    color: #F3F4F6;
+    color: var(--lt-head, #F3F4F6);
   }
 
   .glass-panel {
-    background: rgba(18, 24, 38, 0.75);
+    background: rgba(var(--lt-surface-rgb, 18,24,38), 0.75);
     backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255), 0.08);
     border-radius: 16px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
   }
@@ -974,7 +974,7 @@ const breadcrumb = { items: breadcrumbItems };
     justify-content: space-between;
     align-items: center;
     font-size: 0.85rem;
-    color: #9CA3AF;
+    color: var(--lt-body, #9CA3AF);
     margin-bottom: 1.5rem;
     margin-top: 0.5rem;
   }
@@ -989,16 +989,16 @@ const breadcrumb = { items: breadcrumbItems };
   }
 
   .breadcrumb-list a {
-    color: #9CA3AF;
+    color: var(--lt-body, #9CA3AF);
     text-decoration: none;
   }
 
   .breadcrumb-list a:hover {
-    color: #38BDF8;
+    color: var(--lt-sky, #38BDF8);
   }
 
   .crumb-active {
-    color: #F3F4F6;
+    color: var(--lt-head, #F3F4F6);
     font-weight: 500;
   }
 
@@ -1027,7 +1027,7 @@ const breadcrumb = { items: breadcrumbItems };
 
   .sector-badge {
     background: rgba(56, 189, 248, 0.15);
-    color: #38BDF8;
+    color: var(--lt-sky, #38BDF8);
     padding: 0.25rem 0.75rem;
     border-radius: 999px;
     font-size: 0.75rem;
@@ -1035,8 +1035,8 @@ const breadcrumb = { items: breadcrumbItems };
   }
 
   .ticker-badge {
-    background: rgba(255, 255, 255, 0.08);
-    color: #9CA3AF;
+    background: rgba(var(--lt-fg-rgb, 255,255,255), 0.08);
+    color: var(--lt-body, #9CA3AF);
     padding: 0.25rem 0.75rem;
     border-radius: 999px;
     font-size: 0.75rem;
@@ -1046,13 +1046,13 @@ const breadcrumb = { items: breadcrumbItems };
     font-size: 2.1rem;
     font-weight: 700;
     margin: 0;
-    color: #FFFFFF;
+    color: var(--lt-head, #FFFFFF);
     letter-spacing: -0.02em;
     line-height: 1.25;
   }
 
   .stock-subtitle {
-    color: #9CA3AF;
+    color: var(--lt-body, #9CA3AF);
     font-size: 0.95rem;
     margin-top: 0.35rem;
   }
@@ -1060,12 +1060,12 @@ const breadcrumb = { items: breadcrumbItems };
   .main-price {
     font-size: 2.4rem;
     font-weight: 700;
-    color: #FFFFFF;
+    color: var(--lt-head, #FFFFFF);
   }
 
   .price-currency {
     font-size: 1rem;
-    color: #9CA3AF;
+    color: var(--lt-body, #9CA3AF);
     margin-left: 0.25rem;
   }
 
@@ -1079,9 +1079,9 @@ const breadcrumb = { items: breadcrumbItems };
   }
 
   .bg-green-soft { background: rgba(34, 197, 94, 0.15); }
-  .text-green { color: #4ADE80; }
+  .text-green { color: var(--lt-green2, #4ADE80); }
   .bg-red-soft { background: rgba(239, 68, 68, 0.15); }
-  .text-red { color: #F87171; }
+  .text-red { color: var(--lt-red, #F87171); }
 
   .hero-actions-row {
     display: flex;
@@ -1089,7 +1089,7 @@ const breadcrumb = { items: breadcrumbItems };
     align-items: center;
     margin-top: 2rem;
     padding-top: 1.5rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(var(--lt-fg-rgb, 255,255,255), 0.08);
   }
 
   .action-buttons {
@@ -1104,9 +1104,9 @@ const breadcrumb = { items: breadcrumbItems };
   }
 
   .icon-btn {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #D1D5DB;
+    background: rgba(var(--lt-fg-rgb, 255,255,255), 0.05);
+    border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255), 0.1);
+    color: var(--lt-text2, #D1D5DB);
     padding: 0.6rem;
     border-radius: 10px;
     cursor: pointer;
@@ -1115,8 +1115,8 @@ const breadcrumb = { items: breadcrumbItems };
   }
 
   .icon-btn:hover {
-    background: rgba(255, 255, 255, 0.15);
-    color: #FFF;
+    background: rgba(var(--lt-fg-rgb, 255,255,255), 0.15);
+    color: var(--lt-head, #FFF);
   }
 
   .btn-tooltip {
@@ -1136,7 +1136,7 @@ const breadcrumb = { items: breadcrumbItems };
   /* Subpage Tab Scroll */
   .tab-nav-section {
     margin-top: 1.5rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(var(--lt-fg-rgb, 255,255,255), 0.08);
   }
 
   .tab-scroll-container {
@@ -1147,7 +1147,7 @@ const breadcrumb = { items: breadcrumbItems };
   }
 
   .tab-link {
-    color: #9CA3AF;
+    color: var(--lt-body, #9CA3AF);
     text-decoration: none;
     font-size: 0.95rem;
     font-weight: 500;
@@ -1158,8 +1158,8 @@ const breadcrumb = { items: breadcrumbItems };
   }
 
   .tab-link:hover, .tab-link.is-active {
-    color: #38BDF8;
-    border-bottom-color: #38BDF8;
+    color: var(--lt-sky, #38BDF8);
+    border-bottom-color: var(--lt-sky, #38BDF8);
   }
 
   /* Section Spacing */
@@ -1171,7 +1171,7 @@ const breadcrumb = { items: breadcrumbItems };
     font-size: 1.3rem;
     font-weight: 600;
     margin-bottom: 1.2rem;
-    color: #FFF;
+    color: var(--lt-head, #FFF);
   }
 
   /* Quick Stats Grid */
@@ -1190,13 +1190,13 @@ const breadcrumb = { items: breadcrumbItems };
 
   .stat-label {
     font-size: 0.78rem;
-    color: #9CA3AF;
+    color: var(--lt-body, #9CA3AF);
   }
 
   .stat-value {
     font-size: 1.15rem;
     font-weight: 700;
-    color: #FFF;
+    color: var(--lt-head, #FFF);
   }
 
   .content-box {
@@ -1208,11 +1208,11 @@ const breadcrumb = { items: breadcrumbItems };
     font-weight: 600;
     margin-top: 0;
     margin-bottom: 1.2rem;
-    color: #FFF;
+    color: var(--lt-head, #FFF);
   }
 
   .essay-paragraph {
-    color: #D1D5DB;
+    color: var(--lt-text2, #D1D5DB);
     font-size: 0.95rem;
     line-height: 1.7;
     margin-bottom: 1rem;
@@ -1222,9 +1222,9 @@ const breadcrumb = { items: breadcrumbItems };
     display: flex;
     justify-content: space-between;
     padding: 0.65rem 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(var(--lt-fg-rgb, 255,255,255), 0.05);
     font-size: 0.9rem;
-    color: #D1D5DB;
+    color: var(--lt-text2, #D1D5DB);
   }
 
   /* Range Bar */
@@ -1236,13 +1236,13 @@ const breadcrumb = { items: breadcrumbItems };
     display: flex;
     justify-content: space-between;
     font-size: 0.8rem;
-    color: #9CA3AF;
+    color: var(--lt-body, #9CA3AF);
     margin-bottom: 0.4rem;
   }
 
   .range-track {
     height: 8px;
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(var(--lt-fg-rgb, 255,255,255), 0.1);
     border-radius: 999px;
     overflow: hidden;
   }
@@ -1265,7 +1265,7 @@ const breadcrumb = { items: breadcrumbItems };
   .ai-sparkle {
     font-size: 0.8rem;
     font-weight: 600;
-    color: #38BDF8;
+    color: var(--lt-sky, #38BDF8);
     display: block;
     margin-bottom: 0.3rem;
   }
@@ -1273,7 +1273,7 @@ const breadcrumb = { items: breadcrumbItems };
   .ai-insight-box p {
     margin: 0;
     font-size: 0.88rem;
-    color: #E0F2FE;
+    color: var(--lt-head, #E0F2FE);
     line-height: 1.5;
   }
 
@@ -1285,7 +1285,7 @@ const breadcrumb = { items: breadcrumbItems };
   }
 
   .mini-metric {
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(var(--lt-fg-rgb, 255,255,255), 0.03);
     padding: 0.8rem;
     border-radius: 8px;
     display: flex;
@@ -1293,8 +1293,8 @@ const breadcrumb = { items: breadcrumbItems };
     gap: 0.2rem;
   }
 
-  .mini-metric span { font-size: 0.75rem; color: #9CA3AF; }
-  .mini-metric strong { font-size: 0.95rem; color: #FFF; }
+  .mini-metric span { font-size: 0.75rem; color: var(--lt-body, #9CA3AF); }
+  .mini-metric strong { font-size: 0.95rem; color: var(--lt-head, #FFF); }
 
   /* Dividend Grid */
   .dividend-grid {
@@ -1305,7 +1305,7 @@ const breadcrumb = { items: breadcrumbItems };
   }
 
   .div-card {
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(var(--lt-fg-rgb, 255,255,255), 0.03);
     padding: 1rem;
     border-radius: 10px;
     display: flex;
@@ -1313,8 +1313,8 @@ const breadcrumb = { items: breadcrumbItems };
     gap: 0.3rem;
   }
 
-  .div-card span { font-size: 0.78rem; color: #9CA3AF; }
-  .div-card strong { font-size: 1.1rem; color: #FFF; }
+  .div-card span { font-size: 0.78rem; color: var(--lt-body, #9CA3AF); }
+  .div-card strong { font-size: 1.1rem; color: var(--lt-head, #FFF); }
 
   /* Peer Table */
   .table-responsive {
@@ -1331,22 +1331,22 @@ const breadcrumb = { items: breadcrumbItems };
   .peer-table th {
     padding: 0.8rem;
     font-size: 0.82rem;
-    color: #9CA3AF;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--lt-body, #9CA3AF);
+    border-bottom: 1px solid rgba(var(--lt-fg-rgb, 255,255,255), 0.1);
   }
 
   .peer-table td {
     padding: 0.9rem 0.8rem;
     font-size: 0.9rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(var(--lt-fg-rgb, 255,255,255), 0.05);
   }
 
   .peer-link {
-    color: #FFF;
+    color: var(--lt-head, #FFF);
     text-decoration: none;
   }
 
-  .peer-link:hover { color: #38BDF8; }
+  .peer-link:hover { color: var(--lt-sky, #38BDF8); }
 
   .highlight-row {
     background: rgba(56, 189, 248, 0.08);
@@ -1354,13 +1354,13 @@ const breadcrumb = { items: breadcrumbItems };
 
   .current-label {
     font-size: 0.75rem;
-    color: #38BDF8;
+    color: var(--lt-sky, #38BDF8);
     font-weight: 600;
   }
 
   /* Company Profile */
   .company-desc {
-    color: #D1D5DB;
+    color: var(--lt-text2, #D1D5DB);
     line-height: 1.7;
     font-size: 0.92rem;
     margin-bottom: 1.5rem;
@@ -1371,15 +1371,15 @@ const breadcrumb = { items: breadcrumbItems };
     grid-template-columns: 1fr 1fr;
     gap: 0.8rem;
     font-size: 0.88rem;
-    color: #9CA3AF;
+    color: var(--lt-body, #9CA3AF);
     margin-bottom: 1.8rem;
   }
 
-  .profile-details-grid a { color: #38BDF8; }
+  .profile-details-grid a { color: var(--lt-sky, #38BDF8); }
 
   .sub-box-title {
     font-size: 1rem;
-    color: #FFF;
+    color: var(--lt-head, #FFF);
     margin-bottom: 1rem;
   }
 
@@ -1390,7 +1390,7 @@ const breadcrumb = { items: breadcrumbItems };
   }
 
   .exec-card {
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(var(--lt-fg-rgb, 255,255,255), 0.03);
     padding: 0.9rem;
     border-radius: 10px;
     display: flex;
@@ -1398,8 +1398,8 @@ const breadcrumb = { items: breadcrumbItems };
     gap: 0.2rem;
   }
 
-  .exec-card strong { font-size: 0.9rem; color: #FFF; }
-  .exec-card span { font-size: 0.78rem; color: #9CA3AF; }
+  .exec-card strong { font-size: 0.9rem; color: var(--lt-head, #FFF); }
+  .exec-card span { font-size: 0.78rem; color: var(--lt-body, #9CA3AF); }
 
   /* FAQ Accordion */
   .faq-accordion {
@@ -1416,12 +1416,12 @@ const breadcrumb = { items: breadcrumbItems };
   .faq-question {
     font-weight: 600;
     font-size: 0.98rem;
-    color: #FFF;
+    color: var(--lt-head, #FFF);
   }
 
   .faq-answer {
     margin-top: 0.75rem;
-    color: #9CA3AF;
+    color: var(--lt-body, #9CA3AF);
     font-size: 0.9rem;
     line-height: 1.6;
   }
@@ -1443,8 +1443,8 @@ const breadcrumb = { items: breadcrumbItems };
   }
 
   .related-card:hover { transform: translateY(-2px); }
-  .related-card strong { color: #FFF; font-size: 0.95rem; }
-  .related-ticker { font-size: 0.78rem; color: #38BDF8; }
+  .related-card strong { color: var(--lt-head, #FFF); font-size: 0.95rem; }
+  .related-ticker { font-size: 0.78rem; color: var(--lt-sky, #38BDF8); }
 
   /* Category Chips */
   .internal-chips-box {
@@ -1462,8 +1462,8 @@ const breadcrumb = { items: breadcrumbItems };
   }
 
   .chip-link {
-    background: rgba(255, 255, 255, 0.05);
-    color: #D1D5DB;
+    background: rgba(var(--lt-fg-rgb, 255,255,255), 0.05);
+    color: var(--lt-text2, #D1D5DB);
     padding: 0.4rem 0.9rem;
     border-radius: 999px;
     font-size: 0.82rem;
@@ -1483,9 +1483,9 @@ const breadcrumb = { items: breadcrumbItems };
     left: 0;
     right: 0;
     z-index: 999;
-    background: rgba(11, 14, 20, 0.92);
+    background: rgba(var(--lt-bg-rgb, 11,14,20), 0.92);
     backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(var(--lt-fg-rgb, 255,255,255), 0.1);
     padding: 0.6rem 0;
   }
 
@@ -1495,9 +1495,9 @@ const breadcrumb = { items: breadcrumbItems };
     align-items: center;
   }
 
-  .sticky-bar-name { font-weight: 700; color: #FFF; margin-right: 0.5rem; }
-  .sticky-bar-symbol { font-size: 0.8rem; color: #9CA3AF; }
-  .sticky-price-value { font-weight: 700; color: #FFF; margin-right: 0.5rem; }
+  .sticky-bar-name { font-weight: 700; color: var(--lt-head, #FFF); margin-right: 0.5rem; }
+  .sticky-bar-symbol { font-size: 0.8rem; color: var(--lt-body, #9CA3AF); }
+  .sticky-price-value { font-weight: 700; color: var(--lt-head, #FFF); margin-right: 0.5rem; }
 
   .hidden { display: none !important; }
 
@@ -1513,7 +1513,7 @@ const breadcrumb = { items: breadcrumbItems };
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    color: #10B981;
+    color: var(--lt-green3, #10B981);
     font-weight: 600;
   }
   .pulse-dot {

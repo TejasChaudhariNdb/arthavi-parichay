@@ -117,10 +117,10 @@
 
 <style>
   footer {
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(var(--lt-fg-rgb, 255,255,255), 0.08);
     padding: 4.5rem 0 2.5rem 0;
-    background: #0B0E14;
-    color: #9CA3AF;
+    background: var(--lt-bg, #0B0E14);
+    color: var(--lt-body, #9CA3AF);
     font-size: 0.9rem;
   }
 
@@ -152,13 +152,13 @@
     display: block;
     font-size: 1.5rem;
     font-weight: 700;
-    color: #FFFFFF;
+    color: var(--lt-head, #FFFFFF);
     margin-bottom: 0.75rem;
     font-family: var(--font-heading, "Outfit", sans-serif);
   }
 
   .footer-brand p {
-    color: #9CA3AF;
+    color: var(--lt-body, #9CA3AF);
     line-height: 1.5;
     font-size: 0.88rem;
   }
@@ -170,13 +170,13 @@
   }
 
   .founder-note a {
-    color: #D1D5DB;
+    color: var(--lt-text2, #D1D5DB);
     text-decoration: underline;
   }
 
   .footer-links strong {
     display: block;
-    color: #FFFFFF;
+    color: var(--lt-head, #FFFFFF);
     font-size: 0.95rem;
     font-weight: 600;
     margin-bottom: 1.2rem;
@@ -194,20 +194,20 @@
   }
 
   .footer-links a {
-    color: #9CA3AF;
+    color: var(--lt-body, #9CA3AF);
     text-decoration: none;
     font-size: 0.86rem;
     transition: color 0.2s ease;
   }
 
   .footer-links a:hover {
-    color: #38BDF8;
+    color: var(--lt-sky, #38BDF8);
   }
 
   .footer-bottom {
     text-align: center;
     padding-top: 2rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-top: 1px solid rgba(var(--lt-fg-rgb, 255,255,255), 0.06);
     font-size: 0.85rem;
     color: #6B7280;
   }

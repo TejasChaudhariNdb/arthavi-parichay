@@ -26,13 +26,13 @@ steps:
     text: "On the **Holdings Statement** tab, pick the family member under **Import for family member**, then drop the file in or click **Browse File (.xlsx / .csv)**. Where to download it: **Zerodha** Console → Portfolio → Holdings → Download. **Groww** Profile → Reports → Stocks Holdings Statement. **Upstox** Account → Reports → Holdings Statement. For any other broker, click **Download sample file**, fill in Symbol, Quantity and Average Price, and upload it."
     shot: import-stocks-holdings
   - name: "Full history: upload a Tradebook"
-    text: "Open the **Tradebook Orders** tab and upload your tradebook. Where to download it: **Zerodha** Console → Reports → Tradebook. **Groww** Profile → Reports → Stock Orders. **AngelOne** Reports → Tradebook. **Upstox** Account → Reports → Trade History. If Zerodha only exports one year at a time, select all the yearly files together and Arthavi merges them in date order."
+    text: "Open the **Tradebook Orders** tab and upload your tradebook. Where to download it: **Zerodha** Console → Reports → Tradebook. **Groww** Profile → Reports → Stock Orders. **AngelOne** Reports → Tradebook. **Upstox** Account → Reports → Trade History. If Zerodha only exports one year at a time, select all the yearly files together (CSV or Excel). Arthavi reads each file, puts the trades in date order and skips any trade that appears in two files."
     shot: import-stocks-tradebook
   - name: Review the trades and import
-    text: "Click **Next: Verify Trades**. Arthavi shows total rows, new trades and trades already added, and lists splits and bonus issues it found. Untick any row you don't want, then import. Click **Done & View Stock Holdings** when it finishes."
+    text: "Click **Next: Verify Trades**. Arthavi shows total rows, new trades and trades already added, and lists splits and bonus issues it found. Rows with a problem are listed with their file name and line number, so you can fix them in the file. Untick any row you don't want, then import. Click **Done & View Stock Holdings** when it finishes."
 faq:
   - q: Holdings Statement or Tradebook, which should I use?
-    a: A Holdings Statement is fastest and shows current quantity and average price. A Tradebook has every buy and sell date, which Arthavi needs for accurate XIRR and capital gains. You can start with holdings and add the tradebook later.
+    a: "A Holdings Statement is fastest and shows current quantity and average price. A Tradebook has every buy and sell date, which Arthavi needs for accurate XIRR and capital gains. You can start with holdings and add the tradebook later, in either order. Your shares are not counted twice: the tradebook's dated trades replace the holdings entry for those stocks, and the holdings file still decides how many shares you hold."
   - q: Do I need to give my broker login or password?
     a: No. You only upload a file you downloaded yourself. Arthavi never asks for broker credentials.
   - q: I have two demat accounts. Can I import both?
@@ -40,7 +40,11 @@ faq:
   - q: My bonus shares are missing after a tradebook import.
     a: Bonus shares are credited to your demat account, not bought, so they never appear in a tradebook. Click **Reconcile Demat** and upload your demat holdings statement to add them.
   - q: Can I upload Excel files?
-    a: Yes, .xlsx and .csv both work. Excel files go one at a time. To upload several at once, save them as CSV.
+    a: Yes, .xlsx and .csv both work, and you can upload several files together, even a mix of both.
+  - q: What if I upload the same tradebook twice?
+    a: Nothing is added twice. Trades that are already in Arthavi show as already added and are skipped.
+  - q: It says a file could not be read. What do I do?
+    a: Arthavi tells you which columns it could not find, such as Quantity or Price. Make sure you downloaded the tradebook, not the holdings or P&L report. Or click the sample tradebook link, copy your trades into it, and upload that.
   - q: What columns does a custom sheet need?
     a: For a tradebook, Stock/Symbol, Trade Date, Type (BUY or SELL), Quantity and Price. For a holdings file, Symbol, Quantity and Average Price, with ISIN optional.
 related:

@@ -77,25 +77,25 @@ const schema = JSON.stringify({
 
   <div id="sip-tool" class="fade-in delay-100" style="max-width: 900px; margin: 0 auto 3rem;">
     <!-- Result Hero -->
-    <div style="background: var(--bg-surface); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 2rem; text-align: center; margin-bottom: 2rem;">
+    <div style="background: var(--bg-surface); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.08); border-radius: 16px; padding: 2rem; text-align: center; margin-bottom: 2rem;">
       <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.25rem;">Total Wealth After <span id="r-years">10</span> Years</p>
       <p id="r-total" style="font-size: 3.2rem; font-weight: 700; color: var(--text-head); margin: 0; font-family: var(--font-heading);">₹11,61,695</p>
       <p style="font-size: 0.95rem; color: var(--text-muted); margin-top: 0.5rem;">
-        <span id="r-returns" style="color: #34d399; font-weight: 600;">₹5,61,695</span> returns on <span id="r-invested">₹6,00,000</span> invested
+        <span id="r-returns" style="color: var(--lt-green, #34d399); font-weight: 600;">₹5,61,695</span> returns on <span id="r-invested">₹6,00,000</span> invested
       </p>
     </div>
 
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
       <!-- Inputs -->
-      <div style="background: var(--bg-surface); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 1.5rem;">
+      <div style="background: var(--bg-surface); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.08); border-radius: 16px; padding: 1.5rem;">
         <h2 style="font-size: 1.1rem; margin-bottom: 1.5rem;">Configure Your SIP</h2>
         <div style="margin-bottom: 1.25rem;">
           <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 0.35rem;">Monthly SIP Amount (₹)</label>
-          <input type="number" id="sip-amount" value="5000" min="100" style="width: 100%; padding: 0.6rem; border-radius: 10px; background: var(--bg-main); border: 1px solid rgba(255,255,255,0.1); color: var(--text-head); font-size: 1rem;">
+          <input type="number" id="sip-amount" value="5000" min="100" style="width: 100%; padding: 0.6rem; border-radius: 10px; background: var(--bg-main); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.1); color: var(--text-head); font-size: 1rem;">
         </div>
         <div style="margin-bottom: 1.25rem;">
           <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 0.35rem;">Expected Annual Return (%)</label>
-          <input type="number" id="sip-rate" value="12" min="1" max="30" step="0.5" style="width: 100%; padding: 0.6rem; border-radius: 10px; background: var(--bg-main); border: 1px solid rgba(255,255,255,0.1); color: var(--text-head); font-size: 1rem;">
+          <input type="number" id="sip-rate" value="12" min="1" max="30" step="0.5" style="width: 100%; padding: 0.6rem; border-radius: 10px; background: var(--bg-main); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.1); color: var(--text-head); font-size: 1rem;">
         </div>
         <div style="margin-bottom: 1.25rem;">
           <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 0.35rem;">Investment Period (Years)</label>
@@ -104,7 +104,7 @@ const schema = JSON.stringify({
         </div>
         <div style="margin-bottom: 1.25rem;">
           <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 0.35rem;">Annual Step-Up (%)</label>
-          <input type="number" id="sip-stepup" value="0" min="0" max="25" style="width: 100%; padding: 0.6rem; border-radius: 10px; background: var(--bg-main); border: 1px solid rgba(255,255,255,0.1); color: var(--text-head); font-size: 1rem;">
+          <input type="number" id="sip-stepup" value="0" min="0" max="25" style="width: 100%; padding: 0.6rem; border-radius: 10px; background: var(--bg-main); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.1); color: var(--text-head); font-size: 1rem;">
           <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.25rem;">Increase SIP by this % every year</p>
         </div>
       </div>
@@ -112,19 +112,19 @@ const schema = JSON.stringify({
       <!-- Stats -->
       <div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-          <div style="background: var(--bg-surface); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1.15rem; text-align: center;">
+          <div style="background: var(--bg-surface); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.08); border-radius: 12px; padding: 1.15rem; text-align: center;">
             <p style="font-size: 0.78rem; color: var(--text-muted); margin: 0 0 0.25rem;">Total Invested</p>
             <p id="s-invested" style="font-size: 1.2rem; font-weight: 600; color: var(--text-head); margin: 0;">₹6,00,000</p>
           </div>
-          <div style="background: var(--bg-surface); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1.15rem; text-align: center;">
+          <div style="background: var(--bg-surface); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.08); border-radius: 12px; padding: 1.15rem; text-align: center;">
             <p style="font-size: 0.78rem; color: var(--text-muted); margin: 0 0 0.25rem;">Wealth Gained</p>
-            <p id="s-gained" style="font-size: 1.2rem; font-weight: 600; color: #34d399; margin: 0;">₹5,61,695</p>
+            <p id="s-gained" style="font-size: 1.2rem; font-weight: 600; color: var(--lt-green, #34d399); margin: 0;">₹5,61,695</p>
           </div>
-          <div style="background: var(--bg-surface); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1.15rem; text-align: center;">
+          <div style="background: var(--bg-surface); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.08); border-radius: 12px; padding: 1.15rem; text-align: center;">
             <p style="font-size: 0.78rem; color: var(--text-muted); margin: 0 0 0.25rem;">Growth Multiple</p>
-            <p id="s-multiple" style="font-size: 1.2rem; font-weight: 600; color: #818cf8; margin: 0;">1.9x</p>
+            <p id="s-multiple" style="font-size: 1.2rem; font-weight: 600; color: var(--lt-indigo, #818cf8); margin: 0;">1.9x</p>
           </div>
-          <div style="background: var(--bg-surface); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1.15rem; text-align: center;">
+          <div style="background: var(--bg-surface); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.08); border-radius: 12px; padding: 1.15rem; text-align: center;">
             <p style="font-size: 0.78rem; color: var(--text-muted); margin: 0 0 0.25rem;">Monthly SIP (Final Year)</p>
             <p id="s-final-sip" style="font-size: 1.2rem; font-weight: 600; color: var(--text-head); margin: 0;">₹5,000</p>
           </div>
@@ -163,7 +163,7 @@ const schema = JSON.stringify({
       <p>Use XIRR, not absolute returns. Import your CAS into Arthavi for automatic fund-level XIRR calculation.</p>
     </section>
 
-    <nav style="margin-top: 3rem; padding: 1.5rem; border-radius: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);">
+    <nav style="margin-top: 3rem; padding: 1.5rem; border-radius: 16px; background: rgba(var(--lt-fg-rgb, 255,255,255),0.03); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.06);">
       <h3 style="font-size: 1rem; margin-bottom: 1rem;">More free tools</h3>
       <ul style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; padding: 0;">
         <li><a href="/tools/xirr-calculator/">XIRR Calculator</a></li>

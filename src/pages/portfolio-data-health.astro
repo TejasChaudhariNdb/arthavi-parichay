@@ -61,7 +61,7 @@ const schema = JSON.stringify({
 
       <!-- Hero -->
       <div class="section-header text-center fade-in" style="margin-bottom: 3.5rem;">
-        <span style="display:inline-block; background: rgba(99,102,241,0.12); border: 1px solid rgba(99,102,241,0.3); color: #a78bfa; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.35rem 0.95rem; border-radius: 100px; margin-bottom: 1rem;">New — November 2026</span>
+        <span style="display:inline-block; background: rgba(99,102,241,0.12); border: 1px solid rgba(99,102,241,0.3); color: var(--lt-violet, #a78bfa); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.35rem 0.95rem; border-radius: 100px; margin-bottom: 1rem;">New — November 2026</span>
         <h1 class="heading-xl" style="margin-bottom: 1rem;">Portfolio Data Health</h1>
         <p style="max-width: 680px; margin: 0 auto; color: var(--text-muted); font-size: 1.1rem; line-height: 1.6;">
           Know exactly how fresh and accurate your portfolio data is. Every holding gets a data-quality indicator showing last import date, valuation freshness, price source, and any reconciliation warnings.
@@ -127,19 +127,19 @@ const schema = JSON.stringify({
       <div style="max-width: 800px; margin: 0 auto 4rem;">
         <h2>Why data freshness matters for XIRR and net worth</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem;">
-          <div style="padding: 1.5rem; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);">
+          <div style="padding: 1.5rem; border-radius: 12px; background: rgba(var(--lt-fg-rgb, 255,255,255),0.03); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.06);">
             <h3 style="margin-top: 0; font-size: 1rem; color: var(--text-head);">Stale XIRR</h3>
             <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0; line-height: 1.6;">XIRR weights returns by exact transaction dates. A three-month-old CAS misses recent SIPs, skewing your annualized return. Data Health flags when to upload a new CAS.</p>
           </div>
-          <div style="padding: 1.5rem; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);">
+          <div style="padding: 1.5rem; border-radius: 12px; background: rgba(var(--lt-fg-rgb, 255,255,255),0.03); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.06);">
             <h3 style="margin-top: 0; font-size: 1rem; color: var(--text-head);">Delayed stock prices</h3>
             <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0; line-height: 1.6;">If a live price feed fails, your stock net worth can be based on yesterday's closing price. Data Health shows the exact timestamp so you can interpret the number correctly.</p>
           </div>
-          <div style="padding: 1.5rem; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);">
+          <div style="padding: 1.5rem; border-radius: 12px; background: rgba(var(--lt-fg-rgb, 255,255,255),0.03); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.06);">
             <h3 style="margin-top: 0; font-size: 1rem; color: var(--text-head);">Silent reconciliation gaps</h3>
             <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0; line-height: 1.6;">A switch transaction with a missing In or Out leg can silently inflate unit count. Reconciliation warnings surface these before they affect your capital gains report.</p>
           </div>
-          <div style="padding: 1.5rem; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);">
+          <div style="padding: 1.5rem; border-radius: 12px; background: rgba(var(--lt-fg-rgb, 255,255,255),0.03); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.06);">
             <h3 style="margin-top: 0; font-size: 1rem; color: var(--text-head);">Support query reduction</h3>
             <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0; line-height: 1.6;">Most "my XIRR looks wrong" support questions are caused by stale data or unmatched transactions. Data Health helps you self-diagnose in seconds.</p>
           </div>
@@ -172,7 +172,7 @@ const schema = JSON.stringify({
       </div>
 
       <!-- Internal Links -->
-      <nav style="max-width: 800px; margin: 0 auto; padding: 1.5rem; border-radius: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);">
+      <nav style="max-width: 800px; margin: 0 auto; padding: 1.5rem; border-radius: 16px; background: rgba(var(--lt-fg-rgb, 255,255,255),0.03); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.06);">
         <h3 style="font-size: 1rem; margin-bottom: 1rem;">Related features</h3>
         <ul style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; padding: 0;">
           <li><a href="/cas-delta-import/">CAS Delta Import</a></li>
