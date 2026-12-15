@@ -1,0 +1,41 @@
+---
+title: How to Track Gold Jewellery, Coins and Digital Gold
+description: Add gold by weight and purity to Arthavi and see what it is worth today at an estimated Indian market rate, with gain and XIRR.
+summary: Go to **Holdings → Gold** and click **Add Gold**. Enter what it is (chain, ring, coin, digital gold and so on), the purity (24K, 22K or 18K), the weight in grams, the date and what you paid. Arthavi values it daily at an estimated Indian market rate (without GST) and shows today's value, gain or loss and XIRR.
+category: holdings
+order: 25
+updated: 2026-12-15
+appPath: /holdings/gold
+keywords:
+  - gold
+  - add gold
+  - gold jewellery
+  - jewelry
+  - gold coin
+  - digital gold
+  - gold rate
+  - gold price today
+  - 22k gold
+  - 24k gold
+  - gold value
+  - bullion
+steps:
+  - name: Open Gold
+    text: Go to **Holdings → Gold**. The top shows today's estimated 24K rate per gram, plus 22K, 18K and 10 g rates, and when it was last updated. Below are your **Current valuation**, **Total invested**, **Total gain / loss** and **XIRR**.
+    shot: gold-page
+  - name: Add gold
+    text: Click **Add Gold**. Type or pick the item (Chain, Ring, Coin, Digital Gold…), choose **24K**, **22K** or **18K**, enter the weight in grams, the purchase date and the price you paid, with making charges if any. Add a note such as where it is kept.
+    shot: gold-add
+  - name: Add more pieces
+    text: Click **Add another** to add another item to the same category. Each item shows its weight, cost, today's value and XIRR.
+faq:
+  - q: Which gold rate does Arthavi use?
+    a: An estimated Indian market rate per gram, without GST, refreshed every day. Jewellers' buying prices can be lower, so treat the value as an estimate.
+  - q: My gold was a gift. What price do I enter?
+    a: Enter the market price on the date you received it, so your gain is measured from then. Add "gift" in the note.
+  - q: Do making charges count in my cost?
+    a: Yes, if you enter them. Making charges are added to what you invested, so your return is the real return on what you paid.
+related:
+  - track-real-estate
+  - track-fixed-deposits-ppf-bonds
+---

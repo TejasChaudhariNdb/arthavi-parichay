@@ -47,7 +47,7 @@ export function getCategorizedSitemaps() {
       if (entry.isDirectory()) {
         if (entry.name === 'stocks') continue; // Handled by dedicated stocks sitemap
         scan(full);
-      } else if (entry.name.endsWith('.astro')) {
+      } else if (entry.name.endsWith('.astro') && !entry.name.includes('[')) {
         const content = fs.readFileSync(full, 'utf8');
 
         // Check if page is a redirect
@@ -116,6 +116,15 @@ export function getCategorizedSitemaps() {
   }
 
   scan(pagesDir);
+
+  // Help center articles are Markdown (src/content/help), rendered by help/[slug].astro.
+  const helpDir = path.resolve('src/content/help');
+  if (fs.existsSync(helpDir)) {
+    for (const f of fs.readdirSync(helpDir).filter((n) => n.endsWith('.md'))) {
+      const updated = fs.readFileSync(path.join(helpDir, f), 'utf8').match(/^updated:\s*["']?(\d{4}-\d{2}-\d{2})/m);
+      guides.push({ url: `${BASE_URL}/help/${f.slice(0, -3)}/`, lastmod: updated ? updated[1] : '2026-12-15', changefreq: 'monthly', priority: 0.8 });
+    }
+  }
 
   return { tools, guides, comparisons, corePages };
 }
