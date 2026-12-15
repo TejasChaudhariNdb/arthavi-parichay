@@ -1,0 +1,42 @@
+---
+import QuestionPage from '../../components/QuestionPage.astro';
+---
+<QuestionPage
+  question="What are the best portfolio analysis tools for Indian retail investors?"
+  title="Best Portfolio Analysis Tools for Indian Investors (2026)"
+  description="Which portfolio analysis tools suit Indian retail investors? Compare Arthavi, INDmoney, Kuvera, MProfit, Value Research and Excel on import, XIRR and privacy."
+  keywords="best portfolio analysis tools india, portfolio analysis tool retail investors, portfolio analyzer india, mutual fund portfolio analysis app"
+  hub="analytics"
+  datePublished="2026-12-15"
+  dateModified="2026-12-15"
+  answer="<strong>The best tool is one that imports your real holdings without a broker login, shows XIRR for the whole portfolio, and goes beyond returns to allocation, concentration and tax.</strong> For most Indian retail investors that means a CAS-based tracker such as <a href='/'>Arthavi</a> (free), with INDmoney, Kuvera, MProfit, Value Research and a spreadsheet as the main alternatives, each with trade-offs below."
+  sections={[
+    { h: 'What should a portfolio analysis tool do?', html: `<ul>
+<li><strong>Import everything you own</strong>: mutual funds from your CAMS / KFintech CAS, stocks from a broker tradebook, plus FDs, gold, NPS, EPF and property if you hold them.</li>
+<li><strong>Measure returns properly</strong>: <a href="/portfolio-xirr-tracker/">XIRR</a> for SIPs and multiple purchases, not just absolute gain.</li>
+<li><strong>Analyse, not only report</strong>: asset allocation, sector and market-cap split, fund overlap, and a health check that flags concentration.</li>
+<li><strong>Handle tax</strong>: a <a href="/capital-gains-tax-report/">capital gains report</a> with short- and long-term split.</li>
+<li><strong>Respect privacy</strong>: no broker password and no access to your email inbox.</li>
+</ul>` },
+    { h: 'How do the common options compare?', html: `<table><thead><tr><th>Tool</th><th>How data gets in</th><th>Good for</th><th>Watch out for</th></tr></thead><tbody>
+<tr><td>Arthavi</td><td>CAS upload, tradebook CSV/Excel, manual entry</td><td>Free multi-asset tracking, XIRR, health score, family profiles, Ask AI</td><td>You upload a fresh CAS to refresh funds</td></tr>
+<tr><td>INDmoney</td><td>Email access, account linking</td><td>Automatic tracking, US stocks</td><td>Asks for email access to auto-track</td></tr>
+<tr><td>Kuvera</td><td>Investing on the platform, external import</td><td>Investing in direct funds</td><td>Mainly an investing platform</td></tr>
+<tr><td>MProfit</td><td>Contract notes, CAS, broker files</td><td>Detailed accounting and tax for active traders</td><td>Paid plans for larger portfolios</td></tr>
+<tr><td>Value Research</td><td>Manual / import</td><td>Fund research and ratings</td><td>Tracking is secondary to research</td></tr>
+<tr><td>Excel</td><td>Manual</td><td>Full control</td><td>Hours of upkeep, easy to get XIRR wrong</td></tr>
+</tbody></table>
+<p>Features and prices change; check each provider before you decide. Detailed head-to-heads: <a href="/compare/arthavi-vs-indmoney/">vs INDmoney</a>, <a href="/compare/arthavi-vs-kuvera/">vs Kuvera</a>, <a href="/compare/arthavi-vs-mprofit/">vs MProfit</a>, <a href="/compare/arthavi-vs-value-research/">vs Value Research</a>, <a href="/arthavi-vs-excel/">vs Excel</a>.</p>` },
+    { h: 'Which tool should you pick?', html: `<ul>
+<li>Mostly mutual funds and a few stocks, want it free and private: a CAS-based tracker like Arthavi.</li>
+<li>Want fully automatic syncing and are fine sharing email access: INDmoney.</li>
+<li>Active trader who needs accounting-grade tax books: MProfit.</li>
+<li>Mainly researching which fund to buy: Value Research.</li>
+</ul>` },
+  ]}
+  faq={[
+    { q: 'Is there a free portfolio analysis tool in India?', a: 'Yes. Arthavi is free: it imports your CAMS / KFintech CAS and stock tradebook and shows XIRR, allocation, a 0–100 portfolio health score and a capital gains report.' },
+    { q: 'Do I need to share my broker login with a portfolio analysis tool?', a: 'No. Tools that read your CAS statement and broker tradebook files work without any broker login or password.' },
+    { q: 'Which return figure should I look at, CAGR or XIRR?', a: 'For SIPs or several purchases, use XIRR. CAGR assumes one investment on one date. See <a href="/blog/sip-returns-vs-xirr/">SIP returns vs XIRR</a>.' },
+  ]}
+/>

@@ -1,0 +1,27 @@
+---
+import QuestionPage from '../../components/QuestionPage.astro';
+---
+<QuestionPage
+  question="Which portfolio analysis tool reads a CAMS or KFintech CAS?"
+  title="Which Portfolio Tool Reads a CAMS or KFintech CAS?"
+  description="Arthavi reads CAMS, KFintech and NSDL/CDSL CAS PDFs and turns them into a full portfolio with XIRR, health score and capital gains. Free, no broker login."
+  keywords="portfolio tool reads cams cas, kfintech cas portfolio analysis, cas pdf analyzer, cams cas analyser india"
+  hub="cas"
+  datePublished="2026-12-15"
+  dateModified="2026-12-15"
+  answer="<strong>Arthavi reads CAMS and KFintech CAS PDFs (and NSDL / CDSL depository CAS) and builds your full mutual fund portfolio from them</strong>: every folio, purchase, SIP and redemption, with XIRR, a portfolio health score, overlap checks and a capital gains report. Upload the PDF with its password; it is free and needs no broker login. MProfit and some other trackers also import CAS files."
+  sections={[
+    { h: 'What does it pull out of the CAS?', html: `<ul>
+<li>All folios across every AMC, with scheme names and current units.</li>
+<li>Every transaction: lump sums, SIPs, switches, redemptions and stamp duty.</li>
+<li>Cost basis per lot, used for XIRR and short- / long-term capital gains.</li>
+</ul>
+<p>Next month, upload the new CAS again; Arthavi adds only the new transactions (<a href="/cas-delta-import/">CAS delta import</a>).</p>` },
+    { h: 'CAMS or KFintech: which CAS should you download?', html: `<p>Either. Both CAMS and KFintech send a consolidated statement covering all AMCs, whichever registrar each fund uses. Choose the Detailed statement and a period that starts before your first investment. Step-by-step: <a href="/blog/how-to-download-analyze-cams-cas-statement/">download and import your CAS</a>; deeper notes: <a href="/cams-cas-statement-guide/">CAMS guide</a>, <a href="/kfintech-cas-statement-guide/">KFintech guide</a>.</p>` },
+  ]}
+  faq={[
+    { q: 'What is the CAS password?', a: 'For CAMS and KFintech it is the password you set on the request form. NSDL and CDSL use a PAN-based password.' },
+    { q: 'Does a Summary CAS work?', a: 'Use the Detailed statement. A summary has holdings but not the transactions needed for XIRR and tax.' },
+    { q: 'Does it read stocks from the CAS?', a: 'An NSDL / CDSL CAS lists demat holdings. For buy prices and dates, also import your broker tradebook.' },
+  ]}
+/>

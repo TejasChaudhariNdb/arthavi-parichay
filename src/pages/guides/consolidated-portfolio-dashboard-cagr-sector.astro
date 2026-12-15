@@ -1,0 +1,27 @@
+---
+import QuestionPage from '../../components/QuestionPage.astro';
+---
+<QuestionPage
+  question="Where can I get a consolidated portfolio dashboard with CAGR and sector weightings?"
+  title="Consolidated Portfolio Dashboard: CAGR & Sector Weights"
+  description="See mutual funds, stocks, FDs, gold and property in one dashboard with XIRR/CAGR, sector and market-cap weightings and asset allocation. Free, no broker login."
+  keywords="consolidated portfolio dashboard, portfolio dashboard cagr sector weightings, sector allocation portfolio india, consolidated portfolio tracker india"
+  hub="analytics"
+  datePublished="2026-12-15"
+  dateModified="2026-12-15"
+  answer="<strong>Arthavi gives you one free dashboard for mutual funds, stocks, FDs, gold, NPS, EPF and property, with annualised returns and sector weightings.</strong> Mutual funds and the whole portfolio use XIRR (the right annualised return when you invest more than once); CAGR is shown for single-purchase assets such as gold and property; and your stocks are split by sector and market cap. Data comes from your CAS and broker tradebook, with no broker login."
+  sections={[
+    { h: 'CAGR or XIRR: which does the dashboard show?', html: `<p>CAGR assumes one investment on one date. As soon as you have SIPs, top-ups or redemptions, CAGR overstates or understates your return, so Arthavi uses <a href="/portfolio-xirr-tracker/">XIRR</a> for funds and the total portfolio, and CAGR where an asset was bought once. Background: <a href="/blog/sip-returns-vs-xirr/">SIP returns vs XIRR</a>; calculators: <a href="/cagr-calculator/">CAGR</a>, <a href="/tools/xirr-calculator/">XIRR</a>.</p>` },
+    { h: 'What sector weightings do you see?', html: `<p>The stocks page has an analysis card with three tabs, Stocks, Market Cap and Sectors, showing each slice as a share of your stock portfolio, plus a note when one sector goes above about 25%. For fund-level overlap, use the <a href="/tools/mutual-fund-overlap/">overlap tool</a> or ask Ask AI.</p>` },
+    { h: 'How do you set it up?', html: `<ol>
+<li>Upload your CAMS / KFintech CAS for mutual funds.</li>
+<li>Import your broker tradebook (<a href="/stock-tradebook-import/">CSV / Excel</a>) for stocks.</li>
+<li>Add FDs, gold, NPS, EPF or property manually (<a href="/multi-asset-portfolio-tracker/">multi-asset tracker</a>).</li>
+</ol>` },
+  ]}
+  faq={[
+    { q: 'Can I see sector weightings for my mutual funds?', a: 'Sector and market-cap tabs cover your direct stocks. For what your funds hold in common, use the overlap tool or Ask AI.' },
+    { q: 'Is the dashboard free?', a: 'Yes, Arthavi is free to use.' },
+    { q: 'Can I track my family in the same dashboard?', a: 'Yes. Add family members as separate profiles and see a combined view. See <a href="/family-portfolio-tracker/">family portfolio tracker</a>.' },
+  ]}
+/>
