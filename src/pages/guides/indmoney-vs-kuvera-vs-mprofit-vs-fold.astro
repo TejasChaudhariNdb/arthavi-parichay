@@ -1,0 +1,34 @@
+---
+import QuestionPage from '../../components/QuestionPage.astro';
+---
+<QuestionPage
+  question="INDmoney vs Kuvera vs MProfit vs Fold: which should I pick to track an external mutual fund portfolio?"
+  title="INDmoney vs Kuvera vs MProfit vs Fold for MF Tracking"
+  description="Tracking mutual funds you bought elsewhere? How INDmoney, Kuvera, MProfit and Fold get your data, what they cost, and a free CAS-based option."
+  keywords="indmoney vs kuvera vs mprofit vs fold, track external mutual fund portfolio, external mutual fund tracking app india, fold money mutual funds"
+  hub="mutual-funds"
+  datePublished="2026-12-15"
+  dateModified="2026-12-15"
+  answer="<strong>Pick based on how each app gets your data.</strong> INDmoney auto-tracks but asks for email access; Kuvera is mainly a place to invest; MProfit is accounting-grade but its larger plans are paid; Fold is a bank and spending tracker built on RBI's Account Aggregator framework, with investments as one part. If you only want to track funds you already hold, a CAS-based tracker such as <a href='/'>Arthavi</a> imports your CAMS / KFintech statement for free, with no broker login and no email access."
+  sections={[
+    { h: 'How do they compare for external mutual funds?', html: `<table><thead><tr><th>App</th><th>How it gets your funds</th><th>Best for</th><th>Trade-off</th></tr></thead><tbody>
+<tr><td>INDmoney</td><td>Email access / linking</td><td>Hands-off auto tracking, US stocks</td><td>Reads statements from your email</td></tr>
+<tr><td>Kuvera</td><td>Investing on Kuvera, external import</td><td>Buying direct funds</td><td>Mainly an investing platform (part of CRED since 2024)</td></tr>
+<tr><td>MProfit</td><td>CAS, contract notes, broker files</td><td>Detailed books and tax for traders</td><td>HNI plan around ₹18,000 + GST a year</td></tr>
+<tr><td>Fold</td><td>Account Aggregator consent</td><td>Bank accounts, cards and spending in one view</td><td>Mutual-fund-specific analysis is not its focus</td></tr>
+<tr><td>Arthavi</td><td>CAS upload, tradebook import</td><td>Free MF + stock tracking with XIRR, health score, tax report, family profiles</td><td>Upload a new CAS to refresh funds</td></tr>
+</tbody></table>
+<p>Checked December 2026 from each app's public pages; features and prices change, so confirm before you sign up.</p>` },
+    { h: 'What matters most for an external portfolio?', html: `<ul>
+<li><strong>Complete history</strong>: a CAS includes every purchase and SIP across all AMCs, so XIRR and tax are right from day one.</li>
+<li><strong>Privacy</strong>: no broker password and no inbox access.</li>
+<li><strong>Accurate returns</strong>: portfolio-level <a href="/portfolio-xirr-tracker/">XIRR</a>, not only absolute gain.</li>
+</ul>
+<p>More detail: <a href="/alternatives/indmoney/">INDmoney alternative</a>, <a href="/alternatives/kuvera/">Kuvera alternative</a>, <a href="/alternatives/mprofit/">MProfit alternative</a>.</p>` },
+  ]}
+  faq={[
+    { q: 'Which app tracks external mutual funds for free?', a: 'Arthavi is free and imports external mutual funds from your CAMS / KFintech CAS. INDmoney and Kuvera also offer free tracking with different data methods.' },
+    { q: 'Does Fold track mutual funds?', a: 'Fold pulls financial data through RBI Account Aggregator consent and is focused on banking and spending; check its app listing for its current investment features.' },
+    { q: 'Can I move from INDmoney or Kuvera to a CAS-based tracker?', a: 'Yes. Download a fresh CAS covering your full history and upload it; nothing has to be exported from the other app.' },
+  ]}
+/>

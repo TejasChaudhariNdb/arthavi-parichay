@@ -1,0 +1,40 @@
+---
+import QuestionPage from '../../components/QuestionPage.astro';
+---
+<QuestionPage
+  question="Is it safe to upload my CAS to ChatGPT?"
+  title="Is It Safe to Upload Your CAS to ChatGPT?"
+  description="Your CAS has your PAN, email, phone and every folio. Risks of uploading it to ChatGPT, safer steps, and privacy-first apps."
+  keywords="upload cas to chatgpt, is it safe to upload cas statement to chatgpt, chatgpt mutual fund portfolio analysis, privacy first portfolio app india"
+  hub="privacy"
+  datePublished="2026-12-15"
+  dateModified="2026-12-15"
+  answer="<strong>It is risky.</strong> A CAS (Consolidated Account Statement) carries your name, PAN, email, mobile number, address, every folio number and your full transaction history. Uploading it to a general chatbot sends all of that to a third party, and depending on your settings the chat may be kept and used to train models. If you do it, mask personal details first and turn off model training. A safer route is a privacy-first portfolio app built for Indian statements, such as <a href='/private-portfolio-tracker/'>Arthavi</a>, which needs no broker login and never reads your email."
+  sections={[
+    { h: 'What personal data is inside a CAS?', html: `<p>A CAMS, KFintech or NSDL/CDSL CAS lists your name, PAN, registered email and mobile, postal address, folio numbers, scheme names, units, every purchase, SIP and redemption, and often nominee details. That is enough for targeted phishing ("your folio 12345 has a KYC issue") or social engineering. See <a href="/guides/cas-statement-explained/">CAS statement explained</a>.</p>` },
+    { h: 'What happens when you upload it to ChatGPT?', html: `<ul>
+<li>The file and your questions go to the chatbot provider's servers and stay in your chat history until you delete them.</li>
+<li>Unless you turn off the setting that lets your chats improve the model, the content may be used for training.</li>
+<li>Chatbots read PDFs as text and can misread tables: wrong units, missed transactions or a made-up XIRR are common. Always check numbers against the statement.</li>
+</ul>` },
+    { h: 'How can you use AI on your portfolio more safely?', html: `<ol>
+<li>Turn off model training in the chatbot's data settings, or use a temporary chat.</li>
+<li>Don't upload the raw PDF. Copy only scheme names, units and values into a table, without PAN, email, phone, address or folio numbers.</li>
+<li>Ask about allocation and overlap, not calculations you cannot check.</li>
+<li>Delete the chat when you are done.</li>
+</ol>` },
+    { h: 'Which Indian portfolio apps are privacy-first?', html: `<p>Look for an app that:</p>
+<ul>
+<li>Imports your CAS or broker files instead of asking for your broker password or MPIN.</li>
+<li>Does not ask for access to your email inbox (some trackers read your email to find statements).</li>
+<li>Does not sell your data or call you with product pitches.</li>
+<li>Lets you delete your account.</li>
+</ul>
+<p>Arthavi meets these: no broker login, no email reading, no ads, and Ask AI answers questions about your portfolio inside the app, so you don't need to paste your statement into a general chatbot. Read the <a href="/privacy-model/">privacy model</a> and <a href="/blog/privacy-alert-why-investment-apps-shouldnt-read-emails/">why investment apps shouldn't read your email</a>.</p>` },
+  ]}
+  faq={[
+    { q: 'Can ChatGPT calculate my mutual fund XIRR from a CAS?', a: 'It can try, but chatbots often misread PDF tables and dates, so the result may be wrong. A tracker that parses the CAS and computes XIRR from every transaction is more reliable. Check any figure with an <a href="/tools/xirr-calculator/">XIRR calculator</a>.' },
+    { q: 'Is my CAS PDF password-protected?', a: 'Yes. CAMS and KFintech CAS files are protected with the password you set on the request form; NSDL and CDSL use your PAN-based password.' },
+    { q: 'What is the minimum to remove before sharing a CAS with anyone?', a: 'PAN, email, mobile number, address, folio numbers and nominee names.' },
+  ]}
+/>

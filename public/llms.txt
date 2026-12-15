@@ -73,6 +73,13 @@
 - [How to Track AIF & SIF in India](https://arthavi.com/blog/how-to-track-aif-sif-portfolio-india/): Category I, II, and III Alternative Investment Fund tracking guide covering capital drawdowns, distributions, and XIRR.
 - [How to Track Mutual Funds and Stocks in One Place](https://arthavi.com/guides/how-to-track-mutual-funds-and-stocks-in-one-place/): Step-by-step guide to consolidating MF + stock portfolios. Upload CAS, add stocks, get unified XIRR.
 - [CAS Statement Explained](https://arthavi.com/guides/cas-statement-explained/): What is a Consolidated Account Statement, what it contains, how to download, and how to use for portfolio tracking.
+- [Best portfolio analysis tools for Indian retail investors](https://arthavi.com/guides/best-portfolio-analysis-tools-india/): What a good tool must do and how Arthavi, INDmoney, Kuvera, MProfit, Value Research and Excel compare.
+- [Is it safe to upload my CAS to ChatGPT?](https://arthavi.com/guides/is-it-safe-to-upload-cas-to-chatgpt/): What personal data a CAS holds, the risks of chatbots, safer steps, and privacy-first Indian portfolio apps.
+- [App that reads your CAS and checks portfolio health](https://arthavi.com/guides/cas-portfolio-health-check-app/): Health score, risk level, sector split and overlap, beyond XIRR.
+- [INDmoney vs Kuvera vs MProfit vs Fold](https://arthavi.com/guides/indmoney-vs-kuvera-vs-mprofit-vs-fold/): Which to pick for tracking an external mutual fund portfolio.
+- [Consolidated dashboard with CAGR and sector weightings](https://arthavi.com/guides/consolidated-portfolio-dashboard-cagr-sector/): XIRR vs CAGR, sector and market-cap split across all assets.
+- [Which tool reads a CAMS or KFintech CAS?](https://arthavi.com/guides/which-portfolio-tool-reads-cams-kfintech-cas/): What Arthavi extracts from a CAS and which statement to download.
+- [Dezerv under ₹50 lakh and alternatives](https://arthavi.com/guides/dezerv-under-50-lakh-alternatives/): SEBI PMS minimum, who Dezerv suits, cheaper alternatives.
 - [How to Download and Import a CAMS / KFintech CAS](https://arthavi.com/blog/how-to-download-analyze-cams-cas-statement/): Exact steps on camsonline.com and KFintech, the PDF password, Detailed vs Summary, why funds go missing, and importing into Arthavi.
 - [CAMS CAS Statement Guide](https://arthavi.com/cams-cas-statement-guide/): Request the detailed CAMS CAS, summary vs detailed, password, and what happens after upload.
 - [9 Best Online Investment Tracker Tools in India](https://arthavi.com/blog/best-online-investment-tracker-india/): Arthavi, INDmoney, Value Research, Groww, MFCentral, Zerodha Console, Kuvera, ET Money and MProfit compared.

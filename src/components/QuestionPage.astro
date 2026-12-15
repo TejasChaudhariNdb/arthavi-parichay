@@ -1,0 +1,73 @@
+---
+// One question per page: the H1 is the exact question people (and AI assistants) search, the answer sits right under it.
+// `answer` and section `html` may contain inline HTML; schema text is the same copy with tags stripped.
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import RelatedContent from './RelatedContent.astro';
+import NextSteps from './NextSteps.astro';
+import type { HubKey } from './RelatedContent.astro';
+
+interface Props {
+  question: string;
+  title: string;       // <title>, ≤60 chars
+  description: string; // ≤160 chars
+  keywords: string;
+  answer: string;
+  sections: Array<{ h: string; html: string }>;
+  faq: Array<{ q: string; a: string }>;
+  hub: HubKey;
+  datePublished: string;
+  dateModified: string;
+}
+const { question, title, description, keywords, answer, sections, faq, hub, datePublished, dateModified } = Astro.props;
+const url = 'https://arthavi.com' + Astro.url.pathname;
+const text = (html: string) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const breadcrumbs = [
+  { name: 'Home', url: 'https://arthavi.com/' },
+  { name: question, url },
+];
+const schema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': url + '#article',
+      headline: question,
+      description,
+      url,
+      datePublished,
+      dateModified,
+      image: 'https://arthavi.com/images/og-image.png',
+      author: { '@id': 'https://arthavi.com/#founder' },
+      publisher: { '@id': 'https://arthavi.com/#organization' },
+      inLanguage: 'en-IN',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: [{ q: question, a: answer }, ...faq].map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: text(f.a) },
+      })),
+    },
+  ],
+});
+---
+<Layout title={title} description={description} keywords={keywords} schema={schema} breadcrumb={{ items: breadcrumbs }} dateModified={dateModified}>
+  <main class="container" style="padding-top: calc(var(--header-height) + 1.5rem);">
+    <Breadcrumbs items={breadcrumbs} />
+    <article class="prose fade-in" style="max-width: 800px; margin: 0 auto;">
+      <h1 style="margin: 1.5rem 0 1rem;">{question}</h1>
+      <div class="aeo-answer-block" style="padding: 1.5rem; border-radius: 16px; background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.2); margin-bottom: 2rem;">
+        <p style="margin: 0; font-size: 1.05rem; line-height: 1.7; color: var(--text-head);" set:html={answer} />
+      </div>
+      {sections.map((s) => (<><h2>{s.h}</h2><Fragment set:html={s.html} /></>))}
+      <section id="faq" style="margin-top: 3rem;">
+        <h2>Frequently asked questions</h2>
+        {faq.map((f) => (<><h3>{f.q}</h3><p set:html={f.a} /></>))}
+      </section>
+      <NextSteps />
+      <RelatedContent hub={hub} currentUrl={Astro.url.pathname} />
+    </article>
+  </main>
+</Layout>

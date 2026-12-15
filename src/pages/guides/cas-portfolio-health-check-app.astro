@@ -1,0 +1,34 @@
+---
+import QuestionPage from '../../components/QuestionPage.astro';
+---
+<QuestionPage
+  question="Is there an app that reads my CAS and does a portfolio health check, not just XIRR?"
+  title="App That Reads Your CAS and Checks Portfolio Health"
+  description="Arthavi reads your CAMS or KFintech CAS and gives a 0–100 portfolio health score, risk level, sector and market-cap split and overlap, not just XIRR. Free."
+  keywords="cas portfolio health check, app that reads cas statement, portfolio health check india, mutual fund portfolio review app"
+  hub="analytics"
+  datePublished="2026-12-15"
+  dateModified="2026-12-15"
+  answer="<strong>Yes. Arthavi reads your CAMS or KFintech CAS and gives you a 0–100 portfolio health score with a diversification and risk read-out, on top of XIRR.</strong> It also shows your stocks' sector and market-cap split, lets you check fund overlap, and answers follow-up questions in plain English through Ask AI. It is free and needs no broker login."
+  sections={[
+    { h: 'What does a portfolio health check look at beyond XIRR?', html: `<ul>
+<li><strong>Diversification</strong>: the balance between mutual funds and direct stocks, and across asset classes.</li>
+<li><strong>Risk level</strong>: Low, Moderate or High, based on how much of the portfolio is in volatile assets.</li>
+<li><strong>Concentration</strong>: sector and market-cap split of your stocks, with a flag when one sector passes about 25%.</li>
+<li><strong>Overlap</strong>: whether your funds hold the same stocks. Try the <a href="/tools/mutual-fund-overlap/">overlap tool</a>.</li>
+<li><strong>Tax</strong>: short- and long-term gains in the <a href="/capital-gains-tax-report/">capital gains report</a>.</li>
+</ul>
+<p>More on the score: <a href="/portfolio-health-score/">Portfolio Health Score</a>.</p>` },
+    { h: 'How do you run the check?', html: `<ol>
+<li>Download your CAS from CAMS or KFintech (<a href="/blog/how-to-download-analyze-cams-cas-statement/">how to</a>).</li>
+<li>Create a free Arthavi account and upload the PDF with its password.</li>
+<li>Add stocks from your broker's tradebook (<a href="/stock-tradebook-import/">CSV / Excel import</a>) so the check covers everything.</li>
+<li>Open the dashboard to see the health score, then ask Ask AI what to look at first.</li>
+</ol>` },
+  ]}
+  faq={[
+    { q: 'Is the health score investment advice?', a: 'No. It is a rules-based read-out of diversification and risk to help you review your portfolio. Arthavi does not recommend specific funds.' },
+    { q: 'Does it work with NSDL or CDSL CAS too?', a: 'Yes. Arthavi imports CAMS, KFintech and depository (NSDL / CDSL) CAS statements.' },
+    { q: 'Can I try it without uploading anything?', a: 'Yes. Open the <a href="https://app.arthavi.com/demo">read-only demo</a> to see the health score on a sample portfolio.' },
+  ]}
+/>
