@@ -14,7 +14,7 @@ npm run validate:schema   # re-run JSON-LD validation against an existing dist/
 npm run preview
 ```
 
-There are no tests. IndexNow (`scripts/indexnow-ping.mjs`) runs only in the deploy job after a push, submitting just the `src/pages` files changed in that push (Bing flags full-site batches).
+There are no tests. IndexNow (`scripts/indexnow-ping.mjs`) runs only in the deploy job after a push, submitting just the `src/pages` files and `src/content/help` articles changed in that push (Bing flags full-site batches).
 
 Deployment: `.github/workflows/` builds with `withastro/action` and deploys to GitHub Pages on push to `main`, plus a weekday cron (12:30 UTC) so NSE pages and sitemap `lastmod` stay fresh. `CNAME` = arthavi.com. `dist/` is gitignored. Env: `PUBLIC_POSTHOG_KEY`, `PUBLIC_POSTHOG_HOST` (set in the workflow).
 
