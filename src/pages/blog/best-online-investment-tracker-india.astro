@@ -140,8 +140,8 @@ const schema = JSON.stringify({
     margin-top: 2em; margin-bottom: 0.4em; letter-spacing: -0.01em;
   }
   .prose p { margin: 0 0 1em; }
-  .prose a { color: var(--primary, var(--lt-blue2, #5B8DEF)); text-decoration: underline; text-underline-offset: 3px; }
-  .prose a:hover { opacity: 0.85; }
+  .prose a:not(.btn) { color: var(--primary, var(--lt-blue2, #5B8DEF)); text-decoration: underline; text-underline-offset: 3px; }
+  .prose a:not(.btn):hover { opacity: 0.85; }
   .prose strong { color: var(--text-head, var(--lt-head, #e8edf7)); font-weight: 600; }
   .prose ul { padding-left: 1.5rem; list-style: disc; }
   .prose ul li { margin-bottom: 0.4em; }
