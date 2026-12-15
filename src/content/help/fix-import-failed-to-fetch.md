@@ -26,7 +26,7 @@ steps:
     text: Every import screen has an **Import for family member** or **Import into profile** picker. Choose the person the statement belongs to. A CAS whose PAN belongs to another profile asks you to confirm before it imports.
     shot: import-stocks-holdings
   - name: Check the file itself
-    text: Upload the original file from your broker or registrar, without renaming columns. Use .csv or .xlsx for stocks and the PDF for a CAS. Excel files go one at a time; save several as CSV to upload them together. Files over 15 MB are refused.
+    text: Upload the original file from your broker or registrar, without renaming columns. Use .csv or .xlsx for stocks and the PDF for a CAS. You can upload several tradebook files together, CSV or Excel. Files over 15 MB are refused.
 faq:
   - q: My CAS says the password is wrong.
     a: Use the password you set on the CAMS or KFintech request form, not your Arthavi or email password. For an NSDL or CDSL demat CAS, try your PAN in capital letters.
