@@ -84,7 +84,7 @@ const schema = JSON.stringify({
 
 <style>
   .blog-hero {
-    background: linear-gradient(135deg, #0B0E14 0%, #131829 60%, #0f1c2e 100%);
+    background: linear-gradient(135deg, var(--lt-bg, #0B0E14) 0%, var(--lt-surface, #131829) 60%, var(--lt-surface, #0f1c2e) 100%);
     padding: 6rem 1.5rem 4rem;
     text-align: center;
     position: relative;
@@ -102,14 +102,14 @@ const schema = JSON.stringify({
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--primary, #5B8DEF);
+    color: var(--primary, var(--lt-blue2, #5B8DEF));
     margin-bottom: 1rem;
     position: relative;
   }
   .blog-hero h1 {
     font-size: clamp(2rem, 5vw, 3.2rem);
     font-weight: 700;
-    color: #fff;
+    color: var(--lt-head, #fff);
     max-width: 800px;
     margin: 0 auto 1.25rem;
     line-height: 1.15;
@@ -117,7 +117,7 @@ const schema = JSON.stringify({
     position: relative;
   }
   .blog-hero .sub {
-    color: #9bacc8;
+    color: var(--lt-body, #9bacc8);
     font-size: 1.1rem;
     max-width: 640px;
     margin: 0 auto 2rem;
@@ -128,27 +128,27 @@ const schema = JSON.stringify({
 
   .article-wrap { max-width: 800px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
 
-  .prose { color: var(--text-body, #c0cce0); font-size: 1.05rem; line-height: 1.75; }
+  .prose { color: var(--text-body, var(--lt-text2, #c0cce0)); font-size: 1.05rem; line-height: 1.75; }
   .prose > * + * { margin-top: 1.1em; }
   .prose h2 {
-    font-size: 1.65rem; font-weight: 700; color: var(--text-head, #e8edf7);
+    font-size: 1.65rem; font-weight: 700; color: var(--text-head, var(--lt-head, #e8edf7));
     margin-top: 2.8em; margin-bottom: 0.5em; letter-spacing: -0.02em;
-    border-left: 4px solid var(--primary, #5B8DEF); padding-left: 0.85rem; line-height: 1.25;
+    border-left: 4px solid var(--primary, var(--lt-blue2, #5B8DEF)); padding-left: 0.85rem; line-height: 1.25;
   }
   .prose h3 {
-    font-size: 1.2rem; font-weight: 600; color: var(--text-head, #e8edf7);
+    font-size: 1.2rem; font-weight: 600; color: var(--text-head, var(--lt-head, #e8edf7));
     margin-top: 2em; margin-bottom: 0.4em; letter-spacing: -0.01em;
   }
   .prose p { margin: 0 0 1em; }
-  .prose a { color: var(--primary, #5B8DEF); text-decoration: underline; text-underline-offset: 3px; }
+  .prose a { color: var(--primary, var(--lt-blue2, #5B8DEF)); text-decoration: underline; text-underline-offset: 3px; }
   .prose a:hover { opacity: 0.85; }
-  .prose strong { color: var(--text-head, #e8edf7); font-weight: 600; }
+  .prose strong { color: var(--text-head, var(--lt-head, #e8edf7)); font-weight: 600; }
   .prose ul { padding-left: 1.5rem; list-style: disc; }
   .prose ul li { margin-bottom: 0.4em; }
   .prose blockquote {
-    border-left: 3px solid var(--primary, #5B8DEF); padding: 0.75rem 1.25rem;
+    border-left: 3px solid var(--primary, var(--lt-blue2, #5B8DEF)); padding: 0.75rem 1.25rem;
     margin: 1.5rem 0; background: rgba(91,141,239,0.06); border-radius: 0 8px 8px 0;
-    color: #a8bcda; font-style: italic;
+    color: var(--lt-body, #a8bcda); font-style: italic;
   }
 
   .winner-card {
@@ -158,21 +158,21 @@ const schema = JSON.stringify({
   }
   .winner-card::before {
     content: '🏆 #1 Pick'; position: absolute; top: 1rem; right: 1.25rem;
-    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; color: #5B8DEF;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; color: var(--lt-blue2, #5B8DEF);
     background: rgba(91,141,239,0.15); padding: 0.25rem 0.75rem; border-radius: 999px;
   }
   .winner-card h2 { border: none !important; padding-left: 0 !important; margin-top: 0 !important; font-size: 1.5rem !important; }
   .feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 1.5rem; margin-top: 1rem; }
   @media (max-width: 560px) { .feat-grid { grid-template-columns: 1fr; } }
-  .feat-item { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.95rem; color: #c0cce0; }
+  .feat-item { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.95rem; color: var(--lt-text2, #c0cce0); }
   .feat-item .icon { font-size: 1rem; flex-shrink: 0; margin-top: 0.1em; }
 
   .cta-banner {
-    background: linear-gradient(135deg, #1a2744 0%, #0f2035 100%);
+    background: linear-gradient(135deg, var(--lt-surface, #1a2744) 0%, var(--lt-surface, #0f2035) 100%);
     border: 1px solid rgba(91,141,239,0.25); border-radius: 12px;
     padding: 2rem; text-align: center; margin: 2.5rem 0;
   }
-  .cta-banner p { color: #9bacc8; margin-bottom: 1.25rem; }
+  .cta-banner p { color: var(--lt-body, #9bacc8); margin-bottom: 1.25rem; }
   .cta-banner .btn-cta {
     display: inline-block; background: var(--primary, #5B8DEF); color: #fff;
     font-weight: 600; padding: 0.75rem 2rem; border-radius: 8px;
@@ -183,53 +183,53 @@ const schema = JSON.stringify({
   .table-wrap { overflow-x: auto; margin: 1.5rem 0 2rem; border-radius: 10px; }
   .comp-table {
     width: 100%; border-collapse: collapse; font-size: 0.88rem;
-    background: var(--card-bg, #111827); border-radius: 10px; overflow: hidden;
+    background: var(--card-bg, var(--lt-surface, #111827)); border-radius: 10px; overflow: hidden;
   }
   .comp-table thead th {
-    background: rgba(91,141,239,0.1); color: #9bacc8; font-size: 0.75rem;
+    background: rgba(91,141,239,0.1); color: var(--lt-body, #9bacc8); font-size: 0.75rem;
     font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
     padding: 0.9rem 0.85rem; text-align: left; border-bottom: 1px solid rgba(91,141,239,0.2); white-space: nowrap;
   }
   .comp-table tbody td {
-    padding: 0.8rem 0.85rem; border-bottom: 1px solid rgba(255,255,255,0.05);
-    vertical-align: middle; color: #c0cce0;
+    padding: 0.8rem 0.85rem; border-bottom: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.05);
+    vertical-align: middle; color: var(--lt-text2, #c0cce0);
   }
   .comp-table tbody tr:last-child td { border-bottom: none; }
   .comp-table tbody tr.hl td { background: rgba(91,141,239,0.07); }
-  .comp-table .tn { font-weight: 600; color: var(--text-head, #e8edf7); white-space: nowrap; }
-  .comp-table .y { color: #4ade80; }
-  .comp-table .n { color: #f87171; }
-  .comp-table .p { color: #facc15; }
+  .comp-table .tn { font-weight: 600; color: var(--text-head, var(--lt-head, #e8edf7)); white-space: nowrap; }
+  .comp-table .y { color: var(--lt-green2, #4ade80); }
+  .comp-table .n { color: var(--lt-red, #f87171); }
+  .comp-table .p { color: var(--lt-yellow, #facc15); }
 
   .faq-section { margin-top: 3rem; }
   .faq-section > h2 {
-    font-size: 1.65rem; font-weight: 700; color: var(--text-head, #e8edf7);
+    font-size: 1.65rem; font-weight: 700; color: var(--text-head, var(--lt-head, #e8edf7));
     margin-bottom: 1.5rem; letter-spacing: -0.02em;
   }
-  .faq-item { border-bottom: 1px solid rgba(255,255,255,0.08); padding: 1.25rem 0; }
+  .faq-item { border-bottom: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.08); padding: 1.25rem 0; }
   .faq-item summary {
-    font-weight: 600; color: var(--text-head, #e8edf7); cursor: pointer;
+    font-weight: 600; color: var(--text-head, var(--lt-head, #e8edf7)); cursor: pointer;
     list-style: none; display: flex; justify-content: space-between;
     align-items: center; gap: 1rem; font-size: 1rem;
   }
   .faq-item summary::-webkit-details-marker { display: none; }
   .faq-item summary::after {
-    content: '+'; font-size: 1.25rem; color: var(--primary, #5B8DEF);
+    content: '+'; font-size: 1.25rem; color: var(--primary, var(--lt-blue2, #5B8DEF));
     flex-shrink: 0; transition: transform 0.2s;
   }
   .faq-item[open] summary::after { transform: rotate(45deg); }
-  .faq-body { padding-top: 0.85rem; color: #9bacc8; line-height: 1.7; font-size: 0.97rem; }
+  .faq-body { padding-top: 0.85rem; color: var(--lt-body, #9bacc8); line-height: 1.7; font-size: 0.97rem; }
 
   .verdict-pill {
     display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
     text-transform: uppercase; padding: 0.2rem 0.65rem; border-radius: 999px; margin-bottom: 0.5rem;
   }
-  .pill-green { background: rgba(74,222,128,0.12); color: #4ade80; }
-  .pill-yellow { background: rgba(250,204,21,0.12); color: #facc15; }
-  .pill-blue { background: rgba(91,141,239,0.15); color: #7ab3f7; }
+  .pill-green { background: rgba(74,222,128,0.12); color: var(--lt-green2, #4ade80); }
+  .pill-yellow { background: rgba(250,204,21,0.12); color: var(--lt-yellow, #facc15); }
+  .pill-blue { background: rgba(91,141,239,0.15); color: var(--lt-blue, #7ab3f7); }
 
   .related-box {
-    background: var(--card-bg, #111827); border: 1px solid rgba(255,255,255,0.07);
+    background: var(--card-bg, var(--lt-surface, #111827)); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.07);
     border-radius: 10px; padding: 1.5rem; margin: 2.5rem 0;
   }
   .related-box h3 {
@@ -238,7 +238,7 @@ const schema = JSON.stringify({
   }
   .related-box ul { padding-left: 0; list-style: none; }
   .related-box ul li { margin-bottom: 0.45rem; }
-  .related-box ul li a { color: var(--primary, #5B8DEF); text-decoration: underline; text-underline-offset: 3px; font-size: 0.95rem; }
+  .related-box ul li a { color: var(--primary, var(--lt-blue2, #5B8DEF)); text-decoration: underline; text-underline-offset: 3px; font-size: 0.95rem; }
 
   .no-border-h2 { border: none !important; padding-left: 0 !important; }
 </style>

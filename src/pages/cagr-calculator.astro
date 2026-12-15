@@ -55,7 +55,7 @@ const seo = {
       <div class="glass-panel calc-result-hero fade-in">
         <p>Your Annualized Return (CAGR)</p>
         <p id="cagr-result">20.11%</p>
-        <p><span style="color: #34d399; font-weight: 600;">+150%</span> absolute return over <span id="cagr-years">5</span> years</p>
+        <p><span style="color: var(--lt-green, #34d399); font-weight: 600;">+150%</span> absolute return over <span id="cagr-years">5</span> years</p>
       </div>
 
       <div class="glass-panel calc-inputs-panel fade-in delay-100">
@@ -139,7 +139,7 @@ const seo = {
     }
 
     .calc-result-hero {
-      border: 1px solid rgba(255,255,255,0.08);
+      border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.08);
       border-radius: 16px;
       padding: 3rem 2rem;
       text-align: center;
@@ -159,7 +159,7 @@ const seo = {
       font-size: 4.5rem;
       font-weight: 700;
       font-family: var(--font-heading);
-      background: linear-gradient(135deg, var(--primary-glow), #c084fc);
+      background: linear-gradient(135deg, var(--primary-glow), var(--lt-purple, #c084fc));
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -173,7 +173,7 @@ const seo = {
     }
 
     .calc-inputs-panel {
-      border: 1px solid rgba(255,255,255,0.08);
+      border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.08);
       border-radius: 16px;
       padding: 2rem;
       margin-bottom: 1.5rem;
@@ -216,8 +216,8 @@ const seo = {
     }
 
     .calc-field-value input[type="number"] {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(var(--lt-fg-rgb, 255,255,255),0.06);
+      border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.12);
       border-radius: 8px;
       padding: 0.5rem 0.75rem;
       color: var(--text-head);
@@ -239,7 +239,7 @@ const seo = {
     }
 
     .calc-chart-panel {
-      border: 1px solid rgba(255,255,255,0.08);
+      border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.08);
       border-radius: 16px;
       padding: 2rem;
       margin-bottom: 2rem;
@@ -315,7 +315,7 @@ const seo = {
     }
 
     .calc-stats-grid .glass-panel:nth-child(2) p:last-child {
-      color: #34d399;
+      color: var(--lt-green, #34d399);
     }
 
     .calc-stats-grid .glass-panel:nth-child(3) {
@@ -323,7 +323,7 @@ const seo = {
     }
 
     .calc-stats-grid .glass-panel:nth-child(3) p:last-child {
-      color: #818cf8;
+      color: var(--lt-indigo, #818cf8);
     }
 
     .calc-cta {

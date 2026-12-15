@@ -168,7 +168,7 @@ const seo = {
 
     .calc-result-hero > p:first-child {
       font-size: 0.85rem;
-      color: #34d399;
+      color: var(--lt-green, #34d399);
       text-transform: uppercase;
       letter-spacing: 0.1em;
       margin-bottom: 0.75rem;
@@ -178,7 +178,7 @@ const seo = {
       font-size: 4rem;
       font-weight: 700;
       font-family: var(--font-heading);
-      background: linear-gradient(135deg, #34d399, #10b981);
+      background: linear-gradient(135deg, var(--lt-green, #34d399), var(--lt-green3, #10b981));
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -193,7 +193,7 @@ const seo = {
 
     .longevity-bar {
       height: 8px;
-      background: rgba(255,255,255,0.1);
+      background: rgba(var(--lt-fg-rgb, 255,255,255),0.1);
       border-radius: 4px;
       overflow: hidden;
       margin-top: 1.5rem;
@@ -211,7 +211,7 @@ const seo = {
     }
 
     .calc-inputs-panel {
-      border: 1px solid rgba(255,255,255,0.08);
+      border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.08);
       border-radius: 16px;
       padding: 2rem;
       margin-bottom: 1.5rem;
@@ -246,8 +246,8 @@ const seo = {
     }
 
     .calc-field-value input[type="number"] {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(var(--lt-fg-rgb, 255,255,255),0.06);
+      border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.12);
       border-radius: 8px;
       padding: 0.5rem 0.75rem;
       color: var(--text-head);
@@ -296,15 +296,15 @@ const seo = {
     }
 
     .calc-stats-grid .glass-panel:nth-child(1) p:last-child {
-      color: #f87171;
+      color: var(--lt-red, #f87171);
     }
 
     .calc-stats-grid .glass-panel:nth-child(2) p:last-child {
-      color: #fbbf24;
+      color: var(--lt-amber, #fbbf24);
     }
 
     .calc-stats-grid .glass-panel:nth-child(3) p:last-child {
-      color: #34d399;
+      color: var(--lt-green, #34d399);
     }
 
     .calc-cta {
@@ -390,7 +390,7 @@ const seo = {
         bar.style.width = '100%';
         bar.style.background = 'linear-gradient(90deg, #34d399, #10b981)';
         label.textContent = 'Corpus Growing';
-        label.style.color = '#34d399';
+        label.style.color = 'var(--lt-green, #34d399)';
         hero.style.background = 'linear-gradient(135deg, rgba(52,211,153,0.08) 0%, rgba(16,185,129,0.02) 100%)';
         hero.style.borderColor = 'rgba(52,211,153,0.25)';
         resultVal.style.background = 'linear-gradient(135deg, #34d399, #10b981)';
@@ -399,7 +399,7 @@ const seo = {
         bar.style.width = pct + '%';
         bar.style.background = 'linear-gradient(90deg, #fbbf24, #f59e0b)';
         label.textContent = 'Corpus Depleting';
-        label.style.color = '#fbbf24';
+        label.style.color = 'var(--lt-amber, #fbbf24)';
         hero.style.background = 'linear-gradient(135deg, rgba(251,191,36,0.08) 0%, rgba(245,158,11,0.02) 100%)';
         hero.style.borderColor = 'rgba(251,191,36,0.25)';
         resultVal.style.background = 'linear-gradient(135deg, #fbbf24, #f59e0b)';
@@ -407,7 +407,7 @@ const seo = {
         bar.style.width = '5%';
         bar.style.background = 'linear-gradient(90deg, #f87171, #ef4444)';
         label.textContent = 'Corpus Depleted';
-        label.style.color = '#f87171';
+        label.style.color = 'var(--lt-red, #f87171)';
         hero.style.background = 'linear-gradient(135deg, rgba(239,68,68,0.08) 0%, rgba(239,68,68,0.02) 100%)';
         hero.style.borderColor = 'rgba(239,68,68,0.25)';
         resultVal.style.background = 'linear-gradient(135deg, #f87171, #ef4444)';

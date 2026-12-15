@@ -53,7 +53,7 @@ const { items, class: className = '' } = Astro.props;
   .breadcrumb-item {
     display: inline-flex;
     align-items: center;
-    color: var(--text-muted, #94a3b8);
+    color: var(--text-muted, var(--lt-body, #94a3b8));
   }
   .breadcrumb-separator {
     display: inline-flex;
@@ -62,15 +62,15 @@ const { items, class: className = '' } = Astro.props;
     opacity: 0.5;
   }
   .breadcrumb-link {
-    color: var(--text-muted, #94a3b8);
+    color: var(--text-muted, var(--lt-body, #94a3b8));
     text-decoration: none;
     transition: color 0.2s ease;
   }
   .breadcrumb-link:hover {
-    color: var(--accent-primary, #00D09C);
+    color: var(--accent-primary, var(--lt-teal2, #00D09C));
   }
   .breadcrumb-current {
-    color: var(--text-heading, #f1f5f9);
+    color: var(--text-heading, var(--lt-head, #f1f5f9));
     font-weight: 600;
   }
 </style>

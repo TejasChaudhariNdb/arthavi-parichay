@@ -119,13 +119,13 @@ const breadcrumb = {
   .category-page-container {
     padding-top: 3rem;
     padding-bottom: 5rem;
-    color: #F3F4F6;
+    color: var(--lt-head, #F3F4F6);
   }
 
   .glass-panel {
-    background: rgba(18, 24, 38, 0.75);
+    background: rgba(var(--lt-surface-rgb, 18,24,38), 0.75);
     backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255), 0.08);
     border-radius: 16px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
   }
@@ -137,7 +137,7 @@ const breadcrumb = {
 
   .hub-badge {
     background: rgba(56, 189, 248, 0.15);
-    color: #38BDF8;
+    color: var(--lt-sky, #38BDF8);
     padding: 0.25rem 0.75rem;
     border-radius: 999px;
     font-size: 0.75rem;
@@ -148,11 +148,11 @@ const breadcrumb = {
     font-size: 2.2rem;
     margin-top: 0.5rem;
     margin-bottom: 0.5rem;
-    color: #FFF;
+    color: var(--lt-head, #FFF);
   }
 
   .category-header p {
-    color: #9CA3AF;
+    color: var(--lt-body, #9CA3AF);
     margin: 0;
   }
 
@@ -169,29 +169,29 @@ const breadcrumb = {
   .stocks-table th {
     padding: 1rem;
     font-size: 0.82rem;
-    color: #9CA3AF;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--lt-body, #9CA3AF);
+    border-bottom: 1px solid rgba(var(--lt-fg-rgb, 255,255,255), 0.08);
   }
 
   .stocks-table td {
     padding: 1rem;
     font-size: 0.9rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid rgba(var(--lt-fg-rgb, 255,255,255), 0.04);
   }
 
   .name-col a {
-    color: #FFF;
+    color: var(--lt-head, #FFF);
     text-decoration: none;
   }
 
-  .name-col a:hover { color: #38BDF8; }
+  .name-col a:hover { color: var(--lt-sky, #38BDF8); }
 
   .ticker-pill {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(var(--lt-fg-rgb, 255,255,255), 0.05);
     padding: 0.2rem 0.6rem;
     border-radius: 6px;
     font-size: 0.78rem;
-    color: #9CA3AF;
+    color: var(--lt-body, #9CA3AF);
   }
 
   .btn-sm {

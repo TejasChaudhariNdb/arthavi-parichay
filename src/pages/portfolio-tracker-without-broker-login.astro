@@ -109,30 +109,30 @@ const seo = {
                 <table style="width:100%; border-collapse:collapse; font-size:0.95rem;">
                     <thead>
                         <tr style="background:rgba(99,102,241,0.15); text-align:left;">
-                            <th style="padding:0.9rem 1rem; border-bottom:2px solid rgba(255,255,255,0.1); color:var(--text-head);">Criteria</th>
-                            <th style="padding:0.9rem 1rem; border-bottom:2px solid rgba(99,102,241,0.4); color:#a78bfa;">Broker-Independent (Arthavi)</th>
-                            <th style="padding:0.9rem 1rem; border-bottom:2px solid rgba(255,255,255,0.1); color:var(--text-head);">Direct Broker Link (Empower, INDmoney)</th>
+                            <th style="padding:0.9rem 1rem; border-bottom:2px solid rgba(var(--lt-fg-rgb, 255,255,255),0.1); color:var(--text-head);">Criteria</th>
+                            <th style="padding:0.9rem 1rem; border-bottom:2px solid rgba(99,102,241,0.4); color:var(--lt-violet, #a78bfa);">Broker-Independent (Arthavi)</th>
+                            <th style="padding:0.9rem 1rem; border-bottom:2px solid rgba(var(--lt-fg-rgb, 255,255,255),0.1); color:var(--text-head);">Direct Broker Link (Empower, INDmoney)</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+                        <tr style="border-bottom:1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.05);">
                             <td style="padding:0.8rem 1rem; color:var(--text-body);">Sharing Logins / Passwords</td>
-                            <td style="padding:0.8rem 1rem; color:#34d399;">✅ Never required</td>
+                            <td style="padding:0.8rem 1rem; color:var(--lt-green, #34d399);">✅ Never required</td>
                             <td style="padding:0.8rem 1rem; color:var(--text-muted);">❌ Yes (Requires API login or credentials)</td>
                         </tr>
-                        <tr style="border-bottom:1px solid rgba(255,255,255,0.05); background:rgba(255,255,255,0.02);">
+                        <tr style="border-bottom:1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.05); background:rgba(var(--lt-fg-rgb, 255,255,255),0.02);">
                             <td style="padding:0.8rem 1rem; color:var(--text-body);">Write Access Risk</td>
-                            <td style="padding:0.8rem 1rem; color:#34d399;">✅ Zero (Read-only by design)</td>
+                            <td style="padding:0.8rem 1rem; color:var(--lt-green, #34d399);">✅ Zero (Read-only by design)</td>
                             <td style="padding:0.8rem 1rem; color:var(--text-muted);">⚠️ Risk of unauthorized trade execution</td>
                         </tr>
-                        <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+                        <tr style="border-bottom:1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.05);">
                             <td style="padding:0.8rem 1rem; color:var(--text-body);">Data Source Integrity</td>
-                            <td style="padding:0.8rem 1rem; color:#34d399;">✅ Authoritative CAS (No sync errors)</td>
+                            <td style="padding:0.8rem 1rem; color:var(--lt-green, #34d399);">✅ Authoritative CAS (No sync errors)</td>
                             <td style="padding:0.8rem 1rem; color:var(--text-muted);">⚠️ Sync depends on broker API uptime</td>
                         </tr>
-                        <tr style="border-bottom:1px solid rgba(255,255,255,0.05); background:rgba(255,255,255,0.02);">
+                        <tr style="border-bottom:1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.05); background:rgba(var(--lt-fg-rgb, 255,255,255),0.02);">
                             <td style="padding:0.8rem 1rem; color:var(--text-body);">Consolidation Support</td>
-                            <td style="padding:0.8rem 1rem; color:#34d399;">✅ Works for all brokers in India</td>
+                            <td style="padding:0.8rem 1rem; color:var(--lt-green, #34d399);">✅ Works for all brokers in India</td>
                             <td style="padding:0.8rem 1rem; color:var(--text-muted);">⚠️ Limited to supported brokers only</td>
                         </tr>
                     </tbody>
@@ -168,7 +168,7 @@ const seo = {
                 </div>
             </div>
 
-            <div style="margin-top: 3rem; padding: 1.5rem; background: rgba(255,255,255,0.02); border-radius: 12px;">
+            <div style="margin-top: 3rem; padding: 1.5rem; background: rgba(var(--lt-fg-rgb, 255,255,255),0.02); border-radius: 12px;">
                 <h3 style="margin-top: 0; margin-bottom: 1rem;">Compare with Other Trackers</h3>
                 <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
                     <a href="/arthavi-vs-groww/" style="padding: 0.5rem 1rem; background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.3); border-radius: 6px; color: var(--primary-glow); text-decoration: none; font-size: 0.9rem;">vs Groww</a>

@@ -332,7 +332,7 @@ const inr = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
   .hra-page p { color: var(--text-muted); line-height: 1.75; font-size: .95rem; margin-bottom: 1rem; }
   .hra-page p strong { color: var(--text-head); }
   .lead { font-size: 1.02rem !important; }
-  .status-box { border-left: 3px solid #f59e0b; background: rgba(245,158,11,.07); padding: .9rem 1.1rem; border-radius: 0 10px 10px 0; color: var(--text-muted); font-size: .9rem; line-height: 1.65; margin: 1.25rem 0 2rem; }
+  .status-box { border-left: 3px solid var(--lt-amber2, #f59e0b); background: rgba(245,158,11,.07); padding: .9rem 1.1rem; border-radius: 0 10px 10px 0; color: var(--text-muted); font-size: .9rem; line-height: 1.65; margin: 1.25rem 0 2rem; }
   .status-box strong { color: var(--text-head); }
 
   .calc-card { padding: 1.75rem; border-radius: 16px; margin: 1.5rem 0 2rem; }
@@ -340,43 +340,43 @@ const inr = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
   .field { margin-bottom: 1.1rem; }
   .field label { display: block; font-size: .85rem; color: var(--text-head); font-weight: 600; margin-bottom: .4rem; }
   .hint { font-size: .8rem !important; color: var(--text-muted); margin: .4rem 0 0 !important; line-height: 1.5 !important; }
-  .input-row { display: flex; align-items: center; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); border-radius: 10px; overflow: hidden; }
+  .input-row { display: flex; align-items: center; background: rgba(var(--lt-fg-rgb, 255,255,255),.04); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),.12); border-radius: 10px; overflow: hidden; }
   .input-row:focus-within, .field select:focus { border-color: rgba(16,185,129,.5); outline: none; }
-  .input-prefix { padding: .65rem .8rem; color: var(--text-muted); border-right: 1px solid rgba(255,255,255,.08); }
+  .input-prefix { padding: .65rem .8rem; color: var(--text-muted); border-right: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),.08); }
   .input-row input { flex: 1; background: none; border: none; outline: none; padding: .65rem .8rem; color: var(--text-head); font-size: 1rem; font-family: inherit; width: 100%; }
-  .field select { width: 100%; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: .65rem .8rem; color: var(--text-head); font-size: .95rem; font-family: inherit; }
-  .field select option { background: #111827; }
+  .field select { width: 100%; background: rgba(var(--lt-fg-rgb, 255,255,255),.04); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),.12); border-radius: 10px; padding: .65rem .8rem; color: var(--text-head); font-size: .95rem; font-family: inherit; }
+  .field select option { background: var(--lt-surface, #111827); }
   .chips { display: flex; gap: .4rem; margin-top: .5rem; flex-wrap: wrap; }
-  .chips button { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); color: var(--text-muted); border-radius: 8px; padding: .35rem .75rem; font-size: .85rem; cursor: pointer; font-family: inherit; }
-  .chips button.on { border-color: rgba(16,185,129,.5); color: #34d399; }
+  .chips button { background: rgba(var(--lt-fg-rgb, 255,255,255),.04); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),.12); color: var(--text-muted); border-radius: 8px; padding: .35rem .75rem; font-size: .85rem; cursor: pointer; font-family: inherit; }
+  .chips button.on { border-color: rgba(16,185,129,.5); color: var(--lt-green, #34d399); }
 
-  .results { border-top: 1px solid rgba(255,255,255,.08); margin-top: 1.25rem; padding-top: .75rem; }
+  .results { border-top: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),.08); margin-top: 1.25rem; padding-top: .75rem; }
   .row { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem .5rem; font-size: .92rem; color: var(--text-muted); border-radius: 8px; }
   .row strong { color: var(--text-head); white-space: nowrap; }
-  .row.total { border-top: 1px solid rgba(255,255,255,.08); margin-top: .35rem; padding-top: .8rem; font-weight: 600; color: var(--text-head); }
-  .row.total strong { color: #34d399; font-size: 1.15rem; }
+  .row.total { border-top: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),.08); margin-top: .35rem; padding-top: .8rem; font-weight: 600; color: var(--text-head); }
+  .row.total strong { color: var(--lt-green, #34d399); font-size: 1.15rem; }
   .row.lowest { background: rgba(16,185,129,.08); }
 
   .rates-table { width: 100%; border-collapse: collapse; font-size: .88rem; margin-bottom: 1.25rem; }
-  .rates-table th { text-align: left; color: var(--text-head); font-weight: 600; padding: .6rem .7rem; border-bottom: 1px solid rgba(255,255,255,.15); }
-  .rates-table td { padding: .6rem .7rem; color: var(--text-muted); border-bottom: 1px solid rgba(255,255,255,.06); vertical-align: top; }
+  .rates-table th { text-align: left; color: var(--text-head); font-weight: 600; padding: .6rem .7rem; border-bottom: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),.15); }
+  .rates-table td { padding: .6rem .7rem; color: var(--text-muted); border-bottom: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),.06); vertical-align: top; }
 
   .formula-box { border: 1px solid rgba(16,185,129,.25); background: rgba(16,185,129,.06); border-radius: 12px; padding: .9rem 1.1rem; color: var(--text-head); font-size: .95rem; display: grid; gap: .5rem; margin: 1.25rem 0 1rem; }
-  .step { display: inline-flex; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: rgba(16,185,129,.2); color: #34d399; font-size: .78rem; font-weight: 700; align-items: center; justify-content: center; margin-right: .4rem; }
+  .step { display: inline-flex; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: rgba(16,185,129,.2); color: var(--lt-green, #34d399); font-size: .78rem; font-weight: 700; align-items: center; justify-content: center; margin-right: .4rem; }
   .big-result { text-align: center; background: rgba(16,185,129,.08); border-radius: 12px; padding: 1rem; margin-top: 1.25rem; }
   .big-label { font-size: .85rem; color: var(--text-muted); }
-  .big-amt { font-size: 2rem; font-weight: 800; color: #34d399; font-family: 'Outfit', sans-serif; }
+  .big-amt { font-size: 2rem; font-weight: 800; color: var(--lt-green, #34d399); font-family: 'Outfit', sans-serif; }
   .big-amt small { font-size: .9rem; color: var(--text-muted); font-weight: 500; }
   .big-sub { font-size: .88rem; color: var(--text-head); }
   .cta-card { margin-top: 1.25rem; padding: 1.25rem; background: rgba(99,102,241,.08); border: 1px solid rgba(99,102,241,.25); border-radius: 10px; text-align: center; }
-  .cta-title { font-size: .95rem; font-weight: 700; color: #c7d2fe; margin-bottom: .35rem; }
+  .cta-title { font-size: .95rem; font-weight: 700; color: var(--lt-text2, #c7d2fe); margin-bottom: .35rem; }
   .cta-card p { font-size: .85rem !important; margin: 0 0 .85rem !important; line-height: 1.5 !important; }
   .cta-card .btn { display: inline-block; font-size: .85rem; padding: .5rem 1.2rem; }
   .table-wrap { overflow-x: auto; }
   .plain-list { padding-left: 1.2rem; color: var(--text-muted); line-height: 1.75; font-size: .95rem; margin-bottom: 1rem; }
   .plain-list li { margin-bottom: .4rem; }
   .plain-list strong { color: var(--text-head); }
-  .faq details { border-bottom: 1px solid rgba(255,255,255,.08); padding: .9rem 0; }
+  .faq details { border-bottom: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),.08); padding: .9rem 0; }
   .faq summary { cursor: pointer; font-weight: 600; color: var(--text-head); font-size: .95rem; }
   .faq details p { margin: .7rem 0 0; }
   .related { padding-left: 1.2rem; color: var(--text-muted); line-height: 2; }

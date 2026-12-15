@@ -322,8 +322,8 @@ const isParentHub = normalize(hubData.hubUrl) === currentNormalized;
   .related-content-section {
     margin: 4rem 0 2rem;
     padding: 2.5rem 2rem;
-    background: linear-gradient(180deg, rgba(17, 24, 39, 0.4) 0%, rgba(15, 23, 42, 0.7) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: linear-gradient(180deg, rgba(var(--lt-surface-rgb, 17,24,39), 0.4) 0%, rgba(var(--lt-surface-rgb, 15,23,42), 0.7) 100%);
+    border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255), 0.08);
     border-radius: 20px;
     position: relative;
     overflow: hidden;
@@ -355,7 +355,7 @@ const isParentHub = normalize(hubData.hubUrl) === currentNormalized;
     border-radius: 999px;
     font-size: 0.78rem;
     font-weight: 600;
-    color: var(--accent-primary, #00D09C);
+    color: var(--accent-primary, var(--lt-teal2, #00D09C));
     text-transform: uppercase;
     letter-spacing: 0.05em;
     margin-bottom: 0.75rem;
@@ -370,11 +370,11 @@ const isParentHub = normalize(hubData.hubUrl) === currentNormalized;
   .related-title {
     font-size: 1.65rem;
     font-weight: 700;
-    color: var(--text-heading, #f1f5f9);
+    color: var(--text-heading, var(--lt-head, #f1f5f9));
     margin: 0 0 0.5rem;
   }
   .related-desc {
-    color: var(--text-muted, #94a3b8);
+    color: var(--text-muted, var(--lt-body, #94a3b8));
     font-size: 0.95rem;
     max-width: 600px;
     margin: 0 auto;
@@ -393,7 +393,7 @@ const isParentHub = normalize(hubData.hubUrl) === currentNormalized;
   .tool-badge {
     display: inline-block;
     background: rgba(0, 208, 156, 0.2);
-    color: #00D09C;
+    color: var(--lt-teal2, #00D09C);
     font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -405,12 +405,12 @@ const isParentHub = normalize(hubData.hubUrl) === currentNormalized;
   .tool-title {
     font-size: 1.15rem;
     font-weight: 700;
-    color: #fff;
+    color: var(--lt-head, #fff);
     margin: 0 0 0.25rem;
   }
   .tool-desc {
     font-size: 0.88rem;
-    color: var(--text-muted, #94a3b8);
+    color: var(--text-muted, var(--lt-body, #94a3b8));
     margin: 0;
   }
   .tool-cta {
@@ -437,8 +437,8 @@ const isParentHub = normalize(hubData.hubUrl) === currentNormalized;
     gap: 1rem;
   }
   .spoke-card {
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(var(--lt-fg-rgb, 255,255,255), 0.02);
+    border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255), 0.06);
     border-radius: 12px;
     padding: 1.25rem;
     text-decoration: none;
@@ -449,7 +449,7 @@ const isParentHub = normalize(hubData.hubUrl) === currentNormalized;
   .spoke-card:hover {
     transform: translateY(-3px);
     border-color: rgba(0, 208, 156, 0.35);
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(var(--lt-fg-rgb, 255,255,255), 0.04);
   }
   .spoke-header {
     display: flex;
@@ -462,8 +462,8 @@ const isParentHub = normalize(hubData.hubUrl) === currentNormalized;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: #94a3b8;
-    background: rgba(255, 255, 255, 0.05);
+    color: var(--lt-body, #94a3b8);
+    background: rgba(var(--lt-fg-rgb, 255,255,255), 0.05);
     padding: 0.15rem 0.45rem;
     border-radius: 4px;
   }
@@ -472,19 +472,19 @@ const isParentHub = normalize(hubData.hubUrl) === currentNormalized;
     transition: color 0.2s ease, transform 0.2s ease;
   }
   .spoke-card:hover .spoke-arrow {
-    color: var(--accent-primary, #00D09C);
+    color: var(--accent-primary, var(--lt-teal2, #00D09C));
     transform: translate(2px, -2px);
   }
   .spoke-title {
     font-size: 0.98rem;
     font-weight: 600;
-    color: var(--text-heading, #f1f5f9);
+    color: var(--text-heading, var(--lt-head, #f1f5f9));
     margin: 0 0 0.4rem;
     line-height: 1.35;
   }
   .spoke-desc {
     font-size: 0.82rem;
-    color: var(--text-muted, #94a3b8);
+    color: var(--text-muted, var(--lt-body, #94a3b8));
     margin: 0;
     line-height: 1.45;
     flex-grow: 1;
@@ -492,17 +492,17 @@ const isParentHub = normalize(hubData.hubUrl) === currentNormalized;
   .hub-parent-footer {
     margin-top: 1.75rem;
     padding-top: 1.25rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-top: 1px solid rgba(var(--lt-fg-rgb, 255,255,255), 0.06);
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 0.75rem;
     font-size: 0.9rem;
-    color: var(--text-muted, #94a3b8);
+    color: var(--text-muted, var(--lt-body, #94a3b8));
   }
   .hub-parent-link {
-    color: var(--accent-primary, #00D09C);
+    color: var(--accent-primary, var(--lt-teal2, #00D09C));
     font-weight: 600;
     text-decoration: none;
     transition: text-decoration 0.2s ease;

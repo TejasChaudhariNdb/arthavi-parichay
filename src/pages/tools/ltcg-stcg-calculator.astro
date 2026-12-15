@@ -77,26 +77,26 @@ const schema = JSON.stringify({
   <div id="tax-tool" class="fade-in delay-100" style="max-width: 800px; margin: 0 auto 3rem;">
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
       <!-- Inputs -->
-      <div style="background: var(--bg-surface); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 1.5rem;">
+      <div style="background: var(--bg-surface); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.08); border-radius: 16px; padding: 1.5rem;">
         <h2 style="font-size: 1.1rem; margin-bottom: 1.5rem;">Enter Your Gains</h2>
         <div style="margin-bottom: 1.25rem;">
           <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 0.35rem;">Asset Type</label>
-          <select id="asset-type" style="width: 100%; padding: 0.6rem; border-radius: 10px; background: var(--bg-main); border: 1px solid rgba(255,255,255,0.1); color: var(--text-head); font-size: 0.9rem;">
+          <select id="asset-type" style="width: 100%; padding: 0.6rem; border-radius: 10px; background: var(--bg-main); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.1); color: var(--text-head); font-size: 0.9rem;">
             <option value="equity">Equity Mutual Fund / Listed Stocks</option>
             <option value="debt">Debt Mutual Fund</option>
           </select>
         </div>
         <div style="margin-bottom: 1.25rem;">
           <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 0.35rem;">Purchase Amount (₹)</label>
-          <input type="number" id="buy-price" value="500000" style="width: 100%; padding: 0.6rem; border-radius: 10px; background: var(--bg-main); border: 1px solid rgba(255,255,255,0.1); color: var(--text-head); font-size: 1rem;">
+          <input type="number" id="buy-price" value="500000" style="width: 100%; padding: 0.6rem; border-radius: 10px; background: var(--bg-main); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.1); color: var(--text-head); font-size: 1rem;">
         </div>
         <div style="margin-bottom: 1.25rem;">
           <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 0.35rem;">Selling Amount (₹)</label>
-          <input type="number" id="sell-price" value="700000" style="width: 100%; padding: 0.6rem; border-radius: 10px; background: var(--bg-main); border: 1px solid rgba(255,255,255,0.1); color: var(--text-head); font-size: 1rem;">
+          <input type="number" id="sell-price" value="700000" style="width: 100%; padding: 0.6rem; border-radius: 10px; background: var(--bg-main); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.1); color: var(--text-head); font-size: 1rem;">
         </div>
         <div style="margin-bottom: 1.25rem;">
           <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 0.35rem;">Holding Period</label>
-          <select id="holding-period" style="width: 100%; padding: 0.6rem; border-radius: 10px; background: var(--bg-main); border: 1px solid rgba(255,255,255,0.1); color: var(--text-head); font-size: 0.9rem;">
+          <select id="holding-period" style="width: 100%; padding: 0.6rem; border-radius: 10px; background: var(--bg-main); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.1); color: var(--text-head); font-size: 0.9rem;">
             <option value="long">More than 12 months (Long Term)</option>
             <option value="short">Less than 12 months (Short Term)</option>
           </select>
@@ -106,25 +106,25 @@ const schema = JSON.stringify({
 
       <!-- Results -->
       <div>
-        <div style="background: var(--bg-surface); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 2rem; text-align: center; margin-bottom: 1rem;">
+        <div style="background: var(--bg-surface); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.08); border-radius: 16px; padding: 2rem; text-align: center; margin-bottom: 1rem;">
           <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Estimated Tax Payable</p>
-          <p id="tax-result" style="font-size: 3rem; font-weight: 700; color: #f87171; margin: 0; font-family: var(--font-heading);">₹12,500</p>
+          <p id="tax-result" style="font-size: 3rem; font-weight: 700; color: var(--lt-red, #f87171); margin: 0; font-family: var(--font-heading);">₹12,500</p>
           <p id="tax-type-label" style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.5rem;">LTCG @ 12.5%</p>
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-          <div style="background: var(--bg-surface); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1rem; text-align: center;">
+          <div style="background: var(--bg-surface); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.08); border-radius: 12px; padding: 1rem; text-align: center;">
             <p style="font-size: 0.78rem; color: var(--text-muted); margin: 0 0 0.25rem;">Total Gain</p>
-            <p id="total-cap-gain" style="font-size: 1.15rem; font-weight: 600; color: #34d399; margin: 0;">₹2,00,000</p>
+            <p id="total-cap-gain" style="font-size: 1.15rem; font-weight: 600; color: var(--lt-green, #34d399); margin: 0;">₹2,00,000</p>
           </div>
-          <div style="background: var(--bg-surface); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1rem; text-align: center;">
+          <div style="background: var(--bg-surface); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.08); border-radius: 12px; padding: 1rem; text-align: center;">
             <p style="font-size: 0.78rem; color: var(--text-muted); margin: 0 0 0.25rem;">Exempt Amount</p>
-            <p id="exempt-amount" style="font-size: 1.15rem; font-weight: 600; color: #818cf8; margin: 0;">₹1,25,000</p>
+            <p id="exempt-amount" style="font-size: 1.15rem; font-weight: 600; color: var(--lt-indigo, #818cf8); margin: 0;">₹1,25,000</p>
           </div>
-          <div style="background: var(--bg-surface); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1rem; text-align: center;">
+          <div style="background: var(--bg-surface); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.08); border-radius: 12px; padding: 1rem; text-align: center;">
             <p style="font-size: 0.78rem; color: var(--text-muted); margin: 0 0 0.25rem;">Taxable Gain</p>
-            <p id="taxable-gain" style="font-size: 1.15rem; font-weight: 600; color: #fbbf24; margin: 0;">₹75,000</p>
+            <p id="taxable-gain" style="font-size: 1.15rem; font-weight: 600; color: var(--lt-amber, #fbbf24); margin: 0;">₹75,000</p>
           </div>
-          <div style="background: var(--bg-surface); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1rem; text-align: center;">
+          <div style="background: var(--bg-surface); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.08); border-radius: 12px; padding: 1rem; text-align: center;">
             <p style="font-size: 0.78rem; color: var(--text-muted); margin: 0 0 0.25rem;">Tax Rate</p>
             <p id="tax-rate-display" style="font-size: 1.15rem; font-weight: 600; color: var(--text-head); margin: 0;">12.5%</p>
           </div>
@@ -167,7 +167,7 @@ const schema = JSON.stringify({
       <p>Plan redemptions to keep annual LTCG below ₹1.25 lakhs. Stagger sells across financial years. Tax-loss harvest losing positions against gains.</p>
     </section>
 
-    <nav style="margin-top: 3rem; padding: 1.5rem; border-radius: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);">
+    <nav style="margin-top: 3rem; padding: 1.5rem; border-radius: 16px; background: rgba(var(--lt-fg-rgb, 255,255,255),0.03); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.06);">
       <h3 style="font-size: 1rem; margin-bottom: 1rem;">More free tools</h3>
       <ul style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; padding: 0;">
         <li><a href="/tools/xirr-calculator/">XIRR Calculator</a></li>
@@ -210,7 +210,7 @@ const schema = JSON.stringify({
     $('tax-result').textContent = gain > 0 ? fmt(totalTax) : '₹0';
     $('tax-type-label').textContent = gain > 0 ? label + ' + 4% cess' : 'No gain — no tax';
     $('total-cap-gain').textContent = gain >= 0 ? fmt(gain) : '-' + fmt(gain);
-    $('total-cap-gain').style.color = gain >= 0 ? '#34d399' : '#f87171';
+    $('total-cap-gain').style.color = gain >= 0 ? 'var(--lt-green, #34d399)' : 'var(--lt-red, #f87171)';
     $('exempt-amount').textContent = fmt(Math.min(exempt, Math.max(0, gain)));
     $('taxable-gain').textContent = fmt(taxableGain);
     $('tax-rate-display').textContent = (taxRate * 100) + '%';

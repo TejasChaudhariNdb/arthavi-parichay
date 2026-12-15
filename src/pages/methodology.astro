@@ -68,7 +68,7 @@ const schema = JSON.stringify({
     <h2>How does Arthavi calculate XIRR?</h2>
     <p>XIRR (Extended Internal Rate of Return) is the most accurate return metric for investments with irregular cash flows like SIPs.</p>
     <p><strong>Formula:</strong> Arthavi finds the rate <em>r</em> that satisfies:</p>
-    <div style="text-align: center; padding: 1rem; background: rgba(255,255,255,0.04); border-radius: 8px; margin: 1rem 0;">
+    <div style="text-align: center; padding: 1rem; background: rgba(var(--lt-fg-rgb, 255,255,255),0.04); border-radius: 8px; margin: 1rem 0;">
       <code style="font-size: 1.1rem; color: var(--text-head);">NPV = Σ [ C<sub>i</sub> / (1 + r)<sup>(d<sub>i</sub> − d<sub>0</sub>) / 365</sup> ] = 0</code>
     </div>
     <p><strong>Method:</strong> Newton-Raphson iterative convergence (same as Excel's XIRR function). Cash flows include:</p>
@@ -132,7 +132,7 @@ const schema = JSON.stringify({
       <p>Jaccard similarity index on top holdings from AMFI monthly portfolio disclosures.</p>
     </section>
 
-    <nav style="margin-top: 3rem; padding: 1.5rem; border-radius: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);">
+    <nav style="margin-top: 3rem; padding: 1.5rem; border-radius: 16px; background: rgba(var(--lt-fg-rgb, 255,255,255),0.03); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.06);">
       <ul style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; padding: 0;">
         <li><a href="/privacy-model/">Privacy Model</a></li>
         <li><a href="/security/">Security</a></li>

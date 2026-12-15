@@ -151,7 +151,7 @@ const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'l
 <style>
   /* ── Hero ── */
   .ca-hero {
-    background: linear-gradient(135deg, #0B0E14 0%, #0f1e35 60%, #0B1420 100%);
+    background: linear-gradient(135deg, var(--lt-bg, #0B0E14) 0%, var(--lt-surface, #0f1e35) 60%, var(--lt-surface, #0B1420) 100%);
     padding: 5rem 1.5rem 3rem;
     text-align: center;
     position: relative;
@@ -169,7 +169,7 @@ const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'l
     gap: 0.5rem;
     background: rgba(34,197,94,0.12);
     border: 1px solid rgba(34,197,94,0.3);
-    color: #4ade80;
+    color: var(--lt-green2, #4ade80);
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.1em;
@@ -191,7 +191,7 @@ const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'l
   .ca-hero h1 {
     font-size: clamp(1.9rem, 4.5vw, 3rem);
     font-weight: 700;
-    color: #fff;
+    color: var(--lt-head, #fff);
     max-width: 760px;
     margin: 0 auto 1rem;
     line-height: 1.15;
@@ -199,7 +199,7 @@ const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'l
     position: relative;
   }
   .ca-hero .sub {
-    color: #8daac4;
+    color: var(--lt-body, #8daac4);
     font-size: 1.05rem;
     max-width: 580px;
     margin: 0 auto;
@@ -209,9 +209,9 @@ const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'l
   .ca-hero .date-badge {
     display: inline-block;
     margin-top: 1.25rem;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.1);
-    color: #8daac4;
+    background: rgba(var(--lt-fg-rgb, 255,255,255),0.06);
+    border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.1);
+    color: var(--lt-body, #8daac4);
     font-size: 0.82rem;
     padding: 0.4rem 1rem;
     border-radius: 999px;
@@ -236,15 +236,15 @@ const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'l
     border-radius: 999px;
     font-size: 0.85rem;
     font-weight: 600;
-    border: 1.5px solid rgba(255,255,255,0.12);
+    border: 1.5px solid rgba(var(--lt-fg-rgb, 255,255,255),0.12);
     background: transparent;
-    color: #8daac4;
+    color: var(--lt-body, #8daac4);
     cursor: pointer;
     transition: all 0.2s;
   }
   .filter-btn:hover, .filter-btn.active {
     background: var(--primary, #5B8DEF);
-    border-color: var(--primary, #5B8DEF);
+    border-color: var(--primary, var(--lt-blue2, #5B8DEF));
     color: #fff;
   }
   .filter-btn[data-type="DIVIDEND"].active { background: #16a34a; border-color: #16a34a; }
@@ -264,14 +264,14 @@ const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'l
     flex-wrap: wrap;
     gap: 0.5rem;
   }
-  .feed-meta #last-updated { color: #4ade80; font-weight: 600; }
+  .feed-meta #last-updated { color: var(--lt-green2, #4ade80); font-weight: 600; }
 
   .feed-table-wrap { overflow-x: auto; border-radius: 10px; }
   #feed-container {
     width: 100%;
     border-collapse: collapse;
     font-size: 0.9rem;
-    background: var(--card-bg, #111827);
+    background: var(--card-bg, var(--lt-surface, #111827));
     border-radius: 10px;
     overflow: hidden;
   }
@@ -284,18 +284,18 @@ const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'l
     letter-spacing: 0.07em;
     padding: 0.85rem 1rem;
     text-align: left;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.06);
     white-space: nowrap;
   }
   #feed-container tbody td {
     padding: 0.8rem 1rem;
-    border-bottom: 1px solid rgba(255,255,255,0.04);
+    border-bottom: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.04);
     vertical-align: middle;
-    color: #c0cce0;
+    color: var(--lt-text2, #c0cce0);
   }
   #feed-container tbody tr:last-child td { border-bottom: none; }
-  #feed-container tbody tr:hover td { background: rgba(255,255,255,0.025); }
-  .company-name { font-weight: 600; color: var(--text-head, #e8edf7); }
+  #feed-container tbody tr:hover td { background: rgba(var(--lt-fg-rgb, 255,255,255),0.025); }
+  .company-name { font-weight: 600; color: var(--text-head, var(--lt-head, #e8edf7)); }
   .type-badge {
     display: inline-flex;
     align-items: center;
@@ -309,18 +309,18 @@ const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'l
     white-space: nowrap;
   }
   .type-badge svg { flex-shrink: 0; }
-  .badge-dividend { background: rgba(22,163,74,0.18); color: #4ade80; border: 1px solid rgba(22,163,74,0.3); }
-  .badge-split { background: rgba(124,58,237,0.18); color: #a78bfa; border: 1px solid rgba(124,58,237,0.3); }
-  .badge-bonus { background: rgba(217,119,6,0.18); color: #fbbf24; border: 1px solid rgba(217,119,6,0.3); }
-  .badge-buyback { background: rgba(220,38,38,0.18); color: #f87171; border: 1px solid rgba(220,38,38,0.3); }
-  .badge-rights { background: rgba(59,130,246,0.18); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); }
-  .badge-other { background: rgba(100,116,139,0.15); color: #94a3b8; border: 1px solid rgba(100,116,139,0.25); }
+  .badge-dividend { background: rgba(22,163,74,0.18); color: var(--lt-green2, #4ade80); border: 1px solid rgba(22,163,74,0.3); }
+  .badge-split { background: rgba(124,58,237,0.18); color: var(--lt-violet, #a78bfa); border: 1px solid rgba(124,58,237,0.3); }
+  .badge-bonus { background: rgba(217,119,6,0.18); color: var(--lt-amber, #fbbf24); border: 1px solid rgba(217,119,6,0.3); }
+  .badge-buyback { background: rgba(220,38,38,0.18); color: var(--lt-red, #f87171); border: 1px solid rgba(220,38,38,0.3); }
+  .badge-rights { background: rgba(59,130,246,0.18); color: var(--lt-blue, #60a5fa); border: 1px solid rgba(59,130,246,0.3); }
+  .badge-other { background: rgba(100,116,139,0.15); color: var(--lt-body, #94a3b8); border: 1px solid rgba(100,116,139,0.25); }
   .date-cell { color: #6b7a99; font-size: 0.85rem; white-space: nowrap; }
-  .ex-date-cell { font-weight: 600; color: #e8edf7; white-space: nowrap; }
+  .ex-date-cell { font-weight: 600; color: var(--lt-head, #e8edf7); white-space: nowrap; }
 
   /* Loading skeleton */
   .skeleton-row td { padding: 0.8rem 1rem; }
-  .skeleton { height: 16px; background: linear-gradient(90deg, #1a2235 25%, #243048 50%, #1a2235 75%); background-size: 400% 100%; animation: shimmer 1.5s infinite; border-radius: 4px; }
+  .skeleton { height: 16px; background: linear-gradient(90deg, var(--lt-surface, #1a2235) 25%, var(--lt-surface, #243048) 50%, var(--lt-surface, #1a2235) 75%); background-size: 400% 100%; animation: shimmer 1.5s infinite; border-radius: 4px; }
   @keyframes shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
 
   /* ── Info boxes ── */
@@ -332,8 +332,8 @@ const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'l
   }
   @media (max-width: 700px) { .info-grid { grid-template-columns: 1fr; } }
   .info-card {
-    background: var(--card-bg, #111827);
-    border: 1px solid rgba(255,255,255,0.07);
+    background: var(--card-bg, var(--lt-surface, #111827));
+    border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.07);
     border-radius: 10px;
     padding: 1.25rem;
   }
@@ -341,19 +341,19 @@ const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'l
     width: 40px;
     height: 40px;
     border-radius: 8px;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(var(--lt-fg-rgb, 255,255,255),0.04);
+    border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.08);
     display: flex;
     align-items: center;
     justify-content: center;
     margin-bottom: 0.85rem;
   }
-  .info-card h3 { font-size: 1rem; font-weight: 600; color: var(--text-head, #e8edf7); margin-bottom: 0.4rem; }
+  .info-card h3 { font-size: 1rem; font-weight: 600; color: var(--text-head, var(--lt-head, #e8edf7)); margin-bottom: 0.4rem; }
   .info-card p { font-size: 0.88rem; color: #6b7a99; line-height: 1.55; margin: 0; }
 
   /* ── Arthavi CTA ── */
   .cta-strip {
-    background: linear-gradient(135deg, #1a2744, #0f2035);
+    background: linear-gradient(135deg, var(--lt-surface, #1a2744), var(--lt-surface, #0f2035));
     border: 1px solid rgba(91,141,239,0.2);
     border-radius: 10px;
     padding: 1.5rem;
@@ -364,8 +364,8 @@ const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'l
     margin: 2rem 0;
     flex-wrap: wrap;
   }
-  .cta-strip p { color: #9bacc8; margin: 0; font-size: 0.95rem; }
-  .cta-strip p strong { color: #e8edf7; }
+  .cta-strip p { color: var(--lt-body, #9bacc8); margin: 0; font-size: 0.95rem; }
+  .cta-strip p strong { color: var(--lt-head, #e8edf7); }
   .cta-strip .btn-cta {
     background: var(--primary, #5B8DEF); color: #fff;
     font-weight: 600; padding: 0.65rem 1.5rem; border-radius: 8px;
@@ -377,22 +377,22 @@ const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'l
   /* ── Prose section ── */
   .prose-section { max-width: 760px; margin: 2.5rem 0; }
   .prose-section h2 {
-    font-size: 1.4rem; font-weight: 700; color: var(--text-head, #e8edf7);
+    font-size: 1.4rem; font-weight: 700; color: var(--text-head, var(--lt-head, #e8edf7));
     margin-bottom: 0.75rem; letter-spacing: -0.02em;
-    border-left: 3px solid var(--primary, #5B8DEF); padding-left: 0.75rem;
+    border-left: 3px solid var(--primary, var(--lt-blue2, #5B8DEF)); padding-left: 0.75rem;
   }
-  .prose-section p { color: #8daac4; line-height: 1.7; margin-bottom: 1em; font-size: 0.97rem; }
-  .prose-section a { color: var(--primary, #5B8DEF); text-decoration: underline; text-underline-offset: 3px; }
+  .prose-section p { color: var(--lt-body, #8daac4); line-height: 1.7; margin-bottom: 1em; font-size: 0.97rem; }
+  .prose-section a { color: var(--primary, var(--lt-blue2, #5B8DEF)); text-decoration: underline; text-underline-offset: 3px; }
 
   /* ── FAQ ── */
   .faq-section { margin-top: 2.5rem; max-width: 760px; }
-  .faq-section h2 { font-size: 1.4rem; font-weight: 700; color: var(--text-head, #e8edf7); margin-bottom: 1.25rem; letter-spacing: -0.02em; }
-  .faq-item { border-bottom: 1px solid rgba(255,255,255,0.07); padding: 1rem 0; }
-  .faq-item summary { font-weight: 600; color: #e8edf7; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: 0.97rem; }
+  .faq-section h2 { font-size: 1.4rem; font-weight: 700; color: var(--text-head, var(--lt-head, #e8edf7)); margin-bottom: 1.25rem; letter-spacing: -0.02em; }
+  .faq-item { border-bottom: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.07); padding: 1rem 0; }
+  .faq-item summary { font-weight: 600; color: var(--lt-head, #e8edf7); cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: 0.97rem; }
   .faq-item summary::-webkit-details-marker { display: none; }
-  .faq-item summary::after { content: '+'; font-size: 1.2rem; color: var(--primary, #5B8DEF); flex-shrink: 0; transition: transform 0.2s; }
+  .faq-item summary::after { content: '+'; font-size: 1.2rem; color: var(--primary, var(--lt-blue2, #5B8DEF)); flex-shrink: 0; transition: transform 0.2s; }
   .faq-item[open] summary::after { transform: rotate(45deg); }
-  .faq-body { padding-top: 0.75rem; color: #8daac4; line-height: 1.65; font-size: 0.93rem; }
+  .faq-body { padding-top: 0.75rem; color: var(--lt-body, #8daac4); line-height: 1.65; font-size: 0.93rem; }
 
   /* ── No data state ── */
   .empty-state { text-align: center; padding: 3rem 1rem; color: #6b7a99; }
@@ -506,7 +506,7 @@ const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'l
                   {item.type === 'OTHER' && 'Notice'}
                 </span>
               </td>
-              <td style="max-width:340px;font-size:0.85rem;color:#9bacc8">{item.purpose}</td>
+              <td style="max-width:340px;font-size:0.85rem;color:var(--lt-body, #9bacc8)">{item.purpose}</td>
               <td class="ex-date-cell">{item.exDate}</td>
               <td class="date-cell">{item.pubDate}</td>
             </tr>
@@ -622,13 +622,13 @@ const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'l
   <NextSteps heading="See how corporate actions affect your portfolio" cta="Track my portfolio free" />
 
   <!-- Related links -->
-  <div style="margin-top:2.5rem; padding-top:1.5rem; border-top:1px solid rgba(255,255,255,0.07);">
+  <div style="margin-top:2.5rem; padding-top:1.5rem; border-top:1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.07);">
     <p style="font-size:0.82rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#4b5f7a;margin-bottom:0.75rem;">Related Pages</p>
     <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
-      <a href="/nse-board-meetings-financial-results/" style="background:var(--card-bg,#111827);border:1px solid rgba(255,255,255,0.08);color:#8daac4;padding:0.45rem 1rem;border-radius:8px;text-decoration:none;font-size:0.88rem;">NSE Board Meetings & Financial Results</a>
-      <a href="/portfolio-tracker-india/" style="background:var(--card-bg,#111827);border:1px solid rgba(255,255,255,0.08);color:#8daac4;padding:0.45rem 1rem;border-radius:8px;text-decoration:none;font-size:0.88rem;">Best Portfolio Tracker India</a>
-      <a href="/cas-statement-portfolio-tracker/" style="background:var(--card-bg,#111827);border:1px solid rgba(255,255,255,0.08);color:#8daac4;padding:0.45rem 1rem;border-radius:8px;text-decoration:none;font-size:0.88rem;">CAS Statement Portfolio Tracker</a>
-      <a href="/stock-portfolio-tracker-india/" style="background:var(--card-bg,#111827);border:1px solid rgba(255,255,255,0.08);color:#8daac4;padding:0.45rem 1rem;border-radius:8px;text-decoration:none;font-size:0.88rem;">Stock Portfolio Tracker India</a>
+      <a href="/nse-board-meetings-financial-results/" style="background:var(--card-bg,var(--lt-surface, #111827));border:1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.08);color:var(--lt-body, #8daac4);padding:0.45rem 1rem;border-radius:8px;text-decoration:none;font-size:0.88rem;">NSE Board Meetings & Financial Results</a>
+      <a href="/portfolio-tracker-india/" style="background:var(--card-bg,var(--lt-surface, #111827));border:1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.08);color:var(--lt-body, #8daac4);padding:0.45rem 1rem;border-radius:8px;text-decoration:none;font-size:0.88rem;">Best Portfolio Tracker India</a>
+      <a href="/cas-statement-portfolio-tracker/" style="background:var(--card-bg,var(--lt-surface, #111827));border:1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.08);color:var(--lt-body, #8daac4);padding:0.45rem 1rem;border-radius:8px;text-decoration:none;font-size:0.88rem;">CAS Statement Portfolio Tracker</a>
+      <a href="/stock-portfolio-tracker-india/" style="background:var(--card-bg,var(--lt-surface, #111827));border:1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.08);color:var(--lt-body, #8daac4);padding:0.45rem 1rem;border-radius:8px;text-decoration:none;font-size:0.88rem;">Stock Portfolio Tracker India</a>
     </div>
   </div>
 
@@ -718,7 +718,7 @@ const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'l
       return `<tr data-type="${item.type}">
         <td class="company-name">${item.company}</td>
         <td>${typeBadge(item.type)}</td>
-        <td style="max-width:340px;font-size:0.85rem;color:#9bacc8">${details}</td>
+        <td style="max-width:340px;font-size:0.85rem;color:var(--lt-body, #9bacc8)">${details}</td>
         <td class="ex-date-cell">${exDate}</td>
         <td class="date-cell">${pub}</td>
       </tr>`;

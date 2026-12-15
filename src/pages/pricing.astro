@@ -60,7 +60,7 @@ const schema = JSON.stringify({
 
 <main class="container">
   <section class="page-header fade-in" style="text-align: center; padding: 4rem 0 1.5rem; margin-top: 31px;">
-    <p style="font-size: 0.82rem; color: #10B981; font-weight: 600; margin-bottom: 0.5rem; display: inline-flex; gap: 0.4rem; background: rgba(16, 185, 129, 0.1); padding: 0.25rem 0.75rem; border-radius: 999px; border: 1px solid rgba(16, 185, 129, 0.2);">
+    <p style="font-size: 0.82rem; color: var(--lt-green3, #10B981); font-weight: 600; margin-bottom: 0.5rem; display: inline-flex; gap: 0.4rem; background: rgba(16, 185, 129, 0.1); padding: 0.25rem 0.75rem; border-radius: 999px; border: 1px solid rgba(16, 185, 129, 0.2);">
       Last updated: {lastUpdated}
     </p>
     <h1>Arthavi Pricing</h1>
@@ -97,7 +97,7 @@ const schema = JSON.stringify({
       {faqs.map(f => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
     </section>
 
-    <nav style="margin-top: 3rem; padding: 1.5rem; border-radius: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);">
+    <nav style="margin-top: 3rem; padding: 1.5rem; border-radius: 16px; background: rgba(var(--lt-fg-rgb, 255,255,255),0.03); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.06);">
       <ul style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; padding: 0;">
         <li><a href="/features/">All Features</a></li>
         <li><a href="/privacy-model/">Privacy Model</a></li>

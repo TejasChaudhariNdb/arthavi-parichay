@@ -21,12 +21,12 @@ const shown = date && /^\d{4}-\d{2}-\d{2}/.test(date)
 </aside>
 
 <style>
-  .author-box { display: flex; gap: 1rem; align-items: flex-start; max-width: 800px; margin: 2.5rem auto 1rem; padding: 1.1rem 1.25rem; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; background: rgba(255,255,255,.02); }
+  .author-box { display: flex; gap: 1rem; align-items: flex-start; max-width: 800px; margin: 2.5rem auto 1rem; padding: 1.1rem 1.25rem; border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),.08); border-radius: 14px; background: rgba(var(--lt-fg-rgb, 255,255,255),.02); }
   .author-avatar { width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
   .author-box p { margin: 0; }
   .author-name { font-weight: 600; color: var(--text-head); font-size: .92rem; }
   .author-name a { color: var(--text-head); }
   .author-bio { color: var(--text-muted); font-size: .85rem; line-height: 1.6; margin: .3rem 0 !important; }
   .author-meta { color: var(--text-muted); font-size: .8rem; }
-  .author-meta a { color: #a5b4fc; }
+  .author-meta a { color: var(--lt-indigo2, #a5b4fc); }
 </style>
