@@ -1,0 +1,71 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { HELP_CATEGORIES } from '../../content.config';
+
+const all = (await getCollection('help')).sort((x, y) => x.data.order - y.data.order);
+const updated = all.map((e) => e.data.updated).sort().at(-1);
+const breadcrumbs = [
+  { name: 'Home', url: 'https://arthavi.com/' },
+  { name: 'Help Center', url: 'https://arthavi.com/help/' },
+];
+const schema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [{
+    '@type': 'CollectionPage',
+    '@id': 'https://arthavi.com/help/#page',
+    name: 'Arthavi Help Center',
+    url: 'https://arthavi.com/help/',
+    dateModified: updated,
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: all.map((e, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://arthavi.com/help/${e.id}/`, name: e.data.title })),
+    },
+  }],
+});
+---
+<Layout
+  title="Arthavi Help Center: Guides with Screenshots"
+  description="Step-by-step Arthavi guides with desktop and mobile screenshots: import CAS and tradebooks, family profiles, FDs, insurance, gold, property and returns."
+  keywords="arthavi help, arthavi guide, how to use arthavi, cas import help, tradebook import help"
+  schema={schema}
+  breadcrumb={{ items: breadcrumbs }}
+  dateModified={updated}
+>
+<main class="container" style="padding-top: calc(var(--header-height) + 1.5rem);">
+  <Breadcrumbs items={breadcrumbs} />
+  <section class="page-header" style="text-align: center; padding: 2rem 0 1rem;">
+    <h1>Arthavi Help Center</h1>
+    <p style="max-width: 640px; margin: .75rem auto 0; color: var(--text-body);">
+      Short, step-by-step guides with screenshots from the real app, on desktop and mobile.
+      You can also ask Arthavi AI inside the app. It answers from these same guides.
+    </p>
+  </section>
+
+  {Object.entries(HELP_CATEGORIES).map(([key, label]) => {
+    const items = all.filter((e) => e.data.category === key);
+    return items.length > 0 && (
+      <section class="help-cat-block">
+        <h2>{label}</h2>
+        <ul class="help-grid">
+          {items.map((e) => (
+            <li><a href={`/help/${e.id}/`}><strong>{e.data.title}</strong><span>{e.data.description}</span></a></li>
+          ))}
+        </ul>
+      </section>
+    );
+  })}
+
+  <p style="text-align: center; margin: 3rem 0;">Can't find it? <a href="/contact/">Contact support</a> or <a href="https://app.arthavi.com/demo">try the demo</a>.</p>
+</main>
+</Layout>
+
+<style>
+  .help-cat-block { max-width: 980px; margin: 2rem auto; }
+  .help-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+  .help-grid a { display: block; height: 100%; padding: 1rem 1.25rem; border-radius: 12px; border: 1px solid rgba(127,127,127,.2); text-decoration: none; color: inherit; transition: border-color .15s; }
+  .help-grid a:hover { border-color: var(--primary, #6366f1); }
+  .help-grid strong { display: block; color: var(--text-head); margin-bottom: .35rem; }
+  .help-grid span { font-size: .9rem; color: var(--text-muted); line-height: 1.5; }
+</style>

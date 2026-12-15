@@ -8,6 +8,14 @@
 - [Privacy Model](https://arthavi.com/privacy-model/): Detailed breakdown of data collection, encryption, and why Arthavi never reads emails or requires broker passwords.
 - [Methodology](https://arthavi.com/methodology/): Technical documentation on CAS parsing pipeline, XIRR calculation (Newton-Raphson), market data sources, and overlap detection algorithm.
 
+## Help Center (how to use Arthavi)
+
+- [Help Center](https://arthavi.com/help/): Step-by-step guides with desktop and mobile screenshots from the real app.
+- [All help articles as plain text](https://arthavi.com/help/llms-full.txt): Every guide's steps and answers in one file.
+- [Import mutual funds with a CAS](https://arthavi.com/help/import-mutual-funds-cas/): Detailed CAS from CAMS or KFintech, password, upload.
+- [Import stocks from a broker](https://arthavi.com/help/import-stocks-tradebook/): Holdings statement or tradebook from Zerodha, Groww, AngelOne, Upstox.
+- [Family profiles](https://arthavi.com/help/family-profiles/): Add members, switch profiles, All Family view.
+
 ## Original Research
 
 - [How Indian Families Invest in Mutual Funds: 2026 Data Report](https://arthavi.com/research/how-indian-families-invest-2026/): Aggregated data from 532 portfolios (Dec 2026): 48% hold 10+ funds, 63% hold 2+ funds in one category, 62% own a small cap fund, 45% hold Parag Parikh Flexi Cap, 47% hold a Regular plan. CC BY 4.0.

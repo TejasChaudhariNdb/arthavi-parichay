@@ -1,0 +1,150 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { HELP_CATEGORIES } from '../../content.config';
+import { inlineMd, plainText, shotUrl } from '../../utils/help';
+
+export async function getStaticPaths() {
+  const all = await getCollection('help');
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, all } }));
+}
+
+const { entry, all } = Astro.props;
+const a = entry.data;
+const { Content } = await render(entry);
+const url = `https://arthavi.com/help/${entry.id}/`;
+const related = a.related.map((id) => all.find((e) => e.id === id)).filter(Boolean);
+const firstShot = a.steps.find((s) => s.shot)?.shot;
+
+const breadcrumbs = [
+  { name: 'Home', url: 'https://arthavi.com/' },
+  { name: 'Help Center', url: 'https://arthavi.com/help/' },
+  { name: a.title, url },
+];
+
+const schema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'TechArticle',
+      '@id': `${url}#article`,
+      headline: a.title,
+      description: a.description,
+      url,
+      dateModified: a.updated,
+      image: firstShot ? `https://arthavi.com${shotUrl(firstShot, 'desktop')}` : 'https://arthavi.com/images/og-image.png',
+      author: { '@id': 'https://arthavi.com/#founder' },
+      publisher: { '@id': 'https://arthavi.com/#organization' },
+      inLanguage: 'en-IN',
+      keywords: a.keywords.join(', '),
+    },
+    {
+      '@type': 'HowTo',
+      name: a.title,
+      description: a.summary,
+      step: a.steps.map((s, i) => ({
+        '@type': 'HowToStep',
+        position: i + 1,
+        name: s.name,
+        text: plainText(s.text),
+        url: `${url}#step-${i + 1}`,
+        ...(s.shot ? { image: `https://arthavi.com${shotUrl(s.shot, 'desktop')}` } : {}),
+      })),
+    },
+    ...(a.faq.length
+      ? [{
+          '@type': 'FAQPage',
+          mainEntity: a.faq.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: plainText(f.a) },
+          })),
+        }]
+      : []),
+  ],
+});
+---
+<Layout
+  title={`${a.title} | Arthavi Help`.length <= 60 ? `${a.title} | Arthavi Help` : a.title}
+  description={a.description}
+  keywords={a.keywords.join(', ')}
+  schema={schema}
+  breadcrumb={{ items: breadcrumbs }}
+  dateModified={a.updated}
+>
+<main class="container help-article" style="padding-top: calc(var(--header-height) + 1.5rem);">
+  <Breadcrumbs items={breadcrumbs} />
+  <article class="prose" style="max-width: 820px; margin: 0 auto;">
+    <p class="help-cat">{HELP_CATEGORIES[a.category]}</p>
+    <h1>{a.title}</h1>
+    <p class="help-updated">Updated <time datetime={a.updated}>{new Date(a.updated).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</time></p>
+
+    <div class="aeo-answer-block help-answer">
+      <p set:html={inlineMd(a.summary)} />
+      {a.appPath && <a class="btn btn-primary help-open" href={`https://app.arthavi.com${a.appPath}`}>Open in Arthavi</a>}
+    </div>
+
+    <h2>Steps</h2>
+    <ol class="help-steps">
+      {a.steps.map((s, i) => (
+        <li id={`step-${i + 1}`}>
+          <h3>{s.name}</h3>
+          <p set:html={inlineMd(s.text)} />
+          {s.shot && (
+            <div class="help-shots">
+              <figure class="shot-desktop">
+                <img src={shotUrl(s.shot, 'desktop')} width="1440" height="900" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" alt={`${s.name} — Arthavi on desktop`} />
+                <figcaption>Desktop</figcaption>
+              </figure>
+              <figure class="shot-mobile">
+                <img src={shotUrl(s.shot, 'mobile')} width="390" height="844" loading="lazy" decoding="async" alt={`${s.name} — Arthavi on mobile`} />
+                <figcaption>Mobile</figcaption>
+              </figure>
+            </div>
+          )}
+        </li>
+      ))}
+    </ol>
+
+    <Content />
+
+    {a.faq.length > 0 && (
+      <section id="faq">
+        <h2>Common questions</h2>
+        {a.faq.map((f) => (<><h3>{f.q}</h3><p set:html={inlineMd(f.a)} /></>))}
+      </section>
+    )}
+
+    {related.length > 0 && (
+      <section class="help-related">
+        <h2>Related help</h2>
+        <ul>{related.map((r) => <li><a href={`/help/${r!.id}/`}>{r!.data.title}</a></li>)}</ul>
+      </section>
+    )}
+
+    <p class="help-back"><a href="/help/">← All help articles</a> · Still stuck? <a href="/contact/">Contact support</a></p>
+  </article>
+</main>
+</Layout>
+
+<style>
+  .help-cat { color: var(--primary, #6366f1); font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; margin: 1rem 0 .25rem; }
+  .help-updated { color: var(--text-muted); font-size: .9rem; margin-top: 0; }
+  .help-answer { padding: 1.25rem 1.5rem; border-radius: 16px; background: rgba(99,102,241,.08); border: 1px solid rgba(99,102,241,.2); margin: 1.5rem 0 2rem; }
+  .help-answer p { margin: 0; font-size: 1.05rem; line-height: 1.7; }
+  .help-open { display: inline-block; margin-top: 1rem; color: #fff !important; text-decoration: none; } /* .prose a would recolour it */
+  .help-steps { padding-left: 1.25rem; }
+  .help-steps > li { margin-bottom: 2.5rem; }
+  .help-steps h3 { margin-bottom: .4rem; }
+  .help-shots { display: grid; grid-template-columns: 1fr 200px; gap: 1rem; align-items: start; margin-top: 1rem; }
+  .help-shots figure { margin: 0; }
+  .help-shots img { width: 100%; height: auto; border-radius: 10px; border: 1px solid rgba(127,127,127,.25); box-shadow: 0 4px 18px rgba(0,0,0,.08); }
+  .help-shots figcaption { font-size: .8rem; color: var(--text-muted); text-align: center; margin-top: .3rem; }
+  @media (max-width: 640px) {
+    .help-shots { grid-template-columns: 1fr; }
+    .shot-desktop { display: none; } /* phones see the mobile screenshot only */
+    .shot-mobile img { max-width: 260px; display: block; margin: 0 auto; }
+  }
+  .help-back { margin-top: 3rem; font-size: .95rem; }
+</style>
