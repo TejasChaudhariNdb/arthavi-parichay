@@ -8,7 +8,10 @@ const KEY = 'c4a9f987e9124a98a3b8d1b28e67a14e';
 const HOST = 'arthavi.com';
 
 // src/pages/blog/foo.astro -> /blog/foo/ ; src/pages/index.astro -> /
+// src/content/help/foo.md -> /help/foo/ (Help Center articles are Markdown, not pages)
 export function pageUrl(file) {
+  const help = file.match(/^src\/content\/help\/([a-z0-9-]+)\.md$/);
+  if (help) return `https://${HOST}/help/${help[1]}/`;
   const m = file.match(/^src\/pages\/(.+)\.astro$/);
   if (!m || m[1].includes('[') || m[1] === '404') return null;
   const p = m[1].replace(/(^|\/)index$/, '');
@@ -50,6 +53,7 @@ if (process.argv[2] === '--self-test') {
     ['src/pages/stocks/[...slug].astro', null],
     ['src/pages/404.astro', null],
     ['src/components/Footer.astro', null],
+    ['src/content/help/track-nps.md', 'https://arthavi.com/help/track-nps/'],
   ];
   for (const [f, want] of cases) console.assert(pageUrl(f) === want, `${f} -> ${pageUrl(f)}`);
   console.log('self-test done');
