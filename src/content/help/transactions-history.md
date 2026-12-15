@@ -1,7 +1,7 @@
 ---
 title: See, Search, Edit and Add Transactions
 description: Find every mutual fund and stock transaction for your family in one list, filter and search it, add a buy or sell, and edit or delete a wrong entry.
-summary: Click **Transactions** in the sidebar (the page is called **Activity**). It lists every mutual fund and stock buy and sell for the profile you have selected, or for the whole family. Filter by asset and type, search by name, and edit or delete a row. To add one, use the add button and pick **Buy/Sell Mutual Fund** or **Buy/Sell Stock**. Click **Export** to download everything as Excel.
+summary: Click **Transactions** in the sidebar (the page is called **Activity**, with **Transactions** and **My SIPs** tabs). It lists every mutual fund and stock buy and sell for the profile you have selected, or for the whole family. Filter by asset and type, search by name, and edit or delete a row. To add one, click **+** and pick **Buy/Sell Mutual Fund** or **Buy/Sell Stock**. Click **Export** to download everything as Excel.
 category: holdings
 order: 19
 updated: 2026-12-15
@@ -22,11 +22,11 @@ steps:
     text: Click **Transactions** in the sidebar. Pick a family member with the switcher at the top, or **All Family** to see everyone.
     shot: transactions-page
   - name: Filter and search
-    text: Use the filters to show **All Assets**, **Mutual Funds** or **Equity**, and all transactions or only buys or sells. Type in **Search transactions...** to find a fund or stock.
+    text: Use the filters to show **All Assets**, **Mutual Funds** or **Stocks**, and **All Transactions**, **BUY**, **SELL**, **SIP** or **TAX** entries. Type in **Search transactions...** to find a fund or stock.
   - name: Edit or delete a transaction
     text: Use the edit or delete option on a row to fix a wrong date, quantity or price, or to remove a duplicate.
   - name: Add a transaction
-    text: Click the add button and choose **Buy/Sell Mutual Fund** or **Buy/Sell Stock**. Enter the name, quantity or units, price or NAV and date.
+    text: Click **+** at the top right and choose **Buy/Sell Mutual Fund** or **Buy/Sell Stock**. Enter the name, quantity or units, price or NAV and date.
 faq:
   - q: How do I check for duplicate transactions?
     a: Search for the fund or stock here and look for two rows with the same date, units and amount. Delete the extra one. CAS imports skip transactions Arthavi already has, so duplicates usually come from adding the same trade by hand.

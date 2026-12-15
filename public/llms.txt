@@ -15,6 +15,11 @@
 - [Import mutual funds with a CAS](https://arthavi.com/help/import-mutual-funds-cas/): Detailed CAS from CAMS or KFintech, password, upload.
 - [Import stocks from a broker](https://arthavi.com/help/import-stocks-tradebook/): Holdings statement or tradebook from Zerodha, Groww, AngelOne, Upstox.
 - [Family profiles](https://arthavi.com/help/family-profiles/): Add members, switch profiles, All Family view.
+- [What you can track](https://arthavi.com/help/what-arthavi-can-track/): Every supported asset type, and what isn't supported yet.
+- [How the portfolio updates](https://arthavi.com/help/how-portfolio-updates/): Price refresh times, and what needs a new CAS or broker file.
+- [Capital gains tax report](https://arthavi.com/help/reports-capital-gains/): STCG, LTCG, Schedule 112A CSV for the ITR.
+- [Download your portfolio](https://arthavi.com/help/download-portfolio/): One Excel file for chosen family members and assets.
+- [Is Arthavi free and safe](https://arthavi.com/help/is-arthavi-free-and-safe/): Pricing, AI limit, read-only access, app lock.
 
 ## Original Research
 

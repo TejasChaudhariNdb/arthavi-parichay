@@ -40,4 +40,21 @@ export const SHOTS = [
   // Analytics on Home
   { id: 'benchmark-home', path: '/', before: `await __h.scrollTo('Performance vs Market Benchmarks');` },
   { id: 'market-cap-home', path: '/', before: `await __h.scrollTo('Market Cap Allocation');` },
+  // Phase 2 (first captured from the test account through the Brave extension)
+  { id: 'home-refresh', path: '/' },
+  { id: 'holdings-overview', path: '/holdings' },
+  { id: 'export-settings', path: '/profile', before: `await __h.scrollTo('Download portfolio');` },
+  { id: 'export-dialog', path: '/profile', before: `await __h.click('Download portfolio', 'button');` },
+  { id: 'nps-page', path: '/holdings/nps' },
+  { id: 'nps-add', path: '/holdings/nps', before: `await __h.click('Add NPS Account', 'button');` },
+  { id: 'pms-aif-page', path: '/holdings/pms-aif' },
+  { id: 'pms-aif-add', path: '/holdings/pms-aif', before: `await __h.click('Add PMS / AIF', 'button');` },
+  { id: 'loans-page', path: '/holdings/liabilities' },
+  { id: 'loans-add', path: '/holdings/liabilities', before: `await __h.click('Add loan', 'button');` },
+  { id: 'transactions-page', path: '/activity' },
+  { id: 'goals-page', path: '/goals' },
+  { id: 'goals-add', path: '/goals', before: `await __h.click('New goal', 'button');` },
+  { id: 'reports-page', path: '/reports' },
+  { id: 'suggestions-page', path: '/suggestions' },
+  { id: 'settings-top', path: '/profile' },
 ];

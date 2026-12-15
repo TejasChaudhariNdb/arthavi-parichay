@@ -22,7 +22,7 @@ steps:
   - name: Check the AI limit
     text: Go to **Settings**. Under your name you see how many AI chats you have left, for example **15 AI chats / 4 hrs**.
   - name: Lock the app
-    text: In **Settings**, turn on **App lock** ("Face ID or fingerprint to open the app"). See [App lock and privacy](/help/app-lock-privacy/).
+    text: In **Settings**, turn on **App lock** ("Face ID or fingerprint to open the app"). See [Settings](/help/settings-net-worth-privacy/).
 faq:
   - q: Is there a premium version?
     a: No. Every feature is free today. Arthavi may add optional paid features later, and core tracking will stay free. See [Pricing](/pricing/).
@@ -35,6 +35,6 @@ faq:
   - q: How do I delete my data?
     a: See [Reset your portfolio or delete transactions](/help/reset-portfolio-delete-transactions/).
 related:
-  - app-lock-privacy
+  - settings-net-worth-privacy
   - reset-portfolio-delete-transactions
 ---

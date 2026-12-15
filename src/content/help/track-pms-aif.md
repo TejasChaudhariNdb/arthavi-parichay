@@ -22,7 +22,7 @@ steps:
     text: Go to **Holdings → PMS & AIF**. The top shows **Current Value**, **Net Invested**, **Gain** and **XIRR**.
     shot: pms-aif-page
   - name: Add an investment
-    text: Click **Add PMS / AIF** and choose the family member under **For**. Enter the **Portfolio manager** (or **Fund manager** for an AIF), **Strategy** (or **Fund / scheme**), **Amount invested** (or **First drawdown** for an AIF) and **Investment date**.
+    text: Click **Add PMS / AIF**, pick **PMS** or **AIF** at the top and choose the family member under **For**. Enter the **Portfolio manager** (or **Fund manager** for an AIF), **Strategy** (or **Fund / scheme**), **Amount invested** (or **First drawdown** for an AIF) and **Investment date**.
     shot: pms-aif-add
   - name: Enter the current value
     text: Enter the **Current value (₹)** and **Value as of** from your latest statement. For an AIF, pick **Category I**, **II** or **III** and add the **Lock-in ends** date if there is one.
