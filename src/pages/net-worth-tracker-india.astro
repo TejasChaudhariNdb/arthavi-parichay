@@ -4,15 +4,15 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import PageSummary from '../components/PageSummary.astro';
 import NextSteps from '../components/NextSteps.astro';
 
-const page = { dateModified: '2026-11-27' };
+const page = { dateModified: '2026-12-16' };
 const crumbs = [
   { name: "Home", url: "https://arthavi.com/" },
   { name: "Net Worth Tracker", url: "https://arthavi.com/net-worth-tracker-india/" }
 ];
 
 const seo = {
-  title: "Net Worth Tracker India (2026): Free Family Wealth Dashboard",
-  description: "Calculate and track your true Net Worth in INR. Consolidate mutual funds, stocks from Zerodha/Groww, EPF, and gold into one private dashboard. 100% Free.",
+  title: "How to Calculate Net Worth in India + Free Tracker (2026)",
+  description: "Net worth = what you own minus what you owe. See the formula, a worked Indian example in rupees, and track your family's net worth free across MFs, stocks, EPF and gold.",
 };
 ---
 <Layout
@@ -93,6 +93,32 @@ const seo = {
           terms={['CAS', 'CAMS', 'XIRR', 'EPF', 'PF', 'PPF', 'FD', 'NPS', 'SCSS', 'RBI', 'SGB', 'NSE', 'BSE', 'NAV']}
         />
         <article class="prose fade-in delay-100" style="max-width: 860px; margin: 0 auto;">
+            <h2 id="how-to-calculate-net-worth">How to calculate your net worth</h2>
+            <p><strong>Net worth = total assets − total liabilities.</strong> Add up the current market value of everything you own, subtract every loan you still owe, and the result is your net worth in rupees.</p>
+            <ol>
+                <li><strong>List your assets at today's value:</strong> mutual funds, stocks, EPF, PPF, NPS, FDs, gold, bank balances and property.</li>
+                <li><strong>List your liabilities at the amount still outstanding:</strong> home loan, car loan, personal loan and credit card dues.</li>
+                <li><strong>Subtract liabilities from assets.</strong> Repeat every month or quarter and watch the trend, not one number.</li>
+            </ol>
+            <div style="overflow-x: auto; margin: 1.5rem 0;">
+              <table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
+                <caption style="text-align: left; padding-bottom: 0.5rem; color: var(--text-muted);">Example: a household in India (illustrative figures)</caption>
+                <thead><tr style="text-align: left;"><th style="padding: 0.6rem 1rem;">Item</th><th style="padding: 0.6rem 1rem;">Amount</th></tr></thead>
+                <tbody>
+                  <tr><td style="padding: 0.5rem 1rem;">Mutual funds</td><td style="padding: 0.5rem 1rem;">₹18,00,000</td></tr>
+                  <tr><td style="padding: 0.5rem 1rem;">Stocks</td><td style="padding: 0.5rem 1rem;">₹6,00,000</td></tr>
+                  <tr><td style="padding: 0.5rem 1rem;">EPF + PPF</td><td style="padding: 0.5rem 1rem;">₹9,00,000</td></tr>
+                  <tr><td style="padding: 0.5rem 1rem;">FDs + savings</td><td style="padding: 0.5rem 1rem;">₹4,00,000</td></tr>
+                  <tr><td style="padding: 0.5rem 1rem;">Gold</td><td style="padding: 0.5rem 1rem;">₹3,00,000</td></tr>
+                  <tr><td style="padding: 0.5rem 1rem;">Flat (market value)</td><td style="padding: 0.5rem 1rem;">₹80,00,000</td></tr>
+                  <tr><td style="padding: 0.5rem 1rem;"><strong>Total assets</strong></td><td style="padding: 0.5rem 1rem;"><strong>₹1,20,00,000</strong></td></tr>
+                  <tr><td style="padding: 0.5rem 1rem;">Home loan outstanding</td><td style="padding: 0.5rem 1rem;">− ₹45,00,000</td></tr>
+                  <tr><td style="padding: 0.5rem 1rem;">Car loan + credit card</td><td style="padding: 0.5rem 1rem;">− ₹5,00,000</td></tr>
+                  <tr><td style="padding: 0.5rem 1rem;"><strong>Net worth</strong></td><td style="padding: 0.5rem 1rem;"><strong>₹70,00,000</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Common mistakes: using what you invested instead of today's value, forgetting EPF, counting the full flat value but not the loan against it, and leaving out a spouse's or parent's holdings when you plan as a family. Use the <a href="/family-net-worth-calculator/">family net worth calculator</a> for a one-off number, or the tracker below to keep it updated automatically.</p>
             <div style="background: var(--bg-surface); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.08); border-radius: 16px; padding: 2rem; margin-bottom: 3rem;">
               <h2 style="margin-top: 0; color: var(--text-head); font-size: 1.6rem;">Why Net Worth Tracking Beats Checking Stock Prices</h2>
               <p>Tracking individual daily stock price fluctuations causes anxiety and emotional trading. Tracking your <strong>consolidated Net Worth</strong> provides clarity. It is the single most important metric for achieving Financial Independence and Retiring Early (FIRE) in India.</p>
