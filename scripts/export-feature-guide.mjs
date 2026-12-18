@@ -1,8 +1,8 @@
 // Exports the feature guide HTML to PDF with the installed Google Chrome (headless print).
 // No npm dependencies. Run from landing-page/:
 //   node scripts/export-feature-guide.mjs            # guide/arthavi-feature-guide.html -> public/arthavi-feature-guide.pdf
-//   node scripts/export-feature-guide.mjs --private  # also the private WhatsApp + Business guides -> ~/Desktop
-// The private HTML (B2B pricing, WhatsApp number) lives outside this public repo, in
+//   node scripts/export-feature-guide.mjs --private  # also the private Business guide -> ~/Desktop/Arthavi_for_Business.pdf
+// The Business HTML (B2B pricing) lives outside this public repo, in
 // ../feature-guide-private/ (override with GUIDE_PRIVATE_DIR). Never copy it in here.
 // {{UPDATED}} in the HTML is filled with the current month, e.g. "December 2026".
 import { spawnSync } from 'node:child_process';
@@ -16,11 +16,7 @@ const UPDATED = new Date().toLocaleDateString('en-IN', { month: 'long', year: 'n
 
 const jobs = [['guide/arthavi-feature-guide.html', 'public/arthavi-feature-guide.pdf']];
 if (process.argv.includes('--private')) {
-  const desk = path.join(homedir(), 'Desktop');
-  jobs.push(
-    [path.join(PRIVATE_DIR, 'arthavi_b2c.html'), path.join(desk, 'Arthavi_Feature_Guide.pdf')],
-    [path.join(PRIVATE_DIR, 'arthavi_b2b.html'), path.join(desk, 'Arthavi_for_Business.pdf')],
-  );
+  jobs.push([path.join(PRIVATE_DIR, 'arthavi_b2b.html'), path.join(homedir(), 'Desktop', 'Arthavi_for_Business.pdf')]);
 }
 
 const tmp = mkdtempSync(path.join(tmpdir(), 'arthavi-guide-'));
