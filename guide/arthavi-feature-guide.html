@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Arthavi – Complete Feature Guide</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #1e2235; font-size: 9.8pt; line-height: 1.5; }
+  .brand { font-weight: 800; font-size: 14pt; letter-spacing: .5px; color: #4f46e5; }
+  .brand span { color: #1e2235; font-weight: 500; font-size: 9.5pt; margin-left: 8px; letter-spacing: 0; }
+  .break { page-break-before: always; }
+
+  .cover { height: 265mm; display: flex; flex-direction: column; }
+  .hero { margin-top: 12mm; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; border-radius: 16px; padding: 14mm 11mm; }
+  .hero .kicker { font-size: 9pt; letter-spacing: 2px; text-transform: uppercase; opacity: .85; margin-bottom: 4mm; }
+  .hero h1 { font-size: 23pt; line-height: 1.15; margin-bottom: 5mm; }
+  .hero p { font-size: 11.5pt; opacity: .95; color: #fff; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin-top: 12mm; }
+  .stat { border: 1px solid #e0e3f0; border-radius: 10px; padding: 4mm; background: #fafaff; font-size: 8.8pt; color: #5b6178; }
+  .stat b { display: block; font-size: 15pt; color: #4f46e5; }
+  .toc-title { margin-top: 14mm; font-size: 9pt; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #6366f1; }
+  .toc { margin-top: 3mm; columns: 2; column-gap: 10mm; font-size: 10.5pt; }
+  .toc div { padding: 2.6mm 0; border-bottom: 1px dashed #d6d9e8; break-inside: avoid; }
+  .toc div span { color: #4f46e5; font-weight: 700; margin-right: 3mm; }
+  .cover .bottom { margin-top: auto; font-size: 9pt; color: #5b6178; display: flex; justify-content: space-between; border-top: 1px solid #e0e3f0; padding-top: 4mm; }
+
+  h2 { font-size: 15pt; color: #312e81; margin: 0 0 1.5mm; break-after: avoid; }
+  h2 .num { color: #a5b4fc; margin-right: 2mm; }
+  .sec { margin-top: 7mm; break-inside: avoid; }
+  .flow { margin-top: 8mm; }
+  .sec:first-child { margin-top: 0; }
+  .intro { color: #3c4258; margin-bottom: 3.5mm; }
+  h3 { font-size: 11pt; color: #312e81; margin: 5mm 0 2mm; }
+  p { margin-bottom: 2mm; color: #3c4258; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .card { border: 1px solid #e0e3f0; border-radius: 10px; padding: 4mm; background: #fafaff; font-size: 9.2pt; color: #3c4258; break-inside: avoid; }
+  .card b.t { display: block; color: #312e81; font-size: 10pt; margin-bottom: 1mm; }
+
+  table.f { table-layout: fixed; width: 100%; border-collapse: separate; border-spacing: 0; font-size: 8.9pt; margin-top: 1mm; }
+  table.f th:nth-child(3) { padding-left: 6.5mm; }
+  table.f th { text-align: left; background: #312e81; color: #fff; font-weight: 600; padding: 2.2mm 2.5mm; font-size: 8.6pt; }
+  table.f th:first-child { border-top-left-radius: 8px; }
+  table.f th:last-child { border-top-right-radius: 8px; }
+  table.f td { padding: 1.9mm 2.5mm; vertical-align: top; border-bottom: 1px solid #e6e8f2; color: #3c4258; }
+  table.f tr { break-inside: avoid; }
+  table.f tr:nth-child(even) td { background: #f8f8fd; }
+  table.f td:first-child { font-weight: 700; color: #1e2235; }
+  table.f th:first-child { width: 21%; }
+  table.f th:nth-child(2) { width: 41%; }
+  table.f th:nth-child(3) { width: 38%; }
+  table.f td:nth-child(3) { position: relative; padding-left: 6.5mm; }
+  table.f td:nth-child(3)::before { content: "✓"; position: absolute; left: 2.5mm; top: 1.9mm; color: #16a34a; font-weight: 700; }
+  thead { display: table-header-group; }
+
+  .pricing { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .plan { border-radius: 12px; padding: 5mm; border: 1px solid #e0e3f0; break-inside: avoid; }
+  .plan.b2b { border: 2px solid #4f46e5; background: #f4f3ff; }
+  .plan .tag { font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #6366f1; }
+  .plan .price { font-size: 24pt; font-weight: 800; margin: 1mm 0; }
+  .plan .price small { font-size: 10pt; font-weight: 500; color: #5b6178; }
+  .plan ul { margin-top: 2mm; padding-left: 4.5mm; font-size: 9.3pt; color: #3c4258; }
+
+  .persona { border-left: 4px solid #4f46e5; background: #fafaff; border-radius: 0 10px 10px 0; padding: 3.5mm 4.5mm; margin-bottom: 3mm; break-inside: avoid; }
+  .persona b.t { color: #312e81; font-size: 10.5pt; display: block; margin-bottom: 1mm; }
+  .persona ul { padding-left: 4.5mm; color: #3c4258; font-size: 9.2pt; }
+  .persona li { margin-bottom: .6mm; }
+
+  .steps { counter-reset: s; list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 3.5mm; margin-top: 2mm; }
+  .steps li { counter-increment: s; font-size: 9pt; color: #3c4258; border-top: 3px solid #4f46e5; padding-top: 2.5mm; }
+  .steps li::before { content: "Step " counter(s); display: block; font-weight: 700; color: #312e81; }
+
+  .faq { break-inside: avoid; margin-bottom: 3mm; }
+  .faq b { color: #1e2235; display: block; }
+  .faq p { margin: .5mm 0 0; }
+
+  .cta { margin-top: 7mm; background: #1e2235; color: #fff; border-radius: 12px; padding: 7mm 8mm; display: flex; justify-content: space-between; align-items: center; break-inside: avoid; }
+  .cta h3 { color: #fff; font-size: 14pt; margin: 0 0 1mm; }
+  .cta p { color: #c9cce0; margin: 0; font-size: 10pt; }
+  .cta .contact { white-space: nowrap; text-align: right; font-size: 10.5pt; line-height: 1.7; }
+  .note { font-size: 8.3pt; color: #8a90a6; margin-top: 5mm; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="brand">ARTHAVI <span>Family wealth tracker for India</span></div>
+  <div class="hero">
+    <div class="kicker">Arthavi · Complete Feature Guide</div>
+    <h1>All your family's investments.<br>One clear, private dashboard.</h1>
+    <p>This guide explains what Arthavi is, every feature it offers, how to use each one, and the benefit it gives you and your family.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>15+</b>asset types tracked: funds, stocks, FD, NPS, gold, property and more</div>
+    <div class="stat"><b>3× / day</b>automatic price and NAV updates, Monday to Saturday</div>
+    <div class="stat"><b>0</b>broker, bank or Demat logins needed. Read-only by design</div>
+    <div class="stat"><b>₹0</b>free for you and your family. No ads, no card</div>
+  </div>
+
+  <div class="toc-title">Contents</div>
+  <div class="toc">
+    <div><span>01</span>What is Arthavi?</div>
+    <div><span>02</span>Free for you and your family</div>
+    <div><span>03</span>Who uses Arthavi, and how it helps</div>
+    <div><span>04</span>Family and multi-profile</div>
+    <div><span>05</span>Mutual funds and SIPs</div>
+    <div><span>06</span>Stocks and ETFs</div>
+    <div><span>07</span>Fixed income, EPF and NPS</div>
+    <div><span>08</span>Gold, real estate, PMS and AIF</div>
+    <div><span>09</span>Insurance and loans</div>
+    <div><span>10</span>Dashboard, returns and analytics</div>
+    <div><span>11</span>Capital gains and tax reports</div>
+    <div><span>12</span>Arthavi AI assistant</div>
+    <div><span>13</span>Goals</div>
+    <div><span>14</span>Transactions, exports and data control</div>
+    <div><span>15</span>Privacy, security and access</div>
+    <div><span>16</span>Getting started and FAQ</div>
+  </div>
+
+  <div class="bottom"><span>arthavi.com · app.arthavi.com · Updated {{UPDATED}}</span><span>Help: <a href="https://arthavi.com/contact/" style="color:inherit">arthavi.com/contact</a></span></div>
+</section>
+
+<section class="break">
+  <div class="sec">
+    <h2><span class="num">01</span>What is Arthavi?</h2>
+    <p>Arthavi is a portfolio and net-worth tracker built for Indian investors and their families. It brings mutual funds, stocks, fixed deposits, PPF, EPF, NPS, PMS, AIF, gold, real estate, insurance and loans into one dashboard, for each member of the family.</p>
+    <p>You load data the safe way: upload the official CAMS or KFintech CAS statement for mutual funds, upload a broker holdings file or tradebook for stocks, import NPS and EPF statements, or add other investments by hand. Arthavi then keeps prices up to date, calculates true returns (XIRR), prepares capital gains reports and answers questions about the portfolio with its AI assistant.</p>
+
+    <h3>The problems Arthavi solves</h3>
+    <div class="grid2">
+      <div class="card"><b class="t">Investments are scattered</b>Funds with several AMCs, stocks with two brokers, FDs in three banks, NPS, EPF, gold at home. Arthavi puts all of it on one screen with one net worth number.</div>
+      <div class="card"><b class="t">Excel sheets break and go stale</b>Manual sheets need NAVs and prices typed in. Arthavi updates prices automatically and calculates returns for you.</div>
+      <div class="card"><b class="t">"Am I actually making money?"</b>Absolute returns hide the truth when you invest through SIPs. Arthavi shows real XIRR and compares it with the Nifty 50 on the same dates.</div>
+      <div class="card"><b class="t">Tax time is painful</b>Working out LTCG and STCG by hand takes days. Arthavi matches every sale to its purchase and gives a Schedule 112A file for the ITR.</div>
+      <div class="card"><b class="t">Families are hard to manage</b>Parents, spouse, children and HUF each have their own PAN. Arthavi keeps a separate profile for each, plus a combined family view.</div>
+      <div class="card"><b class="t">Other apps want your logins</b>Arthavi never asks for broker, bank or Demat passwords and cannot buy, sell or move money. It is read-only.</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2><span class="num">02</span>Free for you and your family</h2>
+    <div class="pricing">
+      <div class="plan b2b">
+        <div class="tag">Arthavi for individuals &amp; families</div>
+        <div class="price">₹0 <small>free to use</small></div>
+        <ul>
+          <li>Tracking, imports, family profiles, reports and Ask AI</li>
+          <li>No card, no trial, no ads</li>
+          <li>No phone number needed to sign up</li>
+          <li>Web, Android app and iPhone</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <div class="tag">What we never do</div>
+        <ul style="margin-top:3mm">
+          <li>Ask for your broker, bank or Demat password</li>
+          <li>Buy, sell or move your money (Arthavi is read-only)</li>
+          <li>Sell your data or share it with advertisers</li>
+          <li>Call you to sell loans, insurance or funds</li>
+          <li>Earn commission on any product</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="break">
+  <div class="sec">
+    <h2><span class="num">03</span>Who uses Arthavi, and how it helps</h2>
+    <p class="intro">Arthavi is for anyone in India who wants to know exactly where their money is and how it is doing.</p>
+
+    <div class="persona"><b class="t">First-time and young investors</b>
+      <ul>
+        <li>See all your SIPs, stocks and FDs in one place from day one.</li>
+        <li>Learn whether your investments are really working with true XIRR and a Nifty 50 comparison.</li>
+        <li>Ask Arthavi AI simple questions like "Am I too heavy on small caps?" in plain English.</li>
+        <li>Set goals like an emergency fund or a first car and track them every month.</li>
+      </ul>
+    </div>
+    <div class="persona"><b class="t">Couples and growing families</b>
+      <ul>
+        <li>A profile for each of you, plus one combined family net worth.</li>
+        <li>Plan big goals together: a home, children's education, retirement.</li>
+        <li>Keep insurance cover, premiums and loans next to your investments.</li>
+        <li>Never miss a SIP date or premium with reminders.</li>
+      </ul>
+    </div>
+    <div class="persona"><b class="t">Looking after your parents' money</b>
+      <ul>
+        <li>Add your parents as profiles and see their FDs, PPF, post office schemes and funds clearly.</li>
+        <li>Know when each FD matures and when interest is paid out.</li>
+        <li>Keep everything organised in case they need help, with full Excel export.</li>
+      </ul>
+    </div>
+    <div class="persona"><b class="t">Experienced investors and HNI families</b>
+      <ul>
+        <li>Funds, stocks across several demat accounts, PMS, AIF, SIF, bonds, gold and property in one dashboard.</li>
+        <li>Capital gains with grandfathering and a Schedule 112A file ready for your ITR.</li>
+        <li>Fund overlap, market-cap split and Health Score to keep the portfolio balanced.</li>
+        <li>HUF and each family member tracked separately, with one combined view.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="flow">
+  <div class="sec">
+    <h2><span class="num">04</span>Family and multi-profile</h2>
+    <p class="intro">The heart of Arthavi. Every family member gets their own profile, and you can see each one alone or everyone together.</p>
+    <table class="f">
+      <thead><tr><th>Feature</th><th>How to use it</th><th>Benefit</th></tr></thead>
+      <tr><td>Family profiles</td><td>Settings → Family → Add Profile. Choose Me, Mother, Father, Spouse, Child or Other, add the PAN if you like, and create.</td><td>Each person's investments stay separate and correct, just like their PANs.</td></tr>
+      <tr><td>One-click switching</td><td>Use the profile button at the top right to switch member. No logging out.</td><td>Move between family members in seconds.</td></tr>
+      <tr><td>All Family Portfolio</td><td>Appears once you have two or more profiles. Pick it from the same profile button.</td><td>See household net worth, allocation and XIRR as one number.</td></tr>
+      <tr><td>Separate imports per member</td><td>Choose the family member before uploading a CAS or broker file.</td><td>No mix-ups: each member's folios and stocks land in the right place.</td></tr>
+      <tr><td>Move holdings between profiles</td><td>Settings → App → Move holdings. Pick the funds or stocks, preview, and confirm. Can be undone. (Turned on on request.)</td><td>Fix data imported into the wrong person, with full history kept.</td></tr>
+    </table>
+  </div>
+
+  <div class="sec">
+    <h2><span class="num">05</span>Mutual funds and SIPs</h2>
+    <p class="intro">Load years of mutual fund history in one upload, then let Arthavi keep it up to date.</p>
+    <table class="f">
+      <thead><tr><th>Feature</th><th>How to use it</th><th>Benefit</th></tr></thead>
+      <tr><td>CAS import (CAMS &amp; KFintech)</td><td>Request a Detailed CAS from CAMS or KFintech (Jan 2000 to today, any password). In Arthavi: Holdings → Mutual Funds → Import CAS, pick the member, upload the PDF and enter the password.</td><td>Every folio, SIP, redemption, switch and dividend reinvestment is loaded in seconds. No typing.</td></tr>
+      <tr><td>Multi-PAN CAS</td><td>Upload a CAS that covers more than one PAN; Arthavi reads each one.</td><td>Joint and family statements are handled correctly.</td></tr>
+      <tr><td>Fund holdings page</td><td>Holdings → Mutual Funds. Switch between Cards and Compact views; sort by XIRR, value, daily change and more.</td><td>Units, average cost, invested, current value, gain, today's change and XIRR for every fund, at a glance.</td></tr>
+      <tr><td>My SIPs</td><td>Holdings → My SIPs. SIPs are detected from the CAS. Turn on "Remind 3 days before", mark a SIP as stopped, or add one by hand.</td><td>See total monthly commitment and next debit dates; never miss an installment.</td></tr>
+      <tr><td>SIF tracking</td><td>Specialised Investment Funds are tracked like other funds, with daily NAV.</td><td>New SEBI SIF category covered without spreadsheets.</td></tr>
+      <tr><td>Gifted units</td><td>Units received as a gift are recorded with the correct cost and date.</td><td>Correct capital gains and returns for gifted investments.</td></tr>
+      <tr><td>Automatic NAV updates</td><td>Automatic, three times a day, Monday to Saturday. A manual refresh is also available.</td><td>Values are always current without any effort.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="flow">
+  <div class="sec">
+    <h2><span class="num">06</span>Stocks and ETFs</h2>
+    <p class="intro">Track NSE and BSE stocks from any broker without sharing a single password.</p>
+    <table class="f">
+      <thead><tr><th>Feature</th><th>How to use it</th><th>Benefit</th></tr></thead>
+      <tr><td>Holdings statement import</td><td>Holdings → Stocks → Import Portfolio. Upload the broker's holdings file (.xlsx or .csv) from Zerodha, Groww, Upstox and others.</td><td>Fastest start: your current stocks appear in a minute.</td></tr>
+      <tr><td>Tradebook import</td><td>Same screen, Tradebook Orders tab. Upload the broker tradebook (CSV or Excel; password-protected Excel works too).</td><td>Full buy and sell history, so XIRR and capital gains are exact.</td></tr>
+      <tr><td>Multiple demat accounts</td><td>When importing, tell Arthavi which demat account the file is from, or create a new named account (e.g. "Self – Zerodha").</td><td>Several brokers per person, with no double counting.</td></tr>
+      <tr><td>Manual trade entry</td><td>Add a buy or sell from the stock page or Transactions.</td><td>Weighted average buy price calculated automatically.</td></tr>
+      <tr><td>Dividends, bonus, split, demerger</td><td>Holdings → Stocks → Bonus, Split &amp; more. Record payouts (incl. REIT/InvIT), bonus shares, splits, demergers, or Demat Sync.</td><td>Correct share counts and cost after corporate actions; dividend income totalled for tax.</td></tr>
+      <tr><td>Stock detail and journey chart</td><td>Open any stock to see your buy and sell points on its price chart.</td><td>Understand your timing and decisions visually.</td></tr>
+      <tr><td>Live prices</td><td>4,000+ NSE and BSE companies, refreshed automatically.</td><td>Up-to-date value with no manual input.</td></tr>
+    </table>
+  </div>
+
+  <div class="sec">
+    <h2><span class="num">07</span>Fixed income, EPF and NPS</h2>
+    <p class="intro">The safe part of the portfolio, valued properly, with interest and maturity worked out for you.</p>
+    <table class="f">
+      <thead><tr><th>Feature</th><th>How to use it</th><th>Benefit</th></tr></thead>
+      <tr><td>FDs, RDs, PPF, bonds</td><td>Holdings → Fixed Income → Add Deposit. Choose Bank FD, Corporate FD, Post Office, RBI Bonds, Tax-Free Bonds, PPF, RD, NCD, Corporate or Govt/PSU Bonds; enter amount, rate, compounding and dates. Add many at once if needed.</td><td>Today's value, interest earned and maturity date for every deposit, plus a fixed income tax view.</td></tr>
+      <tr><td>Interest payout schedule</td><td>Set the payout frequency (monthly, quarterly, etc.) on a deposit.</td><td>See exactly when interest arrives: useful for retirees and income planning.</td></tr>
+      <tr><td>EPF passbook</td><td>Add the EPF account, click Passbook, then import a CSV/Excel (sample file provided) or add entries: contribution, interest, withdrawal.</td><td>Exact EPF balance and returns, not an estimate.</td></tr>
+      <tr><td>NPS</td><td>Holdings → NPS → Add NPS Account → Fill from NPS statement (CSV). Fund manager, schemes, units, NAV and dated contributions fill in automatically.</td><td>Real NPS returns with no typing; add earlier years any time.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="break">
+  <div class="sec">
+    <h2><span class="num">08</span>Gold, real estate, PMS and AIF</h2>
+    <p class="intro">Physical and alternative assets that most apps ignore, valued and counted in net worth.</p>
+    <table class="f">
+      <thead><tr><th>Feature</th><th>How to use it</th><th>Benefit</th></tr></thead>
+      <tr><td>Gold &amp; SGB</td><td>Holdings → Gold → Add Gold. Enter the item (chain, ring, coin, digital gold, SGB), purity (24K/22K/18K), weight, date and price paid.</td><td>Valued daily at the Indian market rate; see the gain on family gold.</td></tr>
+      <tr><td>Real estate</td><td>Holdings → Real Estate → Add Property. Enter location, purchase price and date, and today's value.</td><td>Property counts in net worth, with capital gain shown.</td></tr>
+      <tr><td>Rental cash flow</td><td>On the property card use + Rent, + EMI / Loan and + Expense.</td><td>True net return on a property after rent, EMIs and costs.</td></tr>
+      <tr><td>"What if" sale</td><td>Use What if? on a property to try a sale price.</td><td>Know your gain before you sell.</td></tr>
+      <tr><td>PMS &amp; AIF</td><td>Holdings → PMS &amp; AIF → Add. Enter manager, strategy, amount and date, then update the current value from statements; add top-ups, capital calls, withdrawals and distributions.</td><td>Correct XIRR for PMS and Category I, II and III AIFs next to the rest of the portfolio.</td></tr>
+    </table>
+  </div>
+
+  <div class="sec">
+    <h2><span class="num">09</span>Insurance and loans</h2>
+    <p class="intro">Protection and liabilities, so net worth is honest.</p>
+    <table class="f">
+      <thead><tr><th>Feature</th><th>How to use it</th><th>Benefit</th></tr></thead>
+      <tr><td>Insurance policies</td><td>Insurance → Add Policy. Choose Term life, Health, Motor or ULIP / Endowment; enter insurer, plan, cover, premium, frequency and next due date.</td><td>Total life and health cover for the family on one screen; see gaps and upcoming premiums.</td></tr>
+      <tr><td>ULIPs and endowment</td><td>Add as a ULIP / Endowment policy with its value.</td><td>Investment-type policies count in wealth, not just as expenses.</td></tr>
+      <tr><td>Loans &amp; credit cards</td><td>Loans → Add loan. Choose type, lender, outstanding amount and date; EMI and rate are optional. Close it when repaid.</td><td>Total outstanding and monthly EMIs; net worth after loans is shown on Home.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="flow">
+  <div class="sec">
+    <h2><span class="num">10</span>Dashboard, returns and analytics</h2>
+    <p class="intro">Clear answers to "How much do we have?", "How is it doing?" and "Is it well balanced?".</p>
+    <table class="f">
+      <thead><tr><th>Feature</th><th>How to use it</th><th>Benefit</th></tr></thead>
+      <tr><td>Home dashboard</td><td>Open Home and pick a member or All Family.</td><td>Total net worth, net worth after loans, today's change, overall gain and portfolio XIRR, with a card per asset type.</td></tr>
+      <tr><td>What counts in net worth</td><td>Settings → What counts in net worth. Tick the asset types to include.</td><td>Net worth the way you want to see it (e.g. without the home you live in).</td></tr>
+      <tr><td>True XIRR</td><td>Shown automatically everywhere: portfolio, asset type and each holding.</td><td>Real yearly return that accounts for the date and amount of every SIP and withdrawal.</td></tr>
+      <tr><td>Benchmark comparison</td><td>Home → Performance vs Market Benchmarks. Switch the index (Nifty 50 or Nifty 500) and period (1M to 15Y or All).</td><td>Same money on the same dates put in the index: shows whether choices are really beating the market.</td></tr>
+      <tr><td>Performance history</td><td>Net worth chart for 1M, 6M, 1Y, 3Y, 5Y and All.</td><td>See how wealth has grown over time.</td></tr>
+      <tr><td>Asset allocation</td><td>Allocation chart on Home across equity, debt, hybrid, gold, property and more.</td><td>Spot when the mix drifts from the plan.</td></tr>
+      <tr><td>Market cap split</td><td>Home → Market Cap Allocation. Tap Large, Mid or Small cap to see holdings.</td><td>Equity split by SEBI ranking, with flexi and multi cap funds looked through.</td></tr>
+      <tr><td>Portfolio Health Score</td><td>Card on Home, 0 to 100.</td><td>One simple score for balance, diversification and AMC concentration.</td></tr>
+      <tr><td>Top gainers and losers</td><td>Cards on Home.</td><td>Know what is driving and what is dragging returns.</td></tr>
+      <tr><td>Fund overlap and sector exposure</td><td>Mutual fund analytics and Arthavi AI.</td><td>Find funds holding the same stocks, and too much in one sector.</td></tr>
+      <tr><td>Smart nudges</td><td>Shown on Home and in notifications.</td><td>Alerts for underperforming funds, SIP gaps and idle cash.</td></tr>
+      <tr><td>Weekly email digest</td><td>Sent every Sunday.</td><td>Weekly change in net worth, top movers and XIRR without opening the app.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="flow">
+  <div class="sec">
+    <h2><span class="num">11</span>Capital gains and tax reports</h2>
+    <p class="intro">From sale to ITR in minutes, following Indian tax rules.</p>
+    <table class="f">
+      <thead><tr><th>Feature</th><th>How to use it</th><th>Benefit</th></tr></thead>
+      <tr><td>Capital gains report</td><td>Open Reports. Pick the financial year, the investments (funds, stocks, PMS) and the tax slab.</td><td>Every sale matched to its purchase (FIFO): short-term and long-term gains, loss set-off and estimated tax.</td></tr>
+      <tr><td>Current tax rules</td><td>Applied automatically.</td><td>12.5% LTCG with ₹1.25 lakh exemption and 20% STCG on equity, per Budget 2024.</td></tr>
+      <tr><td>Grandfathering</td><td>Applied automatically for equity bought before 1 Feb 2018.</td><td>31 Jan 2018 value used as cost, as Section 112A requires.</td></tr>
+      <tr><td>Schedule 112A download</td><td>Reports → Download Schedule 112A.</td><td>Ready to upload on the ITR portal: no retyping hundreds of rows.</td></tr>
+      <tr><td>Excel / CSV export</td><td>Download the detailed report.</td><td>Working papers for your CA, ready for ITR-2 or ITR-3.</td></tr>
+      <tr><td>Fix a sale</td><td>Edit a missing purchase price or date from the report.</td><td>Correct gains even for very old trades with missing cost.</td></tr>
+      <tr><td>Dividend and interest</td><td>Dividend income on Stocks; tax view on Fixed Income.</td><td>Other income for the ITR in the same place.</td></tr>
+    </table>
+  </div>
+
+  <div class="sec">
+    <h2><span class="num">12</span>Arthavi AI assistant</h2>
+    <p class="intro">Ask about the portfolio in plain English and get answers based on the actual holdings.</p>
+    <table class="f">
+      <thead><tr><th>Feature</th><th>How to use it</th><th>Benefit</th></tr></thead>
+      <tr><td>Ask anything</td><td>Click the AI button at the bottom right of any page and type, or tap a suggested question.</td><td>Answers like "Am I too heavy on midcaps?" or "What is my banking exposure?" in seconds.</td></tr>
+      <tr><td>Member or family</td><td>Select one member or All Family before asking.</td><td>Answers for exactly the person you are looking at.</td></tr>
+      <tr><td>Chat history</td><td>Open old chats from the AI panel.</td><td>Come back to past analysis any time.</td></tr>
+      <tr><td>Unbiased</td><td>Built in, no extra setup.</td><td>No commissions and no product selling behind the answers.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="flow">
+  <div class="sec">
+    <h2><span class="num">13</span>Goals</h2>
+    <p class="intro">Turn plans into numbers you can track.</p>
+    <table class="f">
+      <thead><tr><th>Feature</th><th>How to use it</th><th>Benefit</th></tr></thead>
+      <tr><td>Create a goal</td><td>Goals → New goal. Name it (retirement, house, child's education, emergency fund), choose One person or Whole family, and set the target amount and year.</td><td>A clear target for every family plan.</td></tr>
+      <tr><td>Link investments</td><td>Link funds (with the SIP for this goal), stocks, FDs, RDs, PPF and NPS.</td><td>Goal value updates automatically as markets move.</td></tr>
+      <tr><td>Progress and pace</td><td>Open the goal.</td><td>See how far along you are and the monthly SIP needed to reach it on time.</td></tr>
+    </table>
+  </div>
+
+  <div class="sec">
+    <h2><span class="num">14</span>Transactions, exports and data control</h2>
+    <table class="f">
+      <thead><tr><th>Feature</th><th>How to use it</th><th>Benefit</th></tr></thead>
+      <tr><td>Activity / Transactions</td><td>Transactions in the sidebar. Filter by asset and type (Buy, Sell, SIP, STP, SWP, etc.), search by name, and edit, delete or add.</td><td>One audit trail of every fund and stock transaction.</td></tr>
+      <tr><td>Download portfolio</td><td>Settings → Download portfolio. Choose members and assets, then Download Excel.</td><td>One Excel file, a sheet per asset, each row tagged with the family member. Handy for your CA, loans or family records.</td></tr>
+      <tr><td>Feature guide (this PDF)</td><td>Settings → Download feature guide. Opens this guide as a PDF.</td><td>Every feature and how to use it, ready to keep or share with family.</td></tr>
+      <tr><td>Reset portfolio</td><td>Settings → Danger Zone → Reset Mutual Funds, Stocks or Everything (for one member).</td><td>Start fresh cleanly if data was imported wrongly.</td></tr>
+      <tr><td>Feedback and requests</td><td>Feedback button at the top of any page. Report a bug or suggest a feature; vote on ideas.</td><td>A direct line to the Arthavi team; the product keeps improving from user requests.</td></tr>
+    </table>
+  </div>
+
+  <div class="sec">
+    <h2><span class="num">15</span>Privacy, security and access</h2>
+    <table class="f">
+      <thead><tr><th>Feature</th><th>How to use it</th><th>Benefit</th></tr></thead>
+      <tr><td>Read-only by design</td><td>Nothing to set up.</td><td>No broker, bank or Demat connection: nobody can buy, sell or move money through Arthavi.</td></tr>
+      <tr><td>Hide amounts</td><td>Settings → Hide amounts.</td><td>Mask all rupee values in public places or when someone is looking at your screen.</td></tr>
+      <tr><td>App lock</td><td>Settings → Security → App lock.</td><td>Face ID or fingerprint needed to open the app.</td></tr>
+      <tr><td>No spam</td><td>No phone number needed to sign up.</td><td>No ads, no sales calls, no selling of data.</td></tr>
+      <tr><td>Use anywhere</td><td>Web at app.arthavi.com, Android app on Google Play, iPhone/iPad via Add to Home Screen.</td><td>Same data on laptop and phone, for the whole family.</td></tr>
+      <tr><td>Themes and notifications</td><td>Settings → Theme and Notifications. Bell icon for in-app alerts.</td><td>Light or dark mode; stay informed about updates and reminders.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="break">
+  <div class="sec">
+    <h2><span class="num">16</span>Getting started in 5 minutes</h2>
+    <ol class="steps">
+      <li>Sign up free at app.arthavi.com with Google or email.</li>
+      <li>Add family members in Settings → Family.</li>
+      <li>Upload your CAMS or KFintech CAS for mutual funds.</li>
+      <li>Import your broker holdings or tradebook for stocks.</li>
+      <li>Add FDs, gold, NPS, property and insurance.</li>
+    </ol>
+  </div>
+
+  <div class="sec">
+    <h2>Frequently asked questions</h2>
+    <div class="faq"><b>Is Arthavi really free?</b><p>Yes. Tracking, imports, family profiles, reports and Ask AI cost nothing, with no card, no trial and no ads. Ask AI allows 15 messages every 4 hours.</p></div>
+    <div class="faq"><b>Is my money safe?</b><p>Yes. Arthavi is read-only. It never connects to your broker, bank or fund house, so nobody can buy, sell or move money through it.</p></div>
+    <div class="faq"><b>Do I need to give my broker or bank password?</b><p>No. Arthavi works from official statements and files you upload: CAS for mutual funds, holdings or tradebook files for stocks, and NPS and EPF statements.</p></div>
+    <div class="faq"><b>How often are values updated?</b><p>Mutual fund NAVs, stock prices, gold rates and deposit values refresh automatically three times a day, Monday to Saturday. New purchases or sales come in when you upload a new statement or add them by hand.</p></div>
+    <div class="faq"><b>Can I track my whole family?</b><p>Yes. Add a profile for each member (including HUF), switch between them in one click, or see everyone together in All Family Portfolio.</p></div>
+    <div class="faq"><b>Will it help with my ITR?</b><p>Yes. The capital gains report applies FIFO, grandfathering and current tax rates, and gives a Schedule 112A file for the ITR portal plus Excel sheets for your CA.</p></div>
+    <div class="faq"><b>Can I take my data out?</b><p>Yes. Download your full portfolio as Excel any time. Your data belongs to you.</p></div>
+    <div class="faq"><b>Which devices does it work on?</b><p>Any web browser, the Android app on Google Play, and iPhone or iPad by adding app.arthavi.com to the Home Screen.</p></div>
+  </div>
+
+  <div class="cta">
+    <div>
+      <h3>Start tracking free today</h3>
+      <p>Sign up at app.arthavi.com or try the demo portfolio first.</p>
+    </div>
+    <div class="contact">
+      <a href="https://app.arthavi.com/register" style="color:#fff">app.arthavi.com</a><br>
+      Help: <a href="https://arthavi.com/contact/" style="color:#fff">arthavi.com/contact</a>
+    </div>
+  </div>
+
+  <p class="note">Arthavi is a tracking and analysis tool. It does not give investment advice and does not buy, sell or hold investments. Tax figures are estimates to help with filing; please confirm with your Chartered Accountant.</p>
+</section>
+
+</body>
+</html>
