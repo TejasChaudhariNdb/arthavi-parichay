@@ -4,7 +4,7 @@ description: Choose what counts in your net worth, hide amounts on screen, lock 
 summary: Open **Settings**. At the top, turn **Hide amounts** on to mask rupee values on screen, and change **Theme** and **Notifications**. Under **Security**, turn on **App lock** (Face ID or fingerprint to open the app). **What counts in net worth** lets you pick which asset types add up in your net worth for each profile or All Family. You also find **Personal details**, **Emails & notifications**, **Download portfolio**, **Install app**, **Help & support**, **Reset portfolio** and **Delete account** here.
 category: account
 order: 42
-updated: 2026-12-15
+updated: 2026-12-18
 appPath: /profile
 keywords:
   - settings
@@ -38,6 +38,8 @@ faq:
     a: No. **Family Insurance Cover** only shows your life and health cover on Home. A ULIP's fund value counts if **ULIPs** is on.
   - q: Is the net worth choice the same for every family member?
     a: It is saved for the profile you have picked, or for All Family, so each view can differ.
+  - q: Is there a guide to every feature I can save?
+    a: Yes. Click **Download feature guide** in Settings, or get the [PDF guide](/arthavi-feature-guide.pdf). It explains every feature, how to use it and how it helps.
   - q: How do I stop emails?
     a: Open **Emails & notifications** and choose what we send you.
   - q: How do I delete my account?
