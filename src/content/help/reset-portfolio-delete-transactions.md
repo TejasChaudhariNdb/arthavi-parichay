@@ -1,6 +1,6 @@
 ---
 title: How to Reset Your Portfolio or Delete Transactions
-description: Clear any section of one family profile in Arthavi (mutual funds, stocks, FDs, gold, property, insurance, NPS, PMS, loans) or everything, or delete a single stock trade.
+description: Clear any section of one family profile in Arthavi (mutual funds, stocks, FDs, gold, property, NPS, loans) or everything, or delete a single stock trade.
 summary: To start over, pick one family member at the top, go to **Settings → Danger Zone → Reset portfolio**, tick the sections to clear (Mutual Funds, Stocks, Fixed Income, Gold, Real Estate, Insurance & ULIPs, NPS, PMS & AIF, Loans) or **Everything**, type **DELETE** and confirm. Each section shows how many items it has. Other family members, goals and your account are kept. To remove one wrong trade instead, open the stock and delete that transaction.
 category: account
 order: 40
