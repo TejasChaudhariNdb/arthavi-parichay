@@ -25,7 +25,7 @@ steps:
   - name: Pick what to move and preview it
     text: Choose **Move from** and **Move to**, tick the funds or stocks, and preview. Arthavi shows the value now and after the move, and lists anything it can't move with the reason. Nothing changes until you confirm. You can undo a move until those holdings change again.
   - name: "Option 2: Reset the wrong profile"
-    text: Switch to the profile that got the wrong data using the profile button at the top. Go to **Settings**, scroll to **Danger Zone** and tap **Reset portfolio**. Choose **Reset Mutual Funds** or **Reset Stocks**. Your other assets stay.
+    text: Switch to the profile that got the wrong data using the profile button at the top. Go to **Settings**, scroll to **Danger Zone** and tap **Reset portfolio**. Tick **Mutual Funds** or **Stocks**, type **DELETE** and confirm. Your other assets stay.
     shot: reset-danger-zone
   - name: Import again into the right member
     text: Switch to the correct family member and import the CAS or tradebook again. On the import screen, check **Import into profile** or **Import for family member** before uploading.

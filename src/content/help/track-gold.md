@@ -1,10 +1,10 @@
 ---
-title: How to Track Gold Jewellery, Coins and Digital Gold
+title: How to Track Gold, Silver, Jewellery and Digital Gold
 description: Add gold by weight and purity to Arthavi and see what it is worth today at an estimated Indian market rate, with gain and XIRR.
-summary: Go to **Holdings → Gold** and click **Add Gold**. Enter what it is (chain, ring, coin, digital gold and so on), the purity (24K, 22K or 18K), the weight in grams, the date and what you paid. Arthavi values it daily at an estimated Indian market rate (without GST) and shows today's value, gain or loss and XIRR.
+summary: Go to **Holdings → Gold** and click **Add Gold**. Enter what it is (chain, ring, coin, digital gold and so on), the metal and purity (gold 24K, 22K or 18K; silver 999 or 925), the weight in grams, the date and what you paid. Arthavi values it daily at an estimated Indian market rate (without GST) and shows today's value, gain or loss and XIRR.
 category: holdings
 order: 25
-updated: 2026-12-15
+updated: 2026-12-20
 appPath: /holdings/gold
 keywords:
   - gold
@@ -35,6 +35,8 @@ faq:
     a: Enter the market price on the date you received it, so your gain is measured from then. Add "gift" in the note.
   - q: Do making charges count in my cost?
     a: Yes, if you enter them. Making charges are added to what you invested, so your return is the real return on what you paid.
+  - q: Can I add silver?
+    a: Yes. In **Add Gold**, switch to **Silver** and pick **999** (fine silver bars and coins) or **925** (sterling jewellery and utensils). Silver is valued daily at an estimated Indian silver rate and grouped under **Silver**. SGBs and digital gold are gold only.
   - q: I hold gold or silver ETFs and gold/silver funds. Where do they show?
     a: They stay under **Stocks** (ETFs) and **Mutual Funds** (funds) with live prices. The Gold page shows how much you hold that way, and on Home the **Asset Allocation** card's **By asset class** switch counts them together with your gold as **Gold & Silver**.
 related:
