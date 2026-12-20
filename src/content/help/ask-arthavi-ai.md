@@ -4,7 +4,7 @@ description: Ask Arthavi AI about your own holdings, overlap, allocation, tax an
 summary: Click the **AI** button at the bottom right on any page. Type a question in **Ask about your portfolio, stocks, mutual funds...** or tap a suggested one. Arthavi AI reads the portfolio of the profile you have selected, so it can answer about your own funds, overlap, allocation and taxes, and it links to the help guide for how-to questions. You get 15 messages every 4 hours. Past chats are under **Chat History**.
 category: analytics
 order: 34
-updated: 2026-12-15
+updated: 2026-12-20
 keywords:
   - arthavi ai
   - ask ai
@@ -16,6 +16,9 @@ keywords:
   - cooldown
   - chat history
   - ai not working
+  - download csv
+  - ltcg harvesting
+  - fund-wise xirr
 steps:
   - name: Open Arthavi AI
     text: Click the **AI** button at the bottom right of any page.
@@ -23,6 +26,8 @@ steps:
     text: Type in **Ask about your portfolio, stocks, mutual funds...** and press Enter, or pick a suggestion under **Your Portfolio Insights**, **Market Right Now**, **Fund Overlap & Savings**, **SIP & Wealth Strategy** or **Tax Rules & Optimization**.
   - name: Ask about one family member or everyone
     text: The AI answers for the profile picked in the switcher at the top. Pick **All Family** before you ask to include everyone.
+  - name: Save a table as a file
+    text: Under any table in an answer, click **Download CSV**. The file opens in Excel or Google Sheets.
   - name: Find an old chat
     text: Click **Chat History** and search past conversations. Click **New Chat** to start fresh.
 faq:
@@ -30,6 +35,8 @@ faq:
     a: 15 messages every 4 hours per account. When you reach the limit, the chat shows a cooldown until you can ask again. Settings shows how many you have left.
   - q: Can the AI change my portfolio, add a transaction or send me an email?
     a: No. It can read your portfolio and answer questions, but it can't add, edit or delete anything, or send emails. Use the app pages for that.
+  - q: Can it help with capital gains tax?
+    a: Yes, for mutual funds. Ask things like "which units can I sell tax-free this year" or "show my unrealised gains". It splits each fund into long-term and short-term units, shows how much of the ₹1.25 lakh equity LTCG exemption is left this financial year, and how many units fit in it. It also gives fund-wise XIRR. Stocks aren't covered yet. The figures are estimates before cess and surcharge.
   - q: Is its advice a recommendation to buy or sell?
     a: No. It explains your data and general rules. Arthavi isn't a SEBI-registered adviser, so check big decisions with one.
   - q: The AI got a number wrong. What should I do?
