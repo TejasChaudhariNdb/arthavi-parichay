@@ -26,7 +26,7 @@ steps:
   - name: Edit or delete a transaction
     text: Use the edit or delete option on a row to fix a wrong date, quantity or price, or to remove a duplicate.
   - name: Add a transaction
-    text: Click **+** at the top right and choose **Buy/Sell Mutual Fund** or **Buy/Sell Stock**. Enter the name, quantity or units, price or NAV and date.
+    text: Click **+** at the top right and choose **Buy/Sell Mutual Fund** or **Buy/Sell Stock**. Enter the name, quantity or units, price or NAV and date. For a mutual fund, pick the fund and date first: Arthavi fills in that day's NAV, and when you type the amount it works out the units.
 faq:
   - q: How do I check for duplicate transactions?
     a: Search for the fund or stock here and look for two rows with the same date, units and amount. Delete the extra one. CAS imports skip transactions Arthavi already has, so duplicates usually come from adding the same trade by hand.
