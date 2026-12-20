@@ -25,7 +25,11 @@ if (process.argv.includes('--private')) {
 
 const tmp = mkdtempSync(path.join(tmpdir(), 'arthavi-guide-'));
 for (const [src, out] of jobs) {
-  if (!existsSync(src)) throw new Error(`missing ${src}`);
+  if (!existsSync(src)) {
+    // The public guide must exist; a missing private copy is skipped so the others still export.
+    if (src.startsWith(PRIVATE_DIR)) { console.warn(`skipped (not found): ${src}`); continue; }
+    throw new Error(`missing ${src}`);
+  }
   const html = readFileSync(src, 'utf8');
   if (!html.includes('{{UPDATED}}')) throw new Error(`${src} has no {{UPDATED}} placeholder`);
   const filled = path.join(tmp, path.basename(src));

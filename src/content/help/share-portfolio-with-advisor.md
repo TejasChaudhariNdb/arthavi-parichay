@@ -1,0 +1,46 @@
+---
+title: Share Your Portfolio With Your Financial Advisor
+description: Let your mutual fund distributor or advisor view your Arthavi portfolio, read-only. You choose the family profiles, see who viewed it, and stop any time.
+summary: 'If your advisor uses Arthavi Business, they can invite you to share your portfolio. Open their invitation link (or **Settings → Advisors with access → Review**), choose which family profiles to share, tick the consent box and tap **Share portfolio**. They can only **view** what you chose: values, profit or loss, XIRR, allocation and holdings. They cannot change anything, see your login or see profiles you did not choose. You can change the profiles, see who viewed your portfolio, or tap **Stop sharing** at any time in **Settings → Advisors with access**; access ends immediately. Arthavi stays free for you.'
+category: account
+order: 45
+updated: 2026-12-21
+appPath: /profile/advisors
+keywords:
+  - share portfolio with advisor
+  - share with mutual fund distributor
+  - mfd access
+  - advisor invitation
+  - advisor access
+  - financial advisor view portfolio
+  - stop sharing portfolio
+  - revoke advisor access
+  - who viewed my portfolio
+  - arthavi business invitation
+steps:
+  - name: Open the invitation
+    text: Open the link your advisor sent you by email or message. If you already use Arthavi with the same email, you will also see it in **Settings → Advisors with access**; tap **Review**. If you are signed out, tap **Sign in to continue** (or create a free account with the email the invitation was sent to) and you come back to the invitation.
+  - name: Check what is shared
+    text: The page shows who is asking and lists exactly what they would see (portfolio value, invested amount, profit or loss, XIRR, asset allocation and holdings) and what they would not get (your login or settings, any way to change your holdings, and family profiles you do not choose).
+  - name: Choose profiles and agree
+    text: Tick the family profiles to share. Nothing is ticked for you, and profiles you add later are never shared automatically. Tick **I agree** and tap **Share portfolio**. To say no, tap **Decline**; nothing is shared.
+  - name: Change or stop sharing any time
+    text: Go to **Settings** and tap **Advisors with access**. Tap **Change** to pick different profiles, or **Stop sharing** to end access at once. Open **Who viewed** to see which person at the firm opened your portfolio or downloaded a report, and when.
+faq:
+  - q: Can my advisor change my holdings or transactions?
+    a: No. Access is read-only. Your advisor sees the same figures you see for the profiles you chose and cannot add, edit or delete anything.
+  - q: Does sharing cost me anything?
+    a: No. Arthavi is free for you. Advisors pay for Arthavi Business.
+  - q: The invitation says it was sent to a different email.
+    a: Sign in with the email the invitation was sent to, or ask your advisor to invite the email you use on Arthavi.
+  - q: The link says the invitation expired.
+    a: Invitation links work once and for 7 days. Ask your advisor to send a new one.
+  - q: If I stop sharing, can my advisor still see my old figures?
+    a: No. Access ends on their next screen. They keep only the list of when you connected and stopped, not your portfolio.
+  - q: Can I share with more than one advisor?
+    a: Yes. Each firm has its own invitation, its own chosen profiles and its own Stop sharing button.
+related:
+  - family-profiles
+  - is-arthavi-free-and-safe
+  - settings-net-worth-privacy
+---
