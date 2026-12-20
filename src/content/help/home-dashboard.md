@@ -33,6 +33,8 @@ steps:
   - name: Choose what counts
     text: Click **Customize** on the net worth card and turn asset types on or off, then click **Apply Changes**. See [Settings](/help/settings-net-worth-privacy/).
 faq:
+  - q: Why are my gold ETFs counted as Stocks in Asset Allocation?
+    a: By default the card follows the sections on Home (**By section**). Switch it to **By asset class** to see gold/silver ETFs and gold/silver funds counted as **Gold & Silver**. The switch appears when you hold any.
   - q: Home is blank or keeps loading. What do I do?
     a: Pull down to reload, or close and reopen the app. If it is still blank, log out and in again, then report it from **Settings → Help & support**.
   - q: Why is my Risk Score low or high?
