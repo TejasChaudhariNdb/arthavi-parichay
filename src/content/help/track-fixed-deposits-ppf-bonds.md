@@ -40,6 +40,10 @@ faq:
     a: It compounds your principal at your interest rate and compounding frequency up to today. The maturity amount uses the same formula up to the maturity date.
   - q: Where do I add Senior Citizen Savings Scheme or other Post Office schemes?
     a: Choose **Post Office** as the asset type.
+  - q: How do I set the maturity date for EPF?
+    a: Choose **EPF**, enter your date of birth next to **Matures at retirement** and tap **Age 58** (the EPF retirement age) or **Age 60**. Your date of birth only sets the date; it isn't saved. For a passbook import, see [EPF passbook](/help/epf-passbook/).
+  - q: Where do I add PMVVY (Pradhan Mantri Vaya Vandana Yojana)?
+    a: Choose **Post Office** and tap the **PMVVY** preset. It fills in 7.4% paid monthly for 10 years; change the rate if yours is different.
   - q: Is my FD interest included in my net worth?
     a: Yes. The value to date of every deposit counts in your net worth on Home, unless you turn fixed income off in **Settings → What counts in net worth**.
 related:
