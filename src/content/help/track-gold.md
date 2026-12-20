@@ -35,6 +35,8 @@ faq:
     a: Enter the market price on the date you received it, so your gain is measured from then. Add "gift" in the note.
   - q: Do making charges count in my cost?
     a: Yes, if you enter them. Making charges are added to what you invested, so your return is the real return on what you paid.
+  - q: I hold gold or silver ETFs and gold/silver funds. Where do they show?
+    a: They stay under **Stocks** (ETFs) and **Mutual Funds** (funds) with live prices. The Gold page shows how much you hold that way, and on Home the **Asset Allocation** card's **By asset class** switch counts them together with your gold as **Gold & Silver**.
 related:
   - track-real-estate
   - track-fixed-deposits-ppf-bonds
