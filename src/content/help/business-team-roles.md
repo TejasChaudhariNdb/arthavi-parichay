@@ -1,0 +1,30 @@
+---
+title: Add Your Team to Arthavi Business (Roles)
+description: Invite advisors and admins to your Arthavi Business firm, assign clients, hand over ownership and see the access history.
+summary: 'Open **Settings → Team** in Arthavi Business, enter a colleague''s email under **Invite a team member**, choose **Advisor** or **Admin** and tap **Invite**; they get a join link. Advisors see and invite only their own clients. Admins see every client, reassign clients, end connections and invite advisors. The owner also manages roles and can **Make owner** to hand over the firm. Each plan includes a number of seats (Starter 1, Growth 3, Firm 5). **Settings → Access history** shows every invitation, consent, view, report download and change.'
+category: business
+order: 5
+updated: 2026-12-22
+appPath: /business/settings/team
+keywords:
+  - add advisor to firm
+  - arthavi business team
+  - advisor admin roles
+  - transfer firm ownership
+  - access history audit
+steps:
+  - name: Invite a team member
+    text: 'Go to **Settings → Team**. Under **Invite a team member**, enter their email, choose **Advisor** or **Admin** and tap **Invite**. Share the join link if they don''t get the email; it works once, for the invited email only.'
+  - name: Assign clients
+    text: 'Owners and admins can open a client and change the **Advisor** to give that client to a team member.'
+  - name: Change roles or hand over
+    text: 'In **Team**, change a person''s role, **Remove** them (their clients move to the owner) or **Make owner** to hand over the firm; you stay on as an admin.'
+  - name: See who did what
+    text: '**Settings → Access history** lists every invitation, client consent, portfolio view, report download and change, with who and when.'
+faq:
+  - q: I need more seats.
+    a: 'Growth includes 3 seats and Firm 5. Change plan in Settings → Plan and billing, or talk to us for Enterprise.'
+related:
+  - business-firm-details-reports
+  - business-plans-billing
+---

@@ -27,6 +27,8 @@ const features = [
   ["Access history", "Every invitation, consent, view and change is logged for your compliance records."],
 ];
 
+// Fallback only: the table below is refreshed in the browser from the live plan list (admin → Plans).
+const apiUrl = import.meta.env.PUBLIC_API_URL || 'https://setu2.arthavi.com';
 const plans = [
   { name: "Starter", who: "For individual MFDs", price: "₹999", annual: "₹9,990", households: "30", seats: "1" },
   { name: "Growth", who: "For established advisory practices", price: "₹1,999", annual: "₹19,990", households: "100", seats: "3" },
@@ -116,13 +118,30 @@ const schema = JSON.stringify({
     <div class="compare-table-wrap" style="margin: 2rem 0;">
       <table class="compare-table">
         <thead><tr><th>Plan</th><th>Monthly</th><th>Annual</th><th>Client families</th><th>Advisor seats</th></tr></thead>
-        <tbody>
+        <tbody id="biz-plans">
           {plans.map((p) => (
             <tr><td><strong>{p.name}</strong><br /><small>{p.who}</small></td><td>{p.price}</td><td>{p.annual}</td><td>{p.households}</td><td>{p.seats}</td></tr>
           ))}
         </tbody>
       </table>
     </div>
+    <script is:inline define:vars={{ apiUrl }}>
+      // Keep prices in step with what advisors are charged (the same list the app shows). Static rows stay on failure.
+      (function () {
+        var body = document.getElementById("biz-plans");
+        if (!body || !window.fetch) return;
+        var rupees = function (p) { return p == null ? "Custom" : "₹" + Math.round(p / 100).toLocaleString("en-IN"); };
+        var esc = function (t) { var d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML; };
+        fetch(apiUrl + "/business/plans").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+          if (!d || !Array.isArray(d.plans) || !d.plans.length) return;
+          body.innerHTML = d.plans.map(function (p) {
+            return "<tr><td><strong>" + esc(p.label) + "</strong><br><small>" + esc(p.audience || "") + "</small></td>" +
+              "<td>" + rupees(p.monthly_paise) + "</td><td>" + rupees(p.annual_paise) + "</td>" +
+              "<td>" + esc(p.households == null ? "Custom" : p.households) + "</td><td>" + esc(p.seats == null ? "Custom" : p.seats) + "</td></tr>";
+          }).join("");
+        }).catch(function () {});
+      })();
+    </script>
     <p>Enterprise adds custom limits and removes "Powered by Arthavi" from reports. <a href="/contact/">Contact us</a> for Enterprise.</p>
 
     <div style="text-align: center; margin: 3rem 0;">

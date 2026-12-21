@@ -12,6 +12,7 @@ export const HELP_CATEGORIES = {
   'holdings': 'Tracking your assets',
   'analytics': 'Returns and analytics',
   'account': 'Account and data',
+  'business': 'Arthavi Business (for advisors)',
 } as const;
 
 const help = defineCollection({
