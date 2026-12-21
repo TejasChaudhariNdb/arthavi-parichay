@@ -8,20 +8,20 @@ const lastUpdated = '2026-12-21';
 const APP = 'https://app.arthavi.com/business';
 const seo = {
   title: "Arthavi Business: Client Portfolio Dashboard for Advisors",
-  description: "See the portfolios your clients choose to share: mutual funds, stocks, gold and deposits, read-only, with consent. 2-day free trial. Free for investors.",
+  description: "See the portfolios your clients choose to share: mutual funds, stocks, gold and deposits, read-only, with consent. Try free for 1 day, no card. Free for investors.",
 };
 
 const steps = [
-  ["Create your firm", "Sign in, name your firm, pick a plan and start the 2-day free trial."],
+  ["Create your firm", "Sign up with your email or Google and name your firm. Your 1-day free trial starts at once, no card needed."],
   ["Invite clients", "Send each client a private link. They sign in to Arthavi (free) and choose which family profiles to share."],
-  ["Follow their portfolios", "See every connected household in one dashboard: values, holdings, allocation and who needs a review."],
+  ["Follow their portfolios", "See every connected family in one dashboard: values, holdings, allocation and who needs a review."],
 ];
 
 const features = [
   ["Explicit client consent", "Clients approve access per family profile and can stop sharing at any time. Nothing is shared without their yes."],
   ["Read-only by design", "You see figures, never logins. No one can buy, sell or change anything from Arthavi Business."],
   ["Whole-family view", "Mutual funds, stocks, gold, deposits and more for each shared profile, with value, gain and XIRR."],
-  ["Insights", "Households, total value under view, asset allocation and the clients whose data needs an update."],
+  ["Insights", "Connected families, total value under view, asset allocation and the clients whose data needs an update."],
   ["PDF reports with your brand", "Download a client report with your logo and colour, marked Powered by Arthavi."],
   ["Team and roles", "Invite advisors and admins, assign clients to them; each advisor sees only their own clients."],
   ["Access history", "Every invitation, consent, view and change is logged for your compliance records."],
@@ -36,9 +36,10 @@ const plans = [
 
 const faqs = [
   { q: "Is Arthavi still free for investors?", a: "Yes. Arthavi stays free for investors and their families, with no ads. Only advisors pay, for Arthavi Business. Your clients never pay to share their portfolio with you." },
-  { q: "How does the free trial work?", a: "Pick a plan and set up AutoPay with your card or UPI. You pay ₹0 today (your bank may show a ₹5 check that is refunded). After 2 days the plan is charged unless you cancel before then. Each firm gets one trial." },
+  { q: "How does the free trial work?", a: "Your firm gets 1 day free on the Growth plan as soon as you sign up, with no card. To continue, choose a plan and set up AutoPay with UPI or a card; nothing is charged until the trial ends, and you can cancel before then. Each firm gets one trial." },
+  { q: "Will Arthavi contact or sell to my clients?", a: "No. Your clients stay yours. Arthavi never sells products to, advises or contacts your clients, and never shares their data with anyone they did not choose." },
   { q: "What happens if I cancel?", a: "Cancel any time from Settings → Plan. During the trial nothing is charged. After a payment, access ends at once and the unused days are refunded, minus the payment gateway fee, to your original payment method." },
-  { q: "What is a client household?", a: "One investor relationship: a client and all the family profiles they choose to share with you count as one household." },
+  { q: "What counts as one client family?", a: "One investor and the family members they choose to share with you (spouse, children, parents) count as one family." },
   { q: "Can I see my clients' passwords or trade for them?", a: "No. Arthavi Business is read-only. You never see logins, PAN documents or statements, and nothing can be bought, sold or changed." },
   { q: "Is GST charged?", a: "No GST is charged at present. The price shown is what you pay." },
 ];
@@ -83,7 +84,7 @@ const schema = JSON.stringify({
     <h1>Arthavi Business</h1>
     <p class="text-muted" style="max-width: 680px; margin: 1rem auto 0;">One dashboard for the portfolios your clients choose to share with you: read-only, with their consent, across their whole family.</p>
     <div style="margin-top: 2rem;">
-      <a href={APP} class="btn btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem;">Start 2-day free trial</a>
+      <a href={APP} class="btn btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem;">Start free trial</a>
       <p style="margin-top: 0.9rem; font-size: 0.9rem; color: var(--text-muted);">Already have a business account? <a href={APP} style="color: var(--lt-violet, #a78bfa); font-weight: 600;">Log in</a></p>
     </div>
   </section>
@@ -111,10 +112,10 @@ const schema = JSON.stringify({
     </div>
 
     <h2 id="plans">Plans</h2>
-    <p>Monthly or annual (2 months free). No GST is charged at present. Every plan starts with a 2-day free trial.</p>
+    <p>Monthly or annual (2 months free). No GST is charged at present. Every firm starts with a 1-day free trial, no card needed.</p>
     <div class="compare-table-wrap" style="margin: 2rem 0;">
       <table class="compare-table">
-        <thead><tr><th>Plan</th><th>Monthly</th><th>Annual</th><th>Client households</th><th>Advisor seats</th></tr></thead>
+        <thead><tr><th>Plan</th><th>Monthly</th><th>Annual</th><th>Client families</th><th>Advisor seats</th></tr></thead>
         <tbody>
           {plans.map((p) => (
             <tr><td><strong>{p.name}</strong><br /><small>{p.who}</small></td><td>{p.price}</td><td>{p.annual}</td><td>{p.households}</td><td>{p.seats}</td></tr>
@@ -125,7 +126,7 @@ const schema = JSON.stringify({
     <p>Enterprise adds custom limits and removes "Powered by Arthavi" from reports. <a href="/contact/">Contact us</a> for Enterprise.</p>
 
     <div style="text-align: center; margin: 3rem 0;">
-      <a href={APP} class="btn btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem;">Start 2-day free trial</a>
+      <a href={APP} class="btn btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem;">Start free trial</a>
     </div>
 
     <section id="faq" style="margin-top: 4rem;">

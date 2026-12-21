@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 
-// Matches the app's billing rules (arthavi/backend/app/services/business_billing.py): 2-day trial, cancel ends access
+// Matches the app's billing rules (arthavi/backend/app/services/business_billing.py): 1-day trial at sign-up, cancel ends access
 // at once, refund = unused share of the current payment minus the payment gateway fee.
 const seo = {
   title: "Cancellation & Refund Policy | Arthavi Business",
@@ -22,13 +22,13 @@ const seo = {
 
             <h2>1. Free trial</h2>
             <ul>
-                <li>Each firm's first subscription starts with a <strong>2-day free trial</strong> of the chosen plan.</li>
-                <li>You set up AutoPay (card or UPI) with our payment partner Razorpay when the trial starts. You pay
-                    ₹0 that day. Your bank may show a ₹5 verification charge, which Razorpay refunds automatically.</li>
-                <li>Unless you cancel during the trial, the plan price is charged when the trial ends and then on each
-                    renewal date.</li>
-                <li>If you cancel during the trial, nothing is charged and access ends at once.</li>
-                <li>A firm gets the trial once. Buying again after cancelling is charged straight away.</li>
+                <li>Each new firm gets a <strong>1-day free trial</strong> as soon as it signs up. No card or UPI is needed to start.</li>
+                <li>To continue after the trial, you choose a plan and set up AutoPay (card or UPI) with our payment partner
+                    Razorpay. Your bank may show a ₹5 verification charge, which Razorpay refunds automatically. Nothing is
+                    charged until the trial ends; then the plan price is charged on each renewal date.</li>
+                <li>If you cancel AutoPay during the trial, nothing is charged and the rest of your free trial stays.</li>
+                <li>If you don't choose a plan, client figures are hidden when the trial ends. Your clients stay connected.</li>
+                <li>A firm gets the trial once.</li>
             </ul>
 
             <h2>2. Cancelling a paid subscription</h2>
