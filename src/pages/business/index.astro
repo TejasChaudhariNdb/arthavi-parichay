@@ -103,7 +103,7 @@ const schema = JSON.stringify({
 
     <h2>What you get</h2>
     <div class="compare-table-wrap" style="margin: 2rem 0;">
-      <table class="compare-table">
+      <table class="compare-table feature-list">
         <tbody>
           {features.map(([k, v]) => (<tr><td><strong>{k}</strong></td><td>{v}</td></tr>))}
         </tbody>
@@ -145,3 +145,13 @@ const schema = JSON.stringify({
 </main>
 
 </Layout>
+
+<style>
+  /* Phones: one feature per block instead of a wide two-column table that gets cut off. */
+  @media (max-width: 640px) {
+    .feature-list { min-width: 0 !important; }
+    .feature-list tr, .feature-list td { display: block; width: 100%; }
+    .feature-list td:first-child { padding-bottom: 0.15rem; }
+    .feature-list td:last-child { padding-top: 0; }
+  }
+</style>

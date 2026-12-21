@@ -1,7 +1,7 @@
 ---
 title: Share Your Portfolio With Your Financial Advisor
 description: Let your mutual fund distributor or advisor view your Arthavi portfolio, read-only. You choose the family profiles, see who viewed it, and stop any time.
-summary: 'If your advisor uses Arthavi Business, they can invite you to share your portfolio. Open their invitation link (or **Settings → Advisors with access → Review**), choose which family profiles to share, tick the consent box and tap **Share portfolio**. They can only **view** what you chose: values, profit or loss, XIRR, allocation and holdings. They cannot change anything, see your login or see profiles you did not choose. You can change the profiles, see who viewed your portfolio, or tap **Stop sharing** at any time in **Settings → Advisors with access**; access ends immediately. Arthavi stays free for you.'
+summary: 'If your advisor uses Arthavi Business, they can invite you to share your portfolio. Open their invitation link (or tap **Review & share** on the banner at the top of the app), choose which family profiles to share, tick the consent box and tap **Share portfolio**. They can only **view** what you chose: values, profit or loss, XIRR, allocation and holdings. They cannot change anything, see your login or see profiles you did not choose. You can change the profiles, see who viewed your portfolio, or tap **Stop sharing** at any time in **Settings → Advisors with access**; access ends immediately. Arthavi stays free for you.'
 category: account
 order: 45
 updated: 2026-12-21
@@ -19,11 +19,11 @@ keywords:
   - arthavi business invitation
 steps:
   - name: Open the invitation
-    text: Open the link your advisor sent you by email or message. If you already use Arthavi with the same email, you will also see it in **Settings → Advisors with access**; tap **Review**. If you are signed out, tap **Sign in to continue** (or create a free account with the email the invitation was sent to) and you come back to the invitation.
+    text: Open the link your advisor sent you on WhatsApp or by email. If you already use Arthavi with the invited email, a banner at the top of the app says your advisor has asked to see your portfolio; tap **Review & share**. If you are signed out, tap **Continue**, then log in or create a free account (it takes a minute) and you come straight back to the invitation.
   - name: Check what is shared
     text: The page shows who is asking and lists exactly what they would see (portfolio value, invested amount, profit or loss, XIRR, asset allocation and holdings) and what they would not get (your login or settings, any way to change your holdings, and family profiles you do not choose).
   - name: Choose profiles and agree
-    text: Tick the family profiles to share. Nothing is ticked for you, and profiles you add later are never shared automatically. Tick **I agree** and tap **Share portfolio**. To say no, tap **Decline**; nothing is shared.
+    text: Tick the family profiles to share. If you only have your own profile it is ticked for you; family members are never ticked for you, and profiles you add later are never shared automatically. Tick **I agree** and tap **Share portfolio**. If you haven't added your investments yet, tap **Add my investments** next so your advisor can see them. To say no, tap **Decline**; nothing is shared.
   - name: Change or stop sharing any time
     text: Go to **Settings** and tap **Advisors with access**. Tap **Change** to pick different profiles, or **Stop sharing** to end access at once. Open **Who viewed** to see which person at the firm opened your portfolio or downloaded a report, and when.
 faq:
@@ -32,7 +32,7 @@ faq:
   - q: Does sharing cost me anything?
     a: No. Arthavi is free for you. Advisors pay for Arthavi Business.
   - q: The invitation says it was sent to a different email.
-    a: Sign in with the email the invitation was sent to, or ask your advisor to invite the email you use on Arthavi.
+    a: That's fine. The page shows which account you are signed in with; you can share from it, or tap **switch account** to sign in with the invited email instead.
   - q: The link says the invitation expired.
     a: Invitation links work once and for 7 days. Ask your advisor to send a new one.
   - q: If I stop sharing, can my advisor still see my old figures?

@@ -353,7 +353,7 @@ const showAuthor =
       )
     )}
     <Footer />
-    <FloatingBottomBar />
+    {!Astro.url.pathname.startsWith('/business') && <FloatingBottomBar />}
 
     <script is:inline src="/scripts.js" defer></script>
   </body>
