@@ -10,7 +10,7 @@
 
 ## Arthavi Business (for advisors)
 
-- [Arthavi Business](https://arthavi.com/business/): A separate paid dashboard for mutual fund distributors and advisors to view, read-only and with each client's consent, the portfolios clients choose to share. Arthavi itself stays free for investors; only advisors pay for Arthavi Business.
+- [Arthavi Business](https://arthavi.com/business/): A separate paid dashboard for mutual fund distributors and advisors to view, read-only and with each client's consent, the portfolios clients choose to share. Arthavi itself stays free for investors; only advisors pay for Arthavi Business. Guide with screenshots: https://arthavi.com/arthavi-business-guide.pdf
 
 ## Help Center (how to use Arthavi)
 

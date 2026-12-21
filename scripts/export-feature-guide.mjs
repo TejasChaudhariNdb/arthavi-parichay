@@ -20,19 +20,32 @@ if (process.argv.includes('--private')) {
   jobs.push(
     [path.join(PRIVATE_DIR, 'arthavi_b2c.html'), path.join(desk, 'Arthavi_Feature_Guide.pdf')],
     [path.join(PRIVATE_DIR, 'arthavi_b2b.html'), path.join(desk, 'Arthavi_for_Business.pdf')],
+    // The Business guide is also published on arthavi.com/business/ (owner, 2026-12-22): same content, but the
+    // private WhatsApp number becomes the contact page, and the export fails if the number is still there.
+    [path.join(PRIVATE_DIR, 'arthavi_b2b.html'), 'public/arthavi-business-guide.pdf', 'public'],
   );
 }
 
+const WHATSAPP = /\+?91[\s-]*91581[\s-]*10065/;
+const toPublic = (html) => html
+  .replace(/<span>WhatsApp:\s*\+91 91581 10065<\/span>/, '<span>Help: arthavi.com/contact</span>')
+  .replace(/WhatsApp:\s*\+91 91581 10065<br>/, 'Help: arthavi.com/contact<br>');
+
 const tmp = mkdtempSync(path.join(tmpdir(), 'arthavi-guide-'));
-for (const [src, out] of jobs) {
+for (const [src, out, variant] of jobs) {
   if (!existsSync(src)) {
     // The public guide must exist; a missing private copy is skipped so the others still export.
     if (src.startsWith(PRIVATE_DIR)) { console.warn(`skipped (not found): ${src}`); continue; }
     throw new Error(`missing ${src}`);
   }
-  const html = readFileSync(src, 'utf8');
+  let html = readFileSync(src, 'utf8');
+  if (variant === 'public') {
+    html = toPublic(html);
+    // Check the text only (embedded screenshots are base64 and can contain any digits by chance).
+    if (WHATSAPP.test(html.replace(/data:[^"]+/g, ''))) throw new Error(`${src}: the WhatsApp number is still in the public copy`);
+  }
   if (!html.includes('{{UPDATED}}')) throw new Error(`${src} has no {{UPDATED}} placeholder`);
-  const filled = path.join(tmp, path.basename(src));
+  const filled = path.join(tmp, (variant ? `${variant}-` : '') + path.basename(src));
   writeFileSync(filled, html.replaceAll('{{UPDATED}}', UPDATED));
   const r = spawnSync(CHROME, [
     '--headless', '--disable-gpu', '--no-pdf-header-footer', `--user-data-dir=${path.join(tmp, 'profile')}`,
