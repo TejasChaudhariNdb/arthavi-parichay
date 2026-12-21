@@ -1,0 +1,147 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// Arthavi Business is a separate paid product for advisors. Arthavi for investors stays free: this page
+// says so first, and its schema has no prices (so search results for Arthavi itself keep showing "free").
+// Prices mirror the admin-managed plan catalogue (admin → Arthavi Business → Plans): update here when they change.
+const lastUpdated = '2026-12-21';
+const APP = 'https://app.arthavi.com/business';
+const seo = {
+  title: "Arthavi Business: Client Portfolio Dashboard for Advisors",
+  description: "See the portfolios your clients choose to share: mutual funds, stocks, gold and deposits, read-only, with consent. 2-day free trial. Free for investors.",
+};
+
+const steps = [
+  ["Create your firm", "Sign in, name your firm, pick a plan and start the 2-day free trial."],
+  ["Invite clients", "Send each client a private link. They sign in to Arthavi (free) and choose which family profiles to share."],
+  ["Follow their portfolios", "See every connected household in one dashboard: values, holdings, allocation and who needs a review."],
+];
+
+const features = [
+  ["Explicit client consent", "Clients approve access per family profile and can stop sharing at any time. Nothing is shared without their yes."],
+  ["Read-only by design", "You see figures, never logins. No one can buy, sell or change anything from Arthavi Business."],
+  ["Whole-family view", "Mutual funds, stocks, gold, deposits and more for each shared profile, with value, gain and XIRR."],
+  ["Insights", "Households, total value under view, asset allocation and the clients whose data needs an update."],
+  ["PDF reports with your brand", "Download a client report with your logo and colour, marked Powered by Arthavi."],
+  ["Team and roles", "Invite advisors and admins, assign clients to them; each advisor sees only their own clients."],
+  ["Access history", "Every invitation, consent, view and change is logged for your compliance records."],
+];
+
+const plans = [
+  { name: "Starter", who: "For individual MFDs", price: "₹999", annual: "₹9,990", households: "30", seats: "1" },
+  { name: "Growth", who: "For established advisory practices", price: "₹1,999", annual: "₹19,990", households: "100", seats: "3" },
+  { name: "Firm", who: "For larger advisory businesses", price: "₹3,999", annual: "₹39,990", households: "300", seats: "5" },
+  { name: "Enterprise", who: "For large firms and multi-branch operations", price: "Custom", annual: "Custom", households: "Custom", seats: "Custom" },
+];
+
+const faqs = [
+  { q: "Is Arthavi still free for investors?", a: "Yes. Arthavi stays free for investors and their families, with no ads. Only advisors pay, for Arthavi Business. Your clients never pay to share their portfolio with you." },
+  { q: "How does the free trial work?", a: "Pick a plan and set up AutoPay with your card or UPI. You pay ₹0 today (your bank may show a ₹5 check that is refunded). After 2 days the plan is charged unless you cancel before then. Each firm gets one trial." },
+  { q: "What happens if I cancel?", a: "Cancel any time from Settings → Plan. During the trial nothing is charged. After a payment, access ends at once and the unused days are refunded, minus the payment gateway fee, to your original payment method." },
+  { q: "What is a client household?", a: "One investor relationship: a client and all the family profiles they choose to share with you count as one household." },
+  { q: "Can I see my clients' passwords or trade for them?", a: "No. Arthavi Business is read-only. You never see logins, PAN documents or statements, and nothing can be bought, sold or changed." },
+  { q: "Is GST charged?", a: "No GST is charged at present. The price shown is what you pay." },
+];
+
+const schema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://arthavi.com/business/#webpage",
+      "url": "https://arthavi.com/business/",
+      "name": seo.title,
+      "description": seo.description,
+      "dateModified": lastUpdated,
+      "publisher": { "@id": "https://arthavi.com/#organization" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }))
+    }
+  ]
+});
+---
+<Layout
+  title={seo.title}
+  description={seo.description}
+  keywords="arthavi business, mfd client portfolio dashboard, mutual fund distributor software india, advisor client portfolio view, client consent portfolio sharing"
+  schema={schema}
+  breadcrumb={{
+    items: [
+      { name: "Home", url: "https://arthavi.com/" },
+      { name: "Arthavi Business", url: "https://arthavi.com/business/" }
+    ]
+  }}
+>
+
+<main class="container">
+  <section class="page-header fade-in" style="text-align: center; padding: 4rem 0 1.5rem; margin-top: 31px;">
+    <p style="font-size: 0.82rem; color: var(--lt-green3, #10B981); font-weight: 600; margin-bottom: 0.5rem; display: inline-flex; gap: 0.4rem; background: rgba(16, 185, 129, 0.1); padding: 0.25rem 0.75rem; border-radius: 999px; border: 1px solid rgba(16, 185, 129, 0.2);">
+      For mutual fund distributors and advisors
+    </p>
+    <h1>Arthavi Business</h1>
+    <p class="text-muted" style="max-width: 680px; margin: 1rem auto 0;">One dashboard for the portfolios your clients choose to share with you: read-only, with their consent, across their whole family.</p>
+    <div style="margin-top: 2rem;">
+      <a href={APP} class="btn btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem;">Start 2-day free trial</a>
+      <p style="margin-top: 0.9rem; font-size: 0.9rem; color: var(--text-muted);">Already have a business account? <a href={APP} style="color: var(--lt-violet, #a78bfa); font-weight: 600;">Log in</a></p>
+    </div>
+  </section>
+
+  <div class="aeo-answer-block fade-in" style="max-width: 780px; margin: 0 auto 3rem; padding: 1.5rem; border-radius: 16px; background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.2);">
+    <p style="margin: 0; font-size: 1.05rem; line-height: 1.7; color: var(--text-body);">
+      <strong style="color: var(--text-head);">Arthavi stays free for investors.</strong>
+      Arthavi Business is a separate, paid dashboard for advisors. Your clients keep using Arthavi free and decide what to share with you.
+    </p>
+  </div>
+
+  <article class="prose fade-in delay-100" style="max-width: 900px; margin: 0 auto;">
+    <h2>How it works</h2>
+    <ol>
+      {steps.map(([t, d]) => (<li><strong>{t}.</strong> {d}</li>))}
+    </ol>
+
+    <h2>What you get</h2>
+    <div class="compare-table-wrap" style="margin: 2rem 0;">
+      <table class="compare-table">
+        <tbody>
+          {features.map(([k, v]) => (<tr><td><strong>{k}</strong></td><td>{v}</td></tr>))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="plans">Plans</h2>
+    <p>Monthly or annual (2 months free). No GST is charged at present. Every plan starts with a 2-day free trial.</p>
+    <div class="compare-table-wrap" style="margin: 2rem 0;">
+      <table class="compare-table">
+        <thead><tr><th>Plan</th><th>Monthly</th><th>Annual</th><th>Client households</th><th>Advisor seats</th></tr></thead>
+        <tbody>
+          {plans.map((p) => (
+            <tr><td><strong>{p.name}</strong><br /><small>{p.who}</small></td><td>{p.price}</td><td>{p.annual}</td><td>{p.households}</td><td>{p.seats}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p>Enterprise adds custom limits and removes "Powered by Arthavi" from reports. <a href="/contact/">Contact us</a> for Enterprise.</p>
+
+    <div style="text-align: center; margin: 3rem 0;">
+      <a href={APP} class="btn btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem;">Start 2-day free trial</a>
+    </div>
+
+    <section id="faq" style="margin-top: 4rem;">
+      <h2>Frequently Asked Questions</h2>
+      {faqs.map(f => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+    </section>
+
+    <nav style="margin-top: 3rem; padding: 1.5rem; border-radius: 16px; background: rgba(var(--lt-fg-rgb, 255,255,255),0.03); border: 1px solid rgba(var(--lt-fg-rgb, 255,255,255),0.06);">
+      <ul style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; padding: 0;">
+        <li><a href="/business/terms/">Business Terms</a></li>
+        <li><a href="/business/refund-policy/">Cancellation &amp; Refund Policy</a></li>
+        <li><a href="/business/privacy/">Business Privacy Policy</a></li>
+        <li><a href="/help/share-portfolio-with-advisor/">For investors: share with your advisor</a></li>
+      </ul>
+    </nav>
+  </article>
+</main>
+
+</Layout>

@@ -1,0 +1,69 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const seo = {
+  title: "Arthavi Business Privacy Policy",
+  description: "What Arthavi Business collects about advisors and firms, how client consent works, and how shared portfolio data is protected.",
+};
+---
+<Layout title={seo.title} description={seo.description} noindex>
+    <main class="container">
+        <div class="page-header fade-in">
+            <h1>Arthavi Business Privacy Policy</h1>
+            <p class="text-muted">Last Updated: December 21, 2026</p>
+        </div>
+
+        <article class="prose fade-in delay-100">
+            <p>This policy covers <a href="/business/">Arthavi Business</a>. It adds to the main
+                <a href="/privacy/">Arthavi Privacy Policy</a>, which continues to apply to every Arthavi account,
+                including investors who share their portfolio with an advisor.</p>
+
+            <h2>1. What we collect from advisors and firms</h2>
+            <ul>
+                <li>Your Arthavi account details (name and email) and your firm's name, brand colour and uploaded logo.</li>
+                <li>Your team: who is invited, their role and which clients are assigned to them.</li>
+                <li>Billing records: plan, dates, amounts, refunds and Razorpay references. Card and UPI details are
+                    handled by Razorpay; Arthavi never sees or stores them.</li>
+                <li>An access history of actions in your business account (invitations, consents, portfolio views,
+                    report downloads, team and plan changes).</li>
+            </ul>
+
+            <h2>2. Client data and consent</h2>
+            <ul>
+                <li>An advisor sees a client's portfolio only after the client accepts the invitation in their own
+                    Arthavi account and chooses which family profiles to share.</li>
+                <li>We keep a record of each consent (time, the profiles shared, the consent version, and the IP address
+                    and browser it came from) as proof for the client and the advisor.</li>
+                <li>Advisors see portfolio figures only: holdings, values, gains and allocation. They never see the
+                    client's password, uploaded statements or PAN documents, and cannot make changes.</li>
+                <li>Arthavi does not copy client portfolios into the firm's account. Figures are read live from the
+                    client's own account each time, so when the client stops sharing, access ends immediately.</li>
+            </ul>
+
+            <h2>3. How we use it</h2>
+            <p>Only to run Arthavi Business: showing shared portfolios to the right people in your firm, sending
+                invitations and service emails, billing, preventing misuse and meeting legal obligations. We do not
+                sell data, show ads, or use client portfolio data to market anything to your clients.</p>
+
+            <h2>4. Who else sees it</h2>
+            <p>Your firm's members see the clients they are allowed to see by their role. Service providers that run
+                the platform (cloud hosting, email delivery and Razorpay for payments) process data on our behalf
+                under contract. We disclose data to authorities only where the law requires it.</p>
+
+            <h2>5. Retention</h2>
+            <p>Business account data is kept while the account is open. Billing and consent records and the access
+                history are kept after an account closes for as long as needed for accounting, tax and dispute
+                purposes. A client's own portfolio data stays in their Arthavi account under the main Privacy Policy.</p>
+
+            <h2>6. Your choices</h2>
+            <ul>
+                <li>Investors can see and stop each advisor's access in Arthavi under Settings → Advisors with access.</li>
+                <li>Firm owners can remove team members and cancel the subscription at any time.</li>
+                <li>To access, correct or delete your data, email us at the address below.</li>
+            </ul>
+
+            <h2>7. Contact</h2>
+            <p>Privacy questions: <a href="mailto:arthaviapp@gmail.com">arthaviapp@gmail.com</a>.</p>
+        </article>
+    </main>
+</Layout>

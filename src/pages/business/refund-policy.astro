@@ -1,0 +1,82 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// Matches the app's billing rules (arthavi/backend/app/services/business_billing.py): 2-day trial, cancel ends access
+// at once, refund = unused share of the current payment minus the payment gateway fee.
+const seo = {
+  title: "Cancellation & Refund Policy | Arthavi Business",
+  description: "How the Arthavi Business free trial, cancellation and refunds work for advisor subscriptions.",
+};
+---
+<Layout title={seo.title} description={seo.description} noindex>
+    <main class="container">
+        <div class="page-header fade-in">
+            <h1>Cancellation &amp; Refund Policy: Arthavi Business</h1>
+            <p class="text-muted">Last Updated: December 21, 2026</p>
+        </div>
+
+        <article class="prose fade-in delay-100">
+            <p>This policy applies only to paid <a href="/business/">Arthavi Business</a> subscriptions bought by
+                advisors and firms. Arthavi for investors is free and has nothing to refund. These rules form part of
+                the <a href="/business/terms/">Arthavi Business Terms</a>.</p>
+
+            <h2>1. Free trial</h2>
+            <ul>
+                <li>Each firm's first subscription starts with a <strong>2-day free trial</strong> of the chosen plan.</li>
+                <li>You set up AutoPay (card or UPI) with our payment partner Razorpay when the trial starts. You pay
+                    ₹0 that day. Your bank may show a ₹5 verification charge, which Razorpay refunds automatically.</li>
+                <li>Unless you cancel during the trial, the plan price is charged when the trial ends and then on each
+                    renewal date.</li>
+                <li>If you cancel during the trial, nothing is charged and access ends at once.</li>
+                <li>A firm gets the trial once. Buying again after cancelling is charged straight away.</li>
+            </ul>
+
+            <h2>2. Cancelling a paid subscription</h2>
+            <ul>
+                <li>The firm's owner can cancel at any time in the app: <strong>Arthavi Business → Settings → Plan →
+                    Cancel subscription</strong>. The app shows the exact refund before you confirm.</li>
+                <li>Cancelling stops all future charges and ends access to client portfolios <strong>immediately</strong>.
+                    Your clients stay connected to their own Arthavi accounts.</li>
+            </ul>
+
+            <h2>3. How the refund is calculated</h2>
+            <p>We refund the unused part of your most recent payment, minus the payment gateway fee:</p>
+            <p><strong>Refund = amount paid × (time left in the paid period ÷ length of the paid period) − payment
+                gateway fee</strong></p>
+            <ul>
+                <li>The payment gateway fee is the fee Razorpay charged on that payment, including the GST on its fee
+                    (typically about 2–2.5% of the payment). It is deducted once, not pro rata.</li>
+                <li>If the unused amount is less than the fee, no refund is due.</li>
+                <li>Example: you paid ₹1,999 for a month and cancel with 20 of 30 days left. Unused amount ₹1,332.67;
+                    if the gateway fee was ₹47.18, the refund is ₹1,285.49.</li>
+                <li>Earlier payments for periods that have already ended are not refunded.</li>
+            </ul>
+
+            <h2>4. When you receive it</h2>
+            <p>Refunds go back to the original payment method and normally reach you in 5–7 working days, depending on
+                your bank. If an automatic refund cannot be started, we process it manually within 5 working days of
+                the cancellation.</p>
+
+            <h2>5. Other cases</h2>
+            <ul>
+                <li><strong>Plan changes</strong> take effect when your current paid period ends; the difference for
+                    the current period is not refunded or charged.</li>
+                <li><strong>Failed renewals</strong>: if an automatic payment fails, access continues for a 7-day grace
+                    period so you can update your payment method.</li>
+                <li><strong>Enterprise</strong> and other plans arranged directly with Arthavi follow the terms agreed
+                    in writing.</li>
+                <li>If we suspend a firm for breaching the Business Terms, any refund is at our discretion.</li>
+                <li>Charges made in error (for example a duplicate payment) are refunded in full.</li>
+            </ul>
+
+            <h2>6. Taxes</h2>
+            <p>Arthavi does not charge GST on Arthavi Business at present. Prices shown in the app are the amounts
+                charged.</p>
+
+            <h2>7. Contact</h2>
+            <p>For billing questions or a refund that has not arrived, email
+                <a href="mailto:arthaviapp@gmail.com">arthaviapp@gmail.com</a> with your firm name and the Razorpay
+                payment reference shown under Settings → Plan → Payments.</p>
+        </article>
+    </main>
+</Layout>

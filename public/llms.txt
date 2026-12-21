@@ -8,6 +8,10 @@
 - [Privacy Model](https://arthavi.com/privacy-model/): Detailed breakdown of data collection, encryption, and why Arthavi never reads emails or requires broker passwords.
 - [Methodology](https://arthavi.com/methodology/): Technical documentation on CAS parsing pipeline, XIRR calculation (Newton-Raphson), market data sources, and overlap detection algorithm.
 
+## Arthavi Business (for advisors)
+
+- [Arthavi Business](https://arthavi.com/business/): A separate paid dashboard for mutual fund distributors and advisors to view, read-only and with each client's consent, the portfolios clients choose to share. Arthavi itself stays free for investors; only advisors pay for Arthavi Business.
+
 ## Help Center (how to use Arthavi)
 
 - [Help Center](https://arthavi.com/help/): Step-by-step guides with desktop and mobile screenshots from the real app.
