@@ -4,7 +4,7 @@ description: Add your shares to Arthavi from a broker holdings statement or trad
 summary: Go to **Holdings → Stocks → Import Portfolio**. For the quickest start, upload your broker's **Holdings Statement** (.xlsx or .csv). For full buy and sell history, XIRR and capital gains, open the **Tradebook Orders** tab and upload your tradebook instead. No broker login is needed.
 category: getting-started
 order: 2
-updated: 2026-12-15
+updated: 2026-12-23
 appPath: /holdings/stocks
 keywords:
   - import stocks
@@ -33,6 +33,10 @@ steps:
 faq:
   - q: Holdings Statement or Tradebook, which should I use?
     a: "A Holdings Statement is fastest and shows current quantity and average price. A Tradebook has every buy and sell date, which Arthavi needs for accurate XIRR and capital gains. You can start with holdings and add the tradebook later, in either order. Your shares are not counted twice: the tradebook's dated trades replace the holdings entry for those stocks, and the holdings file still decides how many shares you hold."
+  - q: Which average price is used if I have both trades and a holdings file?
+    a: "If your trades add up to the same number of shares as the file, Arthavi keeps the average price from your trades. If they don't, it uses the average price in the file."
+  - q: Does my performance chart change when I add older trades?
+    a: Yes. When you add, edit or import trades with a past date, Arthavi works out the saved daily values again from that date. It runs in the background and usually takes a few minutes. Shares added from a holdings file count from the day you upload it, because the file has no purchase dates.
   - q: Do I need to give my broker login or password?
     a: No. You only upload a file you downloaded yourself. Arthavi never asks for broker credentials.
   - q: I have two demat accounts. Can I import both?
