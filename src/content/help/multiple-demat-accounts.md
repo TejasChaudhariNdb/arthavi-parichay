@@ -4,7 +4,7 @@ description: Import holdings from Zerodha, Groww, Upstox and other demat account
 summary: When you import a broker holdings file in **Holdings → Stocks → Import Portfolio**, Arthavi asks **Which demat account is this file from?** Pick the account the file belongs to, or **New demat account** and give it a broker and a name such as Self or Trading. A file only replaces the stocks of its own account. If you answer **Yes, same account** for a file from a different broker, the stocks missing from that file are removed, so pick **No, a different account** for a second broker.
 category: holdings
 order: 26
-updated: 2026-12-15
+updated: 2026-12-26
 appPath: /holdings/stocks
 keywords:
   - multiple demat accounts
@@ -35,7 +35,7 @@ faq:
   - q: Does Arthavi need my demat client ID or BO ID?
     a: No. You name each account yourself. Arthavi matches a file to an account by the stocks they have in common, and you confirm it.
   - q: I import a tradebook, not holdings. Does this apply?
-    a: A tradebook adds trades; it doesn't replace holdings. The account question appears when you upload a holdings file.
+    a: A tradebook adds trades; it doesn't replace holdings. On the check screen you can pick the demat account the trades are from. This is optional; leave it on **Not sure** if you don't know.
 related:
   - import-stocks-tradebook
   - how-portfolio-updates
