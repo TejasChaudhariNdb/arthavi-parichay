@@ -35,6 +35,8 @@ steps:
   - name: Try a sale with What if?
     text: Tap **What if?** to see what you would get if you sold at a price and date you choose, and how the same money would have done in the Nifty 50.
 faq:
+  - q: How do I keep my home loan balance up to date?
+    a: Click **EMI / Loan** on the property and enter **Loan left** with its **As on** date from your bank. The balance then goes down after each EMI. For extra payments, rate changes and the full schedule, open the loan from the **Loans** page.
   - q: Where does the property's market value come from?
     a: You enter it. Update it when you get a better estimate, for example from recent sales near you.
   - q: Why is my Net return different from the price gain?

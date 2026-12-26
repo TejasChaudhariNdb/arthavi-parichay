@@ -49,7 +49,13 @@ steps:
     text: Open the loan, click **Close loan** and enter the date and any closing charge.
 faq:
   - q: Where do I add my home loan?
-    a: If the property is on your **Real Estate** page, add the loan there so it isn't counted twice. Use **Home loan (no property added)** only when the property isn't in Arthavi.
+    a: If the property is on your **Real Estate** page, add the loan there so it isn't counted twice. It also shows on the **Loans** page. Click the property's name there to see its schedule, record an extra payment or try **What if I pay extra?**. Use **Home loan (no property added)** only when the property isn't in Arthavi.
+  - q: Why does my property's home loan balance never go down?
+    a: You entered the loan left without a date. Open the loan from the **Loans** page, click **Update balance** and enter what your bank shows and its date. From then on the balance goes down after each EMI. If you never entered a loan left, Arthavi works the balance out from the loan terms.
+  - q: Is an extra payment on a property loan also in the property's cash flow?
+    a: Yes, it is one entry shown in both places, so it is counted once. If you remove it in one place, it is removed in the other. The same goes for the last payment and any charge when you close the loan.
+  - q: I closed a property loan by mistake. How do I undo it?
+    a: Open the property's **Cash flow** and delete the closing payment and any **Loan closing charge**. Then open the loan and remove the ₹0 balance under **Bank balances**.
   - q: Do loans reduce my net worth?
     a: Yes. Home shows your loans and your net worth after loans.
   - q: Does the outstanding amount go down on its own each month?
