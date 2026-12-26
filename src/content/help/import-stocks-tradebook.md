@@ -4,7 +4,7 @@ description: Add your shares to Arthavi from a broker holdings statement or trad
 summary: Go to **Holdings → Stocks → Import Portfolio**. For the quickest start, upload your broker's **Holdings Statement** (.xlsx or .csv). For full buy and sell history, XIRR and capital gains, open the **Tradebook Orders** tab and upload your tradebook instead. No broker login is needed.
 category: getting-started
 order: 2
-updated: 2026-12-23
+updated: 2026-12-26
 appPath: /holdings/stocks
 keywords:
   - import stocks
@@ -42,11 +42,15 @@ faq:
   - q: I have two demat accounts. Can I import both?
     a: Yes. Upload the holdings file from each account. After the first one, choose **Upload another account**.
   - q: My bonus shares are missing after a tradebook import.
-    a: Bonus shares are credited to your demat account, not bought, so they never appear in a tradebook. Click **Reconcile Demat** and upload your demat holdings statement to add them.
+    a: Bonus shares are credited to your demat account, not bought, so they never appear in a tradebook. Click **Reconcile Demat** and upload your demat holdings statement. If a known bonus or split explains the exact number of extra shares, tick it to add them at ₹0 cost.
+  - q: Reconcile Demat says "Shares differ. Is a purchase missing?" What do I do?
+    a: Your broker shows more shares than your trades add up to, and no bonus or split explains the number. Arthavi does not add them as free shares, because that would make your profit look too high. Add the missing purchase, or import the older tradebook that has it.
   - q: Can I upload Excel files?
     a: Yes, .xlsx and .csv both work, and you can upload several files together, even a mix of both.
   - q: What if I upload the same tradebook twice?
-    a: Nothing is added twice. Trades that are already in Arthavi show as already added and are skipped.
+    a: Nothing is added twice. Trades that are already in Arthavi show as already added and are skipped. If you made several equal trades on one day, Arthavi counts them. With three in the file and two already saved, one is added.
+  - q: It says my file has more than one client code. Why?
+    a: The file has trades of more than one person, so Arthavi stops instead of mixing them. Make one file for each person and import each into their own profile.
   - q: It says a file could not be read. What do I do?
     a: Arthavi tells you which columns it could not find, such as Quantity or Price. Make sure you downloaded the tradebook, not the holdings or P&L report. Or click the sample tradebook link, copy your trades into it, and upload that.
   - q: What columns does a custom sheet need?
