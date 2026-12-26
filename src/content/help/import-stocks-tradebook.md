@@ -45,6 +45,8 @@ faq:
     a: Bonus shares are credited to your demat account, not bought, so they never appear in a tradebook. Click **Reconcile Demat** and upload your demat holdings statement. If a known bonus or split explains the exact number of extra shares, tick it to add them at ₹0 cost.
   - q: Reconcile Demat says "Shares differ. Is a purchase missing?" What do I do?
     a: Your broker shows more shares than your trades add up to, and no bonus or split explains the number. Arthavi does not add them as free shares, because that would make your profit look too high. Add the missing purchase, or import the older tradebook that has it.
+  - q: Reconcile Demat shows fewer shares at my broker. What do I do?
+    a: A sale is probably missing. Add the sale, or import the tradebook that has it, so your profit and tax are right. If you tick the row instead, Arthavi only lowers the count to your broker's number and records no sale.
   - q: Can I upload Excel files?
     a: Yes, .xlsx and .csv both work, and you can upload several files together, even a mix of both.
   - q: What if I upload the same tradebook twice?
