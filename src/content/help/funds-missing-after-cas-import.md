@@ -4,7 +4,7 @@ description: Why a fund or folio doesn't show after you upload a CAS to Arthavi,
 summary: A fund is usually missing because the CAS didn't contain it. Check four things. Was the **Period** on the CAMS or KFintech form long enough to cover your first purchase? Is the folio registered with the email you requested the CAS for? Is it a **Detailed** CAS, not Summary? And is the fund in another family member's name, so it belongs in their profile? Request a new Detailed CAS that covers it and upload it. Arthavi skips transactions it already has.
 category: getting-started
 order: 5
-updated: 2026-12-15
+updated: 2026-12-26
 appPath: /holdings/mutual-funds
 keywords:
   - fund missing
@@ -36,6 +36,8 @@ faq:
     a: Arthavi has the fund but no purchase for it, usually because the purchase is outside the CAS period. Upload a CAS that covers the purchase date.
   - q: A fund I sold long ago still affects my returns. Is that right?
     a: Yes. Funds you fully redeemed stay in your history so their past returns count in your overall XIRR. They don't count in today's value.
+  - q: I uploaded an older CAS and a fund was left out. How do I add it?
+    a: Upload the same CAS again and choose **Re-import this statement**. Tick the fund in the list of funds left out, then add it.
   - q: Can I add the missing fund by hand?
     a: Yes. On **Holdings → Mutual Funds**, click **Buy / Sell** and enter the fund, date, amount and units. Prefer a CAS when you can, because it brings every transaction.
 related:
