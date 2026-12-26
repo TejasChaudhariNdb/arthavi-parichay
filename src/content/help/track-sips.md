@@ -27,7 +27,7 @@ steps:
   - name: Check each SIP
     text: Each card shows the fund, folio, how often it debits (daily, weekly or a day of the month), the next and last debit dates, and installments recorded so far. SIPs found in your CAS are marked **Auto-detected**.
   - name: Turn on reminders or stop a SIP
-    text: Tap **Remind 3d before** to choose when and how to be reminded. You can pick the bell in the app, a phone notification or an email. For phone notifications, allow notifications for Arthavi on your phone or browser. Emails don't go out if you unsubscribed from all Arthavi emails. When you stop a SIP with your fund house, tap **Stop** so it leaves your monthly commitment. **Resume** brings it back.
+    text: Tap **Remind 3d before** to choose when and how to be reminded. You can pick the bell in the app, a phone notification or an email. For phone notifications, allow notifications for Arthavi on your phone or browser. If several SIPs are due, you get one reminder that lists them together. Emails don't go out if you unsubscribed from all Arthavi emails. When you stop a SIP with your fund house, tap **Stop** so it leaves your monthly commitment. **Resume** brings it back.
   - name: Add a SIP by hand
     text: If a new SIP hasn't reached your CAS yet, tap **Add SIP**. Enter the scheme, amount, frequency (Monthly, Weekly or Daily) and debit day. Folio, fund house and notes are optional. After your next CAS import, tap **Sync from CAS** to refresh the list.
     shot: sips-add
