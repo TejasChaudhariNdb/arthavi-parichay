@@ -1,7 +1,7 @@
 ---
 // On /business/ pages the calls to action are for advisors (Arthavi Business), not the free investor app.
 const biz = Astro.url.pathname.startsWith('/business');
-const APP = biz ? 'https://app.arthavi.com/business' : 'https://app.arthavi.com/register';
+const APP = biz ? 'https://business.arthavi.com/business' : 'https://app.arthavi.com/register';
 ---
 <header>
     <div class="container header-inner">
