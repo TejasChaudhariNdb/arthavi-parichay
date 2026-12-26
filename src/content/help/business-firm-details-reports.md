@@ -14,7 +14,7 @@ keywords:
   - euin on report
 steps:
   - name: Add your firm details
-    text: 'Go to **Settings → Firm and branding**. Enter your ARN (e.g. ARN-12345) or SEBI RIA number (INA…), EUIN if you have one, your mobile or WhatsApp number and city. Tap **Save changes**.'
+    text: 'Go to **Settings → Firm and branding**. Choose your **Firm type**: mutual fund distributor or SEBI-registered investment adviser. Your clients then see the right word. Enter your ARN (e.g. ARN-12345) or SEBI RIA number (INA…), EUIN if you have one, your mobile or WhatsApp number and city. Tap **Save changes**.'
   - name: Add your logo and colour
     text: 'Tick **Use my logo and colour**, tap **Upload** under **Logo** (PNG or JPEG, up to 1 MB; square works best; it is saved at once) and pick a **Brand colour**. Tap **Save changes**.'
   - name: Download or share a report
