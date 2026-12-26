@@ -4,7 +4,7 @@ description: Download your family's holdings and transactions from Arthavi as on
 summary: Go to **Settings → Download portfolio**, or click **Export** on the **Transactions** page. Pick the family members (or **All family**) and the assets (or **Everything**), then click **Download Excel**. You get one Excel file with a sheet for each asset, and every row shows which family member it belongs to. A PDF download is not available yet.
 category: account
 order: 41
-updated: 2026-12-15
+updated: 2026-12-26
 appPath: /profile
 keywords:
   - download portfolio
@@ -25,8 +25,10 @@ steps:
     text: Under **Family members**, keep **All family** or pick the people you want. Under **What to include**, keep **Everything** or pick assets such as **Mutual Funds**, **Stocks & ETFs**, **MF & Stock Transactions**, **Fixed Income**, **Gold**, **NPS**, **Insurance**, **Real Estate**, **PMS & AIF** or **Loans**.
     shot: export-dialog
   - name: Download
-    text: Click **Download Excel**. The file has one sheet per asset, and each row is labelled with the family member it belongs to.
+    text: Click **Download Excel**. The file has one sheet per asset, and each row is labelled with the family member it belongs to. **Loans** includes home loans linked to a property, and **Insurance** shows the fund value of ULIPs and endowment plans.
 faq:
+  - q: Why does a sheet say "not in net worth"?
+    a: You switched that asset off for net worth, so Arthavi leaves it out of your total. The file still lists it, so you have the full record.
   - q: Can I download a PDF?
     a: Not yet. The download is an Excel file. You can open it in Excel or Google Sheets and save or print it as a PDF.
   - q: Can I download only one family member's holdings, such as the HUF?
