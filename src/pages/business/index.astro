@@ -5,7 +5,7 @@ import Layout from '../../layouts/Layout.astro';
 // says so first, and its schema has no prices (so search results for Arthavi itself keep showing "free").
 // Prices mirror the admin-managed plan catalogue (admin → Arthavi Business → Plans): update here when they change.
 const lastUpdated = '2026-12-21';
-const APP = 'https://app.arthavi.com/business';
+const APP = 'https://business.arthavi.com/business';
 const seo = {
   title: "Arthavi Business: Client Portfolio Dashboard for Advisors",
   description: "See the portfolios your clients choose to share: mutual funds, stocks, gold and deposits, read-only, with consent. Try free for 1 day, no card. Free for investors.",
@@ -13,15 +13,15 @@ const seo = {
 
 const steps = [
   ["Create your firm", "Sign up with your email or Google and name your firm. Your 1-day free trial starts at once, no card needed."],
-  ["Invite clients", "Send each client a private link. They sign in to Arthavi (free) and choose which family profiles to share."],
-  ["Follow their portfolios", "See every connected family in one dashboard: values, holdings, allocation and who needs a review."],
+  ["Invite clients", "Send each client a private link. They sign in to Arthavi (free) and choose which family members to share."],
+  ["Follow their portfolios", "See every connected client in one dashboard: values, holdings, allocation and who needs a review."],
 ];
 
 const features = [
-  ["Explicit client consent", "Clients approve access per family profile and can stop sharing at any time. Nothing is shared without their yes."],
+  ["Explicit client consent", "Clients approve access for each family member and can stop sharing at any time. Nothing is shared without their yes."],
   ["Read-only by design", "You see figures, never logins. No one can buy, sell or change anything from Arthavi Business."],
-  ["Whole-family view", "Mutual funds, stocks, gold, deposits and more for each shared profile, with value, gain and XIRR."],
-  ["Insights", "Connected families, total value under view, asset allocation and the clients whose data needs an update."],
+  ["Every member in one view", "Mutual funds, stocks, gold and deposits for each shared member, with value, gain and XIRR."],
+  ["Insights", "Connected clients, total value under view, asset allocation and the clients whose data needs an update."],
   ["PDF reports with your brand", "Download a client report with your logo and colour, marked Powered by Arthavi."],
   ["Team and roles", "Invite advisors and admins, assign clients to them; each advisor sees only their own clients."],
   ["Access history", "Every invitation, consent, view and change is logged for your compliance records."],
@@ -41,7 +41,7 @@ const faqs = [
   { q: "How does the free trial work?", a: "Your firm gets 1 day free on the Growth plan as soon as you sign up, with no card. To continue, choose a plan and set up AutoPay with UPI or a card; nothing is charged until the trial ends, and you can cancel before then. Each firm gets one trial." },
   { q: "Will Arthavi contact or sell to my clients?", a: "No. Your clients stay yours. Arthavi never sells products to, advises or contacts your clients, and never shares their data with anyone they did not choose." },
   { q: "What happens if I cancel?", a: "Cancel any time from Settings → Plan. During the trial nothing is charged. After a payment, access ends at once and the unused days are refunded, minus the payment gateway fee, to your original payment method." },
-  { q: "What counts as one client family?", a: "One investor and the family members they choose to share with you (spouse, children, parents) count as one family." },
+  { q: "What counts as one client?", a: "One investor and the family members they choose to share with you (spouse, children, parents) count as one client." },
   { q: "Can I see my clients' passwords or trade for them?", a: "No. Arthavi Business is read-only. You never see logins, PAN documents or statements, and nothing can be bought, sold or changed." },
   { q: "Is GST charged?", a: "No GST is charged at present. The price shown is what you pay." },
 ];
@@ -118,7 +118,7 @@ const schema = JSON.stringify({
     <p>Monthly or annual (2 months free). No GST is charged at present. Every firm starts with a 1-day free trial, no card needed.</p>
     <div class="compare-table-wrap" style="margin: 2rem 0;">
       <table class="compare-table">
-        <thead><tr><th>Plan</th><th>Monthly</th><th>Annual</th><th>Client families</th><th>Advisor seats</th></tr></thead>
+        <thead><tr><th>Plan</th><th>Monthly</th><th>Annual</th><th>Clients</th><th>Advisor seats</th></tr></thead>
         <tbody id="biz-plans">
           {plans.map((p) => (
             <tr><td><strong>{p.name}</strong><br /><small>{p.who}</small></td><td>{p.price}</td><td>{p.annual}</td><td>{p.households}</td><td>{p.seats}</td></tr>

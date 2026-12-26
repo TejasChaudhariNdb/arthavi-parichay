@@ -82,7 +82,7 @@ const schema = JSON.stringify({
 
     <div class="aeo-answer-block help-answer">
       <p set:html={inlineMd(a.summary)} />
-      {a.appPath && <a class="btn btn-primary help-open" href={`https://app.arthavi.com${a.appPath}`}>Open in Arthavi</a>}
+      {a.appPath && <a class="btn btn-primary help-open" href={`https://${a.category === 'business' ? 'business' : 'app'}.arthavi.com${a.appPath}`}>Open in Arthavi</a>}
     </div>
 
     <h2>Steps</h2>
