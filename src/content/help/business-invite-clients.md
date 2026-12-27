@@ -4,7 +4,7 @@ description: Invite a client from Arthavi Business with their name and mobile, s
 summary: 'In Arthavi Business, open **Clients → Add client**, enter the client''s name and mobile (email is optional) and tap **Make invite link**. Choose **English** or **हिन्दी** and tap **Open WhatsApp**: it opens their chat with a ready message. The client opens the link, creates a free Arthavi account (or logs in), picks which family members to share and agrees. They then appear as **Active** in Clients. Links work once, for 7 days. If a connected client has not added any investments yet, open them and tap **Send the steps on WhatsApp**.'
 category: business
 order: 2
-updated: 2026-12-26
+updated: 2026-12-27
 appPath: /business/clients
 keywords:
   - invite client arthavi business
@@ -18,7 +18,7 @@ steps:
   - name: Send it on WhatsApp
     text: 'Pick **English** or **हिन्दी** for the message, check it, and tap **Open WhatsApp**. With a mobile number, WhatsApp opens that client''s chat directly. You can also copy the link.'
   - name: The client agrees
-    text: 'The client sees your firm name, ARN and city, what you will see (read-only) and what you will not, ticks the family members to share and taps **Share portfolio**. You see nothing before they agree, and they can stop sharing any time.'
+    text: 'The client sees your firm name, ARN and city, what you will see (read-only) and what you will not, ticks the family members to share, chooses whether to add loans and insurance, and taps **Share portfolio**. You see nothing before they agree, and they can stop sharing any time.'
   - name: Follow up
     text: 'In **Clients**, an invited client shows **Invited**; open the **⋮** menu and choose **Send again** for a fresh link (the old one stops working) or **Cancel invitation**. For an active client the same menu has **Stop access**. If a client is Active but their portfolio is empty, open them and tap **Send the steps on WhatsApp** to send step-by-step CAS import help.'
 faq:
