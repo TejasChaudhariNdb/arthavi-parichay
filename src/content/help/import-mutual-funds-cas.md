@@ -4,7 +4,7 @@ description: Import every mutual fund folio into Arthavi from a CAMS or KFintech
 summary: Request a **Detailed** CAS from CAMS or KFintech for the period Jan 2000 to today and set any password you like. Then in Arthavi go to **Holdings → Mutual Funds → Import CAS**, pick the family member, choose the PDF, type the same password and click **Import Portfolio**. All folios and transactions load in under a minute.
 category: getting-started
 order: 1
-updated: 2026-12-26
+updated: 2026-12-27
 appPath: /holdings/mutual-funds
 keywords:
   - import cas
@@ -39,6 +39,8 @@ faq:
     a: No. Arthavi skips transactions it already has. Upload a fresh CAS every month or two to bring your funds up to date.
   - q: I have funds under two email addresses. What should I do?
     a: Request a CAS for each email and upload both into the same profile. Statements with the same PAN merge into one portfolio without duplicates.
+  - q: My CAS has funds of my whole family. What should I do?
+    a: Download a separate CAS for each person's PAN and upload each one to that person's own profile. If a file has several PANs, Arthavi warns you before importing, because **Import anyway** puts everyone's funds into the one profile you chose.
   - q: Can I upload an older CAS after a newer one?
     a: Yes. Arthavi adds missing old transactions to the funds you have. Funds that still had units in the older CAS but aren't in Arthavi are left out, because you may have sold them since. They are listed after the import, so tick any you still hold and add them.
   - q: Is there a file size limit?
