@@ -82,7 +82,9 @@ const schema = JSON.stringify({
 
     <div class="aeo-answer-block help-answer">
       <p set:html={inlineMd(a.summary)} />
-      {a.appPath && <a class="btn btn-primary help-open" href={`https://${a.category === 'business' ? 'business' : 'app'}.arthavi.com${a.appPath}`}>Open in Arthavi</a>}
+      {a.category === 'business'
+        ? <p style="margin-top: 1rem;"><strong>Arthavi Business is not open for new firms yet.</strong> This guide is for when it opens. <a href="/contact/">Contact us</a> and we will tell you when.</p>
+        : a.appPath && <a class="btn btn-primary help-open" href={`https://app.arthavi.com${a.appPath}`}>Open in Arthavi</a>}
     </div>
 
     <h2>Steps</h2>

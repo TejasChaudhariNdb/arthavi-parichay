@@ -4,15 +4,16 @@ import Layout from '../../layouts/Layout.astro';
 // Arthavi Business is a separate paid product for advisors. Arthavi for investors stays free: this page
 // says so first, and its schema has no prices (so search results for Arthavi itself keep showing "free").
 // Prices mirror the admin-managed plan catalogue (admin → Arthavi Business → Plans): update here when they change.
-const lastUpdated = '2026-12-21';
-const APP = 'https://business.arthavi.com/business';
+const lastUpdated = '2026-12-27';
+// Sign-up is closed until business.arthavi.com is live, so the buttons go to the contact page.
+const APP = '/contact/';
 const seo = {
   title: "Arthavi Business: Client Portfolio Dashboard for Advisors",
-  description: "See the portfolios your clients choose to share: mutual funds, stocks, gold and deposits, read-only, with consent. Try free for 1 day, no card. Free for investors.",
+  description: "See the portfolios your clients choose to share: mutual funds, stocks, gold and deposits, read-only, with consent. New sign-ups open soon. Free for investors.",
 };
 
 const steps = [
-  ["Create your firm", "Sign up with your email or Google and name your firm. Your 1-day free trial starts at once, no card needed."],
+  ["Create your firm", "New sign-ups open soon. Contact us and we will tell you when you can create your firm."],
   ["Invite clients", "Send each client a private link. They sign in to Arthavi (free) and choose which family members to share."],
   ["Follow their portfolios", "See every connected client in one dashboard: values, holdings, allocation and who needs a review."],
 ];
@@ -38,7 +39,7 @@ const plans = [
 
 const faqs = [
   { q: "Is Arthavi still free for investors?", a: "Yes. Arthavi stays free for investors and their families, with no ads. Only advisors pay, for Arthavi Business. Your clients never pay to share their portfolio with you." },
-  { q: "How does the free trial work?", a: "Your firm gets 1 day free on the Growth plan as soon as you sign up, with no card. To continue, choose a plan and set up AutoPay with UPI or a card; nothing is charged until the trial ends, and you can cancel before then. Each firm gets one trial." },
+  { q: "How does the free trial work?", a: "Sign-ups are closed for now and open soon. Then your firm gets 1 day free on the Growth plan as soon as you sign up, with no card. To continue, choose a plan and set up AutoPay with UPI or a card; nothing is charged until the trial ends, and you can cancel before then. Each firm gets one trial." },
   { q: "Will Arthavi contact or sell to my clients?", a: "No. Your clients stay yours. Arthavi never sells products to, advises or contacts your clients, and never shares their data with anyone they did not choose." },
   { q: "What happens if I cancel?", a: "Cancel any time from Settings → Plan. During the trial nothing is charged. After a payment, access ends at once and the unused days are refunded, minus the payment gateway fee, to your original payment method." },
   { q: "What counts as one client?", a: "One investor and the family members they choose to share with you (spouse, children, parents) count as one client." },
@@ -86,8 +87,8 @@ const schema = JSON.stringify({
     <h1>Arthavi Business</h1>
     <p class="text-muted" style="max-width: 680px; margin: 1rem auto 0;">One dashboard for the portfolios your clients choose to share with you: read-only, with their consent, across their whole family.</p>
     <div style="margin-top: 2rem;">
-      <a href={APP} class="btn btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem;">Start free trial</a>
-      <p style="margin-top: 0.9rem; font-size: 0.9rem; color: var(--text-muted);">Already have a business account? <a href={APP} style="color: var(--lt-violet, #a78bfa); font-weight: 600;">Log in</a></p>
+      <a href={APP} class="btn btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem;">Contact us</a>
+      <p style="margin-top: 0.9rem; font-size: 0.9rem; color: var(--text-muted);">New sign-ups open soon. Contact us and we will tell you when.</p>
       <p style="margin-top: 0.4rem; font-size: 0.9rem; color: var(--text-muted);"><a href="/arthavi-business-guide.pdf" target="_blank" rel="noopener" style="color: var(--lt-violet, #a78bfa); font-weight: 600;">Download the Arthavi Business guide</a> (PDF, with screenshots)</p>
     </div>
   </section>
@@ -115,7 +116,7 @@ const schema = JSON.stringify({
     </div>
 
     <h2 id="plans">Plans</h2>
-    <p>Monthly or annual (2 months free). No GST is charged at present. Every firm starts with a 1-day free trial, no card needed.</p>
+    <p>Monthly or annual (2 months free). No GST is charged at present. New sign-ups open soon; every firm then starts with a 1-day free trial, no card needed.</p>
     <div class="compare-table-wrap" style="margin: 2rem 0;">
       <table class="compare-table">
         <thead><tr><th>Plan</th><th>Monthly</th><th>Annual</th><th>Clients</th><th>Advisor seats</th></tr></thead>
@@ -146,7 +147,7 @@ const schema = JSON.stringify({
     <p>Enterprise adds custom limits and removes "Powered by Arthavi" from reports. <a href="/contact/">Contact us</a> for Enterprise.</p>
 
     <div style="text-align: center; margin: 3rem 0;">
-      <a href={APP} class="btn btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem;">Start free trial</a>
+      <a href={APP} class="btn btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem;">Contact us</a>
       <a href="/arthavi-business-guide.pdf" target="_blank" rel="noopener" class="btn btn-secondary" style="padding: 1rem 2rem; font-size: 1.1rem; margin-left: 0.5rem;">Download the guide (PDF)</a>
     </div>
 
