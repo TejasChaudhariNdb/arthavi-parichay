@@ -1,10 +1,10 @@
 ---
 title: Is Arthavi Free and Is My Data Safe?
 description: Arthavi is free with no ads, and it is read-only, so it can't move your money. Here is what that means and how to lock the app.
-summary: Yes, Arthavi is free. Tracking, imports, family profiles, reports and Ask AI cost nothing, with no card, trial or ads. Ask AI allows 15 messages every 4 hours. Arthavi is read-only. It never connects to your broker, bank or fund house, so nobody can buy, sell or move money through it. You can also turn on **App lock** in Settings.
+summary: Yes, Arthavi is free. Tracking, imports, family profiles, reports and Ask AI cost nothing, with no card, trial or ads. Ask AI allows 15 messages every 4 hours. Arthavi is read-only. It never connects to your broker, bank or fund house, so nobody can buy, sell or move money through it. You can also turn on **App lock** and **Two-step login** in Settings.
 category: account
 order: 43
-updated: 2026-12-15
+updated: 2026-12-27
 keywords:
   - is arthavi free
   - price
@@ -23,6 +23,8 @@ steps:
     text: Go to **Settings**. Under your name you see how many AI chats you have left, for example **15 AI chats / 4 hrs**.
   - name: Lock the app
     text: In **Settings**, turn on **App lock** ("Face ID or fingerprint to open the app"). See [Settings](/help/settings-net-worth-privacy/).
+  - name: Add a second step to your login
+    text: Under **Security** in **Settings**, turn on **Two-step login**. See [Turn on two-step login](/help/two-step-login/).
 faq:
   - q: Is there a premium version?
     a: No. Every feature is free today. Arthavi may add optional paid features later, and core tracking will stay free. See [Pricing](/pricing/).

@@ -4,7 +4,7 @@ description: Invite advisors and admins to your Arthavi Business firm, assign cl
 summary: 'Open **Settings → Team** in Arthavi Business, enter a colleague''s email under **Invite a team member**, choose **Advisor** or **Admin** and tap **Invite**; they get a join link. Advisors see and invite only their own clients. Admins see every client, move clients between advisors, stop access and invite advisors. The owner also manages roles and can **Make owner** to hand over the firm. Each plan includes a number of seats (Starter 1, Growth 3, Firm 5). **Settings → Access history** shows every invitation, consent, view, report download and change.'
 category: business
 order: 5
-updated: 2026-12-26
+updated: 2026-12-27
 appPath: /business/settings/team
 keywords:
   - add advisor to firm
@@ -21,10 +21,13 @@ steps:
     text: 'In **Team**, choose a new role next to a person. The **⋮** menu beside them has **Remove** (their clients move to the owner) and, for an admin, **Make owner** to hand over the firm; you stay on as an admin.'
   - name: See who did what
     text: '**Settings → Access history** lists every invitation, client consent, portfolio view, report download and change, with who and when.'
+  - name: Protect your own login
+    text: 'Under **Settings → Security**, turn on **Two-step login** to ask for a 6-digit code after your password. Each team member turns it on for their own login. It also covers app.arthavi.com. See [Turn on two-step login](/help/two-step-login/).'
 faq:
   - q: I need more seats.
     a: 'Growth includes 3 seats and Firm 5. Change plan in Settings → Plan and billing, or talk to us for Enterprise.'
 related:
   - business-firm-details-reports
   - business-plans-billing
+  - two-step-login
 ---
