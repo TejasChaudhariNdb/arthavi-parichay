@@ -1,10 +1,10 @@
 ---
 title: How to Download Your Portfolio as a PDF or Excel File
 description: Download your family's portfolio from Arthavi as a PDF report with charts or as an Excel file, for every member or only some.
-summary: Go to **Settings → Download portfolio (PDF or Excel)**, or click **Export** on the **Transactions** page. Choose **PDF report** or **Excel**, pick the family members (or **All family**) and the assets (or **Everything**), then download. The PDF has your net worth, charts, goals and every holding, ready to print. The Excel file has a sheet for each asset.
+summary: Go to **Settings → Download portfolio (PDF or Excel)**, or click **Download portfolio** on the **Reports** page. Choose **PDF report** or **Excel**, pick the family members (or **All family**), then download. **More options** has the assets, the detail, the sort order and a password. The PDF has your net worth, charts, goals and every holding, ready to print. The Excel file has a sheet for each asset.
 category: account
 order: 41
-updated: 2026-12-26
+updated: 2026-12-28
 appPath: /profile
 keywords:
   - download portfolio
@@ -21,20 +21,24 @@ keywords:
   - pdf report with password
 steps:
   - name: Open Download portfolio
-    text: Go to **Settings** and click **Download portfolio (PDF or Excel)**. You can also click **Export** at the top of the **Transactions** page.
+    text: Go to **Settings** and click **Download portfolio (PDF or Excel)**. You can also click **Download portfolio** on the **Reports** page, or **Export** at the top of the **Transactions** page.
     shot: export-settings
   - name: Choose PDF or Excel
     text: Choose **PDF report** to read, print or share, or **Excel** to work with the numbers yourself.
     shot: export-dialog
-  - name: Choose members and assets
-    text: Under **Family members**, keep **All family** or pick the people you want. Under **What to include**, keep **Everything** or pick assets such as **Mutual Funds**, **Stocks & ETFs**, **Fixed Income**, **Gold**, **NPS**, **Insurance**, **Real Estate**, **PMS & AIF** or **Loans**. Excel also has **MF & Stock Transactions**.
+  - name: Choose members
+    text: Under **Family members**, keep **All family** or pick the people you want.
+  - name: Choose what to include
+    text: Open **More options**. Under **What to include**, keep **Everything** or pick assets such as **Mutual Funds**, **Stocks & ETFs**, **Fixed Income**, **Gold**, **NPS**, **Insurance**, **Real Estate**, **PMS & AIF** or **Loans**. Excel also has **MF & Stock Transactions**.
   - name: For a PDF, choose the detail
-    text: "**Full, every holding** is the default. **Short, summary only** keeps the first pages: totals, charts and goals. In a full report you can add fund and stock transactions for **This financial year**, **Last 1 year** or **All**. You can also set a password for the file."
+    text: "This is also under **More options**. **Full, every holding** is the default. **Short, summary only** keeps the first pages: totals, charts and goals. In a full report, **Sort holdings by** puts the holdings in order of **Value, highest first** or **Name, A to Z**. You can also add fund and stock transactions for **This financial year**, **Last 1 year** or **All**. You can also set a password for the file."
   - name: Download
-    text: Click **Download PDF** or **Download Excel**.
+    text: Click **Download PDF** or **Download Excel**. Arthavi remembers your choices for next time on this device, until you log out. The password is never remembered.
 faq:
   - q: What is in the PDF report?
     a: Net worth, total assets, loans, gain and XIRR; where your money is; the value of each family member; how your funds and stocks grew; your goals; every holding; loans, insurance and dates in the next 90 days. Parts you don't use are left out.
+  - q: How do I compare reports from two dates?
+    a: Open **More options** and choose **Name, A to Z** under **Sort holdings by** for both reports. Each list is then in name order in both.
   - q: Does the PDF show my PAN or full folio numbers?
     a: No. PAN is never printed. Folio, PRAN and policy numbers show only the last 4 characters.
   - q: I forgot the password of my PDF. Can you open it?

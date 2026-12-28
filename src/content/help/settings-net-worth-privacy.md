@@ -4,7 +4,7 @@ description: Choose what counts in your net worth, hide amounts on screen, lock 
 summary: Open **Settings**. At the top, turn **Hide amounts** on to mask rupee values on screen, and change **Theme** and **Notifications**. Under **Security**, turn on **App lock** (Face ID or fingerprint to open the app) and **Two-step login** (a code after your password). **What counts in net worth** lets you pick which asset types add up in your net worth for each profile or All Family. You also find **Personal details**, **Emails & notifications**, **Download portfolio**, **Install app**, **Help & support**, **Reset portfolio** and **Delete account** here.
 category: account
 order: 42
-updated: 2026-12-27
+updated: 2026-12-28
 appPath: /profile
 keywords:
   - settings
@@ -36,6 +36,8 @@ steps:
   - name: Install the app
     text: Click **Install app** to add Arthavi to your phone or computer like an app.
 faq:
+  - q: Where do I log out?
+    a: Tap your profile name at the top right and choose **Log out**. On a computer it is also at the bottom left, under your email address, and it is at the bottom of **Settings** too. Arthavi asks you to confirm first, so a wrong click does not log you out.
   - q: Is insurance cover counted in my net worth?
     a: No. **Family Insurance Cover** only shows your life and health cover on Home. A ULIP's fund value counts if **ULIPs** is on.
   - q: Is the net worth choice the same for every family member?
