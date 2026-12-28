@@ -4,7 +4,7 @@ description: See whether your mutual funds and stocks beat the market. Arthavi i
 summary: On **Home**, the **Performance vs Market Benchmarks** card takes your real investments in mutual funds and stocks and puts the same money, on the same dates, into an index such as the Nifty 50. It then shows your gain and XIRR next to the index's, for 1M to 15Y or ALL. You can switch the index to Nifty 100, Nifty MidCap 150, Nifty SmallCap 250 or Nifty 500.
 category: analytics
 order: 30
-updated: 2026-12-15
+updated: 2026-12-28
 appPath: /
 keywords:
   - benchmark
@@ -30,6 +30,8 @@ faq:
     a: They have no daily price history, so they can't be drawn over time. The Portfolio XIRR at the top of Home still includes them.
   - q: Why do 1Y and longer periods show the same result?
     a: Your history in Arthavi starts on your first buy date. If you imported only a holdings statement, there are no buy dates. Import your broker's tradebook or your mutual fund CAS for your real history.
+  - q: How are my stocks valued on past days?
+    a: By the shares you held that day and that day's closing price, using the trades you entered or imported. If older prices can't be loaded, the chart uses what you paid for that stretch, and **How is this calculated?** below the chart says so. Shares that came from a holdings statement count from the day you uploaded it.
   - q: What does "same cash flows" mean?
     a: Every time you invested or redeemed, Arthavi does the same in the index on that day. So the comparison is fair even if you invested at different times.
 related:
