@@ -23,7 +23,7 @@ steps:
     text: Go to **Holdings → Stocks** and click **Import Portfolio**.
     shot: import-stocks-start
   - name: "Quick option: upload a Holdings Statement"
-    text: "On the **Holdings Statement** tab, pick the family member under **Import for family member**, then drop the file in or click **Browse File (.xlsx / .csv)**. Where to download it: **Zerodha** Console → Portfolio → Holdings → Download. **Groww** Profile → Reports → Stocks Holdings Statement. **Upstox** Account → Reports → Holdings Statement. For any other broker, click **Download sample file**, fill in Symbol, Quantity and Average Price, and upload it."
+    text: "On the **Holdings Statement** tab, pick the family member under **Import for family member**, then drop the file in or click **Browse File (.xlsx / .csv)**. Where to download it: **Zerodha** Console → Portfolio → Holdings → Download. **Groww** Profile → Reports → Stocks Holdings Statement. For any other broker, click **Download sample file**, fill in Symbol, Quantity and Average Price, and upload it."
     shot: import-stocks-holdings
   - name: "Full history: upload a Tradebook"
     text: "Open the **Tradebook Orders** tab and upload your tradebook. Where to download it: **Zerodha** Console → Reports → Tradebook. **Groww** Profile → Reports → Stock Orders. **AngelOne** Reports → Tradebook. **Upstox** Account → Reports → Trade History. If Zerodha only exports one year at a time, select all the yearly files together (CSV or Excel). Arthavi reads each file, puts the trades in date order and skips any trade that appears in two files."
@@ -46,7 +46,13 @@ faq:
   - q: How do I know that all my trades are in Arthavi?
     a: "Click **Check with broker** and choose your broker's holdings file. Arthavi compares every stock and shows what differs and why. See [Check your stocks with your broker](/help/check-stocks-with-broker/)."
   - q: Can I upload Excel files?
-    a: Yes, .xlsx and .csv both work, and you can upload several files together, even a mix of both.
+    a: Yes. .xlsx, .xls and .csv all work. On the Tradebook Orders tab you can upload several files together, even a mix.
+  - q: It says my file has no average buy price.
+    a: "Some reports, such as the Upstox holdings statement, list your shares without what you paid. Without it, your profit would be wrong, so nothing is imported. Upload a report that has the average price, or add an **Average Price** column to the file. **Check with broker** works without prices."
+  - q: It says my file is a tradebook, not a holdings file.
+    a: "A tradebook lists every trade. Open the **Tradebook Orders** tab and upload it there. Your stocks were not changed."
+  - q: It says there is no buy price for some stocks after the import.
+    a: "Your broker doesn't know what you paid for shares that came from another demat account, a gift or a merger. Add the purchase price for these stocks, or their profit will look too high."
   - q: What if I upload the same tradebook twice?
     a: Nothing is added twice. Trades that are already in Arthavi show as already added and are skipped. If you made several equal trades on one day, Arthavi counts them. With three in the file and two already saved, one is added.
   - q: It says my file has more than one client code. Why?
