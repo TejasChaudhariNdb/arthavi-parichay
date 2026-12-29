@@ -24,14 +24,14 @@ const page = {
     { title: 'Several files at once', text: 'Upload multiple CSV tradebooks together, for example one per financial year, and Arthavi merges them.' },
     { title: 'Charges and STT', text: 'Record brokerage charges and STT on each buy or sell so your cost and gains reflect what you really paid.' },
     { title: 'Corporate actions', text: 'Apply bonus issues, stock splits and mergers to a holding, and split the cost correctly in a demerger.' },
-    { title: 'Demat reconciliation', text: 'Upload your broker\'s holdings file to compare it with the holdings built from trades and spot gaps, such as a missed bonus.' },
+    { title: 'Check with broker', text: 'Upload your broker\'s holdings file to compare it with the holdings built from trades and spot gaps, such as a missed bonus.' },
     { title: 'Live prices and fundamentals', text: 'Holdings are valued with current market prices, and each stock page shows key fundamentals and your trade history in it.' },
   ],
   steps: [
     { name: 'Download your tradebook', text: 'In your broker\'s reports or console, export the tradebook or trade history as CSV or Excel.' },
     { name: 'Open Stocks, then Import Tradebook', text: 'Choose the family profile the account belongs to and select the file.' },
     { name: 'Check the preview', text: 'Review the trades. Duplicates already in Arthavi are skipped.' },
-    { name: 'Save and review holdings', text: 'Arthavi builds holdings, average price, gains and XIRR. Reconcile with your demat holdings file if you like.' },
+    { name: 'Save and review holdings', text: 'Arthavi builds holdings, average price, gains and XIRR. Use Check with broker to compare them with your holdings file.' },
   ],
   sections: [
     {
@@ -57,7 +57,7 @@ const page = {
     { question: 'Can I import my Zerodha tradebook into Arthavi?', answer: 'Yes. Download the tradebook CSV from Zerodha Console and upload it under Stocks, Import Tradebook. Arthavi previews the trades before saving.' },
     { question: 'Does Arthavi accept Excel (.xlsx) tradebooks?', answer: 'Yes. Arthavi reads both CSV and .xlsx tradebooks, including Excel trade history exports from brokers such as mStock.' },
     { question: 'Will importing the same file twice create duplicates?', answer: 'No. The preview marks trades already in your account and skips them.' },
-    { question: 'How does Arthavi handle bonus shares and splits?', answer: 'You apply the bonus, split, merger or demerger to the holding and Arthavi adjusts units and cost. The demat reconciliation helps you spot any that are missing.' },
+    { question: 'How does Arthavi handle bonus shares and splits?', answer: 'You apply the bonus, split, merger or demerger to the holding and Arthavi adjusts units and cost. Check with broker helps you spot any that are missing.' },
     { question: 'Do I need to give my broker password?', answer: 'No. Arthavi never asks for broker logins. It only reads the files you upload.' },
   ],
   related: [
