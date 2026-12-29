@@ -47,6 +47,7 @@ faq:
   - q: Is there a limit?
     a: 'Your firm can make 5 ZIP files and 5 Excel files of all clients a day.'
 related:
+  - business-coming-up
   - business-firm-details-reports
   - business-manage-client
   - business-clients-your-firm-keeps
