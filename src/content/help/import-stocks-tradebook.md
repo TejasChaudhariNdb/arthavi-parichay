@@ -51,6 +51,8 @@ faq:
     a: "Some reports, such as the Upstox holdings statement, list your shares without what you paid. Without it, your profit would be wrong, so nothing is imported. Upload a report that has the average price, or add an **Average Price** column to the file. **Check with broker** works without prices."
   - q: It says my file is a tradebook, not a holdings file.
     a: "A tradebook lists every trade. Open the **Tradebook Orders** tab and upload it there. Your stocks were not changed."
+  - q: Are pledged shares counted?
+    a: "Yes. In Zerodha's holdings file, Arthavi adds the pledged shares to the available ones, because you still own them. If you uploaded a file before and pledged shares are missing, upload a new holdings file."
   - q: It says there is no buy price for some stocks after the import.
     a: "Your broker doesn't know what you paid for shares that came from another demat account, a gift or a merger. Add the purchase price for these stocks, or their profit will look too high."
   - q: What if I upload the same tradebook twice?
