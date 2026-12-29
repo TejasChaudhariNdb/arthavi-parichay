@@ -4,7 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 // Arthavi Business is a separate paid product for advisors. Arthavi for investors stays free: this page
 // says so first, and its schema has no prices (so search results for Arthavi itself keep showing "free").
 // Prices mirror the admin-managed plan catalogue (admin → Arthavi Business → Plans): update here when they change.
-const lastUpdated = '2026-12-27';
+const lastUpdated = '2026-12-29';
 // Sign-up is closed until business.arthavi.com is live, so the buttons go to the contact page.
 const APP = '/contact/';
 const seo = {
@@ -144,7 +144,7 @@ const schema = JSON.stringify({
         }).catch(function () {});
       })();
     </script>
-    <p>Enterprise adds custom limits and removes "Powered by Arthavi" from reports. <a href="/contact/">Contact us</a> for Enterprise.</p>
+    <p>Enterprise adds custom limits for clients and team members. <a href="/contact/">Contact us</a> for Enterprise.</p>
 
     <div style="text-align: center; margin: 3rem 0;">
       <a href={APP} class="btn btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem;">Contact us</a>

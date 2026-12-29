@@ -35,7 +35,7 @@ faq:
   - q: Does the client know when I download a report?
     a: 'Yes. The client sees who downloaded a report and when, for PDF and Excel.'
   - q: Can I remove "Powered by Arthavi" from reports?
-    a: 'Yes, on the Enterprise plan.'
+    a: 'No. Your brand comes first on every page, and the small "Powered by Arthavi" line stays on every plan. It tells the client which platform the report was made on.'
 related:
   - business-invite-clients
   - business-team-roles
