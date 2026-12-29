@@ -1,0 +1,45 @@
+---
+title: Make Reports for Many Clients at Once
+description: Use Reports in Arthavi Business to see which clients have data missing, upload PMS and AIF values, and make PDF or Excel reports for all clients in one ZIP.
+summary: 'In Arthavi Business, open **Reports** and choose the month. The page shows which clients are **Ready** and which have **Data missing**. Add what is missing, tap **Make reports**, choose **PDF**, **Excel** or **Both**, and tap **Make reports** again. You get one ZIP with a file for each client, and an email when it is ready. Download it within 24 hours; after that it is deleted. Arthavi doesn''t send the reports to your clients, so you send them yourself.'
+category: business
+order: 9
+updated: 2026-12-29
+appPath: /business/month-end
+keywords:
+  - bulk client reports
+  - reports for all clients
+  - client reports zip
+  - monthly report for clients
+  - upload pms aif values all clients
+  - data missing client report
+  - export all clients excel
+steps:
+  - name: See what is missing
+    text: 'Open **Reports** and choose the month at the top. Tap a client''s status to see what they still need. Mutual funds and stocks need a statement up to the last day of the month. PMS and AIF need a value from the last 7 days of the month.'
+  - name: Add it
+    text: 'Open the client and use **Manage** to add the statement. If nothing was bought or sold that month, choose **No fund transactions** or **No stock transactions** instead. This opens when the month is over. For clients who update their own portfolio, ask them to add it.'
+  - name: Upload PMS and AIF values
+    text: 'The owner or an admin can tap **Upload PMS / AIF values**, then **Download filled file**. It lists every open account of the clients your firm keeps, with its last value. Type the closing values in the yellow cells, tap **Choose file**, check what will be saved, and save. **Undo** puts the old values back for 14 days, as long as none of them was changed later.'
+  - name: Make the reports
+    text: 'Tap **Make reports**. Ready clients are already chosen; you can add or remove some. Choose **PDF**, **Excel** or **Both** and tap the button. You can close the page while the files are made.'
+  - name: Download and send
+    text: 'Under **Your files**, tap **Download** to get the ZIP. Send each client their own file, then choose **Mark as sent** in the client''s **⋮** menu on the Reports page, so your team can see what is left.'
+faq:
+  - q: Does the report show the values on the last day of the month?
+    a: 'No. It shows the newest values Arthavi has, each with its date. If you make it on the 5th, fund and stock prices are from around the 5th.'
+  - q: Can I make a report while data is missing?
+    a: 'Yes. Show **All clients** and tick the client. The report then uses older values, with their dates.'
+  - q: A client is not in the ZIP. Why?
+    a: 'If a part of a client''s data could not be loaded, that client is left out, so nobody gets half a report. The client and the reason are listed under **not included**. Tap **Try again**.'
+  - q: How do I get one list of all clients and holdings?
+    a: 'On the same page, tap **Make Excel** under **All clients in one Excel**. It has sheets for clients, members, holdings and transactions. Transactions are only there for clients your firm keeps.'
+  - q: Can a colleague download my file?
+    a: 'No. Only the person who asked for a file can see and download it. A colleague can make their own.'
+  - q: Is there a limit?
+    a: 'Your firm can make 5 ZIP files and 5 Excel files of all clients a day.'
+related:
+  - business-firm-details-reports
+  - business-manage-client
+  - business-clients-your-firm-keeps
+---

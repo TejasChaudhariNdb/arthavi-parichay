@@ -4,7 +4,7 @@ description: Invite a client from Arthavi Business with their name and mobile, s
 summary: 'In Arthavi Business, open **Clients → Add client**, enter the client''s name and mobile (email is optional) and tap **Make invite link**. Choose **English** or **हिन्दी** and tap **Open WhatsApp**: it opens their chat with a ready message. The client opens the link, creates a free Arthavi account (or logs in), picks which family members to share and agrees. They then appear as **Active** in Clients. Links work once, for 7 days. If a connected client has not added any investments yet, open them and tap **Send the steps on WhatsApp**.'
 category: business
 order: 2
-updated: 2026-12-27
+updated: 2026-12-29
 appPath: /business/clients
 keywords:
   - invite client arthavi business
@@ -28,7 +28,10 @@ faq:
     a: 'That''s fine. They can share from the account they are signed in with, or switch account.'
   - q: Do pending invitations count toward my plan?
     a: 'Yes. Invited and connected clients both count toward the number of clients in your plan. One client is one person with the family members they choose to share.'
+  - q: Add client asks for a client code. Where is the invite link?
+    a: 'Your firm can also keep clients itself, so **Add client** opens that form first. Tap **Ask them to share** at the bottom to invite a client who has, or will have, their own account. See [Add clients your firm looks after itself](/help/business-clients-your-firm-keeps/).'
 related:
+  - business-clients-your-firm-keeps
   - business-start-free-trial
   - share-portfolio-with-advisor
   - import-mutual-funds-cas
