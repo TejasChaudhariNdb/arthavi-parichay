@@ -20,7 +20,7 @@ steps:
   - name: See what is missing
     text: 'Open **Reports** and choose the month at the top. Tap a client''s status to see what they still need. Mutual funds and stocks need a statement up to the last day of the month. PMS and AIF need a value from the last 7 days of the month.'
   - name: Add it
-    text: 'Open the client and use **Manage** to add the statement. If nothing was bought or sold that month, choose **No fund transactions** or **No stock transactions** instead. This opens when the month is over. A line **Stocks differ from the broker''s file** means the last **Check with broker** in **Manage** still has open differences. It does not stop the report. For clients who update their own portfolio, ask them to add it.'
+    text: 'Open the client and use **Manage** to add the statement. For the stocks of many clients in one step, tap **Upload stocks**: see [Upload the stocks of many clients](/help/business-upload-stocks/). If nothing was bought or sold that month, choose **No fund transactions** or **No stock transactions** instead. This opens when the month is over. A line **Stocks differ from the broker''s file** means the last **Check with broker** in **Manage** still has open differences. It does not stop the report. For clients who update their own portfolio, ask them to add it.'
   - name: Upload PMS and AIF values
     text: 'The owner or an admin can tap **Upload PMS / AIF values**, then **Download filled file**. It lists every open account of the clients your firm keeps, with its last value. Type the closing values in the yellow cells, tap **Choose file**, check what will be saved, and save. **Undo** puts the old values back for 14 days, as long as none of them was changed later.'
   - name: Make the reports
@@ -47,6 +47,7 @@ faq:
   - q: Is there a limit?
     a: 'Your firm can make 5 ZIP files and 5 Excel files of all clients a day.'
 related:
+  - business-upload-stocks
   - business-send-reports
   - business-coming-up
   - business-firm-details-reports

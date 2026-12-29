@@ -31,8 +31,9 @@ faq:
   - q: Does Arthavi keep my file?
     a: 'No. We save the clients from it, plus the file name, the date and who imported it.'
   - q: Can I import funds and stocks for all clients in one file?
-    a: 'No. Add those inside each client, with **Manage**. Month-end values of PMS and AIF can come from one file for all clients; see [Reports for many clients](/help/business-client-reports/).'
+    a: 'Stocks, yes: once the clients are there, use [Upload the stocks of many clients](/help/business-upload-stocks/). Funds, no: add those inside each client, with **Manage**. Month-end values of PMS and AIF can come from one file for all clients; see [Reports for many clients](/help/business-client-reports/).'
 related:
+  - business-upload-stocks
   - business-clients-your-firm-keeps
   - business-manage-client
   - business-client-reports
