@@ -43,6 +43,8 @@ faq:
     a: Download a separate CAS for each person's PAN and upload each one to that person's own profile. If a file has several PANs, Arthavi warns you before importing, because **Import anyway** puts everyone's funds into the one profile you chose.
   - q: Can I upload an older CAS after a newer one?
     a: Yes. Arthavi adds missing old transactions to the funds you have. Funds that still had units in the older CAS but aren't in Arthavi are left out, because you may have sold them since. They are listed after the import, so tick any you still hold and add them.
+  - q: Can I import mutual funds from Excel or CSV?
+    a: "Yes, when the file has one row for each purchase and sale, with its date. Your Detailed CAS is still the better choice, because it has everything. A list of the funds you hold can't be used, because your purchase dates are not in it. If some rows can't be read, Arthavi shows which ones were left out and why."
   - q: Is there a file size limit?
     a: Yes, 15 MB. A real CAS is far smaller than that.
 related:
