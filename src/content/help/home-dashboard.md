@@ -1,10 +1,10 @@
 ---
 title: Understanding Your Arthavi Home Dashboard
-description: What each part of the Arthavi Home screen means, from total net worth, loans and XIRR to asset cards, health score, top holdings and benchmark.
-summary: Home shows your **Total Net Worth** for the profile you picked, or for **All Family**. Below it are your loans and net worth after loans, today's change, the overall gain and **Portfolio XIRR**, then a card for each asset type with its value and XIRR. Further down are the Portfolio Health Score, Top Holdings, asset allocation, market cap split, benchmark comparison, goals and Smart Insights. Click **Customize** to choose which assets count, and **Refresh** to update prices.
+description: What each part of the Arthavi Home screen means, from net worth, loans and XIRR to dates coming up, health score, top holdings and benchmark.
+summary: Home shows your **Total Net Worth** for the profile you picked, or for **All Family**. Below it are your loans and net worth after loans, today's change, the overall gain and **Portfolio XIRR**, then a card for each asset type with its value and XIRR. **Coming up** lists the dates of the next 90 days, such as FD maturities and premiums. Further down are the Portfolio Health Score, Top Holdings, asset allocation, market cap split, benchmark comparison, goals and Smart Insights. Click **Customize** to choose which assets count, and **Refresh** to update prices.
 category: getting-started
 order: 0
-updated: 2026-12-15
+updated: 2026-12-29
 appPath: /
 keywords:
   - home
@@ -19,6 +19,12 @@ keywords:
   - diversification score
   - top holdings
   - asset allocation
+  - coming up
+  - upcoming dates
+  - fd maturity reminder
+  - premium due date
+  - lock-in end date
+  - sip not in statement
 steps:
   - name: Pick whose portfolio to see
     text: Use the switcher at the top right. **All Family Portfolio** adds up everyone. Pick a name to see one person.
@@ -28,6 +34,8 @@ steps:
     shot: home-refresh
   - name: Check each asset type
     text: Cards for **Mutual Funds**, **Stocks**, **Fixed Income**, **Gold & Bullion** and your other assets show the value, today's change, total gain and XIRR. Click one to open its page.
+  - name: See what is coming up
+    text: The **Coming up** card lists dates in the next 90 days. These are FDs, bonds, NCDs and other deposits that mature, insurance premiums due, policies that end, PMS / AIF lock-ins that end and the last instalment of a SIP. Late ones come first. Click a line to open its page, or **Show all** for the full list. With **All Family** you see everyone's dates. The card is hidden when there is nothing to show.
   - name: Read the scores and charts
     text: Scroll down for the **Portfolio Health Score** (with **Diversification** and **Risk Score**, based on asset allocation and historical volatility), **Top Holdings**, your asset allocation, the market cap split, the benchmark comparison and your goals.
   - name: Choose what counts
@@ -41,6 +49,12 @@ faq:
     a: It comes from how your money is split across asset types and how much those assets have moved in the past. More equity, especially small cap, means a higher risk score.
   - q: Why doesn't Family total include my FDs?
     a: Check **Customize** (or **Settings → What counts in net worth**). An asset type that is turned off doesn't count in the total.
+  - q: A date is missing from Coming up. Why?
+    a: Only dates saved in Arthavi are used; nothing is guessed. Open the deposit, policy or PMS / AIF account and check its date. EPF is not listed because it has no fixed maturity date. Normal SIP debits are not listed either; they are on **Holdings → My SIPs**.
+  - q: What does "SIP not in your statement" mean?
+    a: You imported a CAS that runs at least 7 days past the SIP date, and it has no entry for that SIP. The debit may have failed, or the SIP may have been stopped. Check with your fund house or bank. If you stopped it yourself, tap **Stop** on **Holdings → My SIPs** and the line goes away. Arthavi checks this for monthly SIPs only.
+  - q: I paid a premium but it still shows as late. What do I do?
+    a: Open **Insurance** and mark the premium as paid. The date then moves to the next premium.
   - q: What is Portfolio XIRR?
     a: Your yearly return, which takes the date and size of every investment and withdrawal into account. It is the fairest way to compare with an FD rate or an index.
 related:
