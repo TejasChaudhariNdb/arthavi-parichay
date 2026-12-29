@@ -27,7 +27,7 @@ steps:
     text: 'On the client page, **Edit details** changes the name, code, contact details and members. The owner or an admin can also tap **Delete**. You type the client code to confirm, and the client, their members and everything you added are deleted. It can''t be undone.'
 faq:
   - q: What can the client do with their login?
-    a: 'They can see their whole portfolio and which changes your firm made. They can''t change anything unless they take over the portfolio.'
+    a: 'They can see their whole portfolio, which changes your firm made, and the reports you sent them. They can''t change anything unless they take over the portfolio.'
   - q: What happens when a client takes over?
     a: 'The portfolio then belongs to the client, and only they can change it. They choose whether your firm may still see it, and for which members. You can''t undo this yourself.'
   - q: Can I remove a client who has already logged in?
@@ -37,6 +37,7 @@ faq:
   - q: My client already uses Arthavi. Should I add them here?
     a: 'No. In **Add client**, tap **Ask them to share**. They keep their own portfolio up to date, and you can view what they share. See [Invite clients](/help/business-invite-clients/).'
 related:
+  - business-send-reports
   - business-import-clients
   - business-manage-client
   - business-invite-clients

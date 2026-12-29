@@ -1,7 +1,7 @@
 ---
 title: Make Reports for Many Clients at Once
 description: See which clients have data missing, upload PMS and AIF values, and make month-end PDF or Excel reports for all clients in one ZIP.
-summary: 'In Arthavi Business, open **Reports** and choose the month. The page shows which clients are **Ready** and which have **Data missing**. Add what is missing, tap **Make reports**, choose the values (as on the last day of the month, or the latest) and the file type, and tap **Make reports** again. You get one ZIP with a file for each client, and an email when it is ready. Download it within 24 hours; after that it is deleted. Arthavi doesn''t send the reports to your clients, so you send them yourself.'
+summary: 'In Arthavi Business, open **Reports** and choose the month. The page shows which clients are **Ready** and which have **Data missing**. Add what is missing, tap **Make reports**, choose the values (as on the last day of the month, or the latest) and the file type, and tap **Make reports** again. You get one ZIP with a file for each client, and an email when it is ready. Download it within 24 hours; after that it is deleted. To send clients a link to their report, tap **Send reports**.'
 category: business
 order: 9
 updated: 2026-12-29
@@ -25,8 +25,8 @@ steps:
     text: 'The owner or an admin can tap **Upload PMS / AIF values**, then **Download filled file**. It lists every open account of the clients your firm keeps, with its last value. Type the closing values in the yellow cells, tap **Choose file**, check what will be saved, and save. **Undo** puts the old values back for 14 days, as long as none of them was changed later.'
   - name: Make the reports
     text: 'Tap **Make reports**. Ready clients are already chosen; you can add or remove some. Under **Values**, choose the last day of the month or **Latest values**. Choose **PDF**, **Excel** or **Both** and tap the button. You can close the page while the files are made.'
-  - name: Download and send
-    text: 'Under **Your files**, tap **Download** to get the ZIP. Send each client their own file, then choose **Mark as sent** in the client''s **⋮** menu on the Reports page, so your team can see what is left.'
+  - name: Download or send
+    text: 'Under **Your files**, tap **Download** to get the ZIP. Clients with a login can get a link by email or WhatsApp: see [Send month reports](/help/business-send-reports/). If you send a file yourself, choose **Mark as sent** in the client''s **⋮** menu on the Reports page, so your team can see what is left.'
 faq:
   - q: Does the report show the values on the last day of the month?
     a: 'Yes, for clients your firm keeps. Choose **As on** the last day of the month. Funds and stocks then use the units and prices of that day, FDs and gold are worked out for that day, and PMS and AIF use the last value up to it. NPS, property, insurance and loans show the newest value with its date. Clients who update their own portfolio get **Latest values**.'
@@ -47,6 +47,7 @@ faq:
   - q: Is there a limit?
     a: 'Your firm can make 5 ZIP files and 5 Excel files of all clients a day.'
 related:
+  - business-send-reports
   - business-coming-up
   - business-firm-details-reports
   - business-manage-client
