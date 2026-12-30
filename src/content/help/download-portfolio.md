@@ -1,10 +1,10 @@
 ---
 title: How to Download Your Portfolio as a PDF or Excel File
 description: Download your family's portfolio from Arthavi as a PDF report with charts or as an Excel file, for every member or only some.
-summary: Go to **Settings → Download portfolio (PDF or Excel)**, or click **Download portfolio** on the **Reports** page. Choose **PDF report** or **Excel**, pick the family members (or **All family**), then download. **More options** has the assets, the detail, the sort order and a password. The PDF has your net worth, charts, goals and every holding, ready to print. The Excel file has a sheet for each asset.
+summary: Go to **Settings → Download portfolio (PDF or Excel)**, or click **Download portfolio** on the **Reports** page. Choose **PDF report** or **Excel**, pick the family members (or **All family**), then download. **More options** has the assets, the detail, the sort order and a password. The PDF has your net worth, charts, goals and every holding, ready to print. The Excel file has a summary and a sheet for each asset.
 category: account
 order: 41
-updated: 2026-12-28
+updated: 2026-12-30
 appPath: /profile
 keywords:
   - download portfolio
@@ -37,6 +37,8 @@ steps:
 faq:
   - q: What is in the PDF report?
     a: Net worth, total assets, loans, gain and XIRR; where your money is; the value of each family member; how your funds and stocks grew; your goals; every holding; loans, insurance and dates in the next 90 days. Parts you don't use are left out.
+  - q: What is in the Excel file?
+    a: The first sheet, **Summary**, shows each asset class with invested amount, current value, gain, XIRR and share, your loans and net worth, the value of each member, and a chart. After it comes one sheet for each asset you hold, and your fund and stock transactions with charges and STT where they are known. Every sheet has filters, and dates and amounts you can sort and add.
   - q: How do I compare reports from two dates?
     a: Open **More options** and choose **Name, A to Z** under **Sort holdings by** for both reports. Each list is then in name order in both.
   - q: Does the PDF show my PAN or full folio numbers?
