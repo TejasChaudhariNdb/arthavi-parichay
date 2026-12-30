@@ -4,7 +4,7 @@ description: Record stock dividends, REIT and InvIT payouts, bonus issues, split
 summary: On **Holdings → Stocks**, click **Bonus, Split & more**. Choose **Payout** for a dividend, REIT or InvIT payout and enter the stock, date and amount received. Choose **Bonus Shares**, **Stock Split** or **Demerger** for corporate actions, and **Demat Sync** to match your demat balance. Your dividends for the year appear under **Reports → Dividend income**.
 category: holdings
 order: 21
-updated: 2026-12-15
+updated: 2026-12-30
 appPath: /holdings/stocks
 keywords:
   - dividend
@@ -29,10 +29,12 @@ steps:
     text: Choose **Payout (Dividend, REIT, InvIT)**. Enter the **Stock Symbol**, **Date received** and **Amount received (₹)**, add a note if you like, and click **Record Corporate Action**.
     shot: corporate-action-payout
   - name: Record a bonus, split or demerger
-    text: "For **Bonus Shares**, enter the symbol, the ratio (for example 1:2), the record or ex-date and the shares credited. Bonus shares come at zero cost, so your average price drops. For a **Stock Split**, enter the ratio. A **Demerger** moves part of the cost to the new company."
+    text: "For **Bonus Shares**, enter the symbol, the ratio (for example 1:2), the record or ex-date and the shares credited. Bonus shares come at zero cost, so your average price drops. For a **Stock Split**, enter the ratio. For a **Demerger**, type the new company's name or symbol and pick it from the list, then enter the shares you received and the cost %. It moves that part of the cost to the new company."
   - name: See your dividend income
     text: Go to **Reports** and scroll to **Dividend income**. It lists each stock, the family member who owns it, the number of payouts, the last date received and the total for the year.
 faq:
+  - q: How do I record a demerger into several new companies?
+    a: Add one **Demerger** entry for each new company, all with the same date. Enter the cost % the company announced for each one. With the same date, every % is taken from your original cost.
   - q: Is a dividend the same as a corporate action in Arthavi?
     a: Both are recorded in the same dialog, but a dividend (Payout) is cash you received and doesn't change your shares. Bonus, split and demerger change your quantity or cost.
   - q: Why are my bonus shares missing after a tradebook import?
