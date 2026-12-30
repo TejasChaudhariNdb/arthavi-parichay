@@ -36,7 +36,9 @@ faq:
   - q: Can the AI change my portfolio, add a transaction or send me an email?
     a: No. It can read your portfolio and answer questions, but it can't add, edit or delete anything, or send emails. Use the app pages for that.
   - q: Can it help with capital gains tax?
-    a: Yes, for mutual funds. Ask things like "which units can I sell tax-free this year" or "show my unrealised gains". It splits each fund into long-term and short-term units, shows how much of the ₹1.25 lakh equity LTCG exemption is left this financial year, and how many units fit in it. It also gives fund-wise XIRR. For stocks and PMS, open **Reports**, which shows their capital gains for each financial year. The figures are estimates before cess and surcharge.
+    a: Yes. For funds and stocks you sold, it shows the gain of each sale since the last financial year began, your sales per month and the estimated tax of this year's sales together. For funds you still hold, ask things like "which units can I sell tax-free this year" or "are my ELSS units free". It splits each fund into long-term and short-term units, shows how much of the ₹1.25 lakh equity LTCG exemption is left this financial year, and how many units fit in it. It also gives fund-wise XIRR. For PMS, older years and Schedule 112A, open **Reports**. The figures are estimates before cess and surcharge.
+  - q: Does it know my goals, today's change and each family member's total?
+    a: Yes. Ask "am I on track for my house goal", "how much did I gain today" or "give me the total of each member". It uses the same figures as Home and Goals. Today's change covers mutual funds and stocks, because other assets have no daily price.
   - q: Can the AI search the web?
     a: Yes. Ask about the latest repo rate, gold price, market news or a fund's expense ratio, and it searches the web and names its source. Web figures can be out of date, so check the source before you act.
   - q: Is its advice a recommendation to buy or sell?
