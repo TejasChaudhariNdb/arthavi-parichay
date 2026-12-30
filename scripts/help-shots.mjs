@@ -54,7 +54,10 @@ export const SHOTS = [
   { id: 'transactions-page', path: '/activity' },
   { id: 'goals-page', path: '/goals' },
   { id: 'goals-add', path: '/goals', before: `await __h.click('New goal', 'button');` },
-  { id: 'reports-page', path: '/reports' },
+  // reports-page, tax-pack, gold-page and gold-add: the demo has no sales, silver or gold ETFs, so these were taken
+  // from a local app with a made-up family (2026-12-30). Taken from the demo they would be nearly empty.
+  { id: 'reports-page', path: '/reports', before: `await __h.click('FY 2026-27', 'button'); await __h.click('FY 2025-26', '[role=option]');` },
+  { id: 'tax-pack', path: '/reports', before: `await __h.click('FY 2026-27', 'button'); await __h.click('FY 2025-26', '[role=option]'); await __h.sleep(2500); await __h.click('Tax pack', 'button'); await __h.sleep(2000); await __h.click('Self', '[role=dialog] button, button[aria-pressed]');` },
   { id: 'suggestions-page', path: '/suggestions' },
   { id: 'settings-top', path: '/profile' },
 ];

@@ -1,7 +1,7 @@
 ---
 title: Capital Gains Tax Report for ITR (Schedule 112A)
 description: See short and long-term capital gains on your mutual funds, stocks and PMS for any financial year, the estimated tax, and download Schedule 112A for the ITR.
-summary: Open **Reports**. Pick the **Financial year**, the **Investments** (funds, stocks, PMS) and **Your slab**. Arthavi matches every sale to its purchase (FIFO) and shows short-term and long-term gains, losses set off and the estimated tax. Download **Schedule 112A** (ready for the ITR portal upload), **All trades (Schedule CG)**, and the lot-wise **Long-term statement** and **Short-term statement** as CSV. It also shows interest income (FDs, bonds, SGBs, PPF/EPF) with **Download Interest CSV**, and dividend income for the year.
+summary: Open **Reports**. Pick the **Financial year**, the **Investments** (funds, stocks, PMS) and **Your slab**. Arthavi matches every sale to its purchase (FIFO) and shows short-term and long-term gains, losses set off and the estimated tax. Download **Schedule 112A** (ready for the ITR portal upload), **All trades (Schedule CG)**, and the lot-wise **Long-term statement** and **Short-term statement** as CSV. It also shows interest income (FDs, bonds, SGBs, PPF/EPF) with **Download Interest CSV**, and dividend income for the year. **Tax pack** puts one person's year in one PDF or Excel file for their CA.
 category: analytics
 order: 32
 updated: 2026-12-30
@@ -25,6 +25,10 @@ keywords:
   - buyback
   - sovereign gold bond
   - unlisted shares
+  - tax pack
+  - file for my ca
+  - carry forward loss
+  - losses from earlier years
 steps:
   - name: Open the tax report
     text: Click **Reports** in the sidebar to open the **Tax report**. Choose the **Financial year**, what to include under **Investments** (**All (funds, stocks, PMS)**, **Mutual funds**, **Stocks** or **PMS & AIF**) and **Your slab**.
@@ -39,7 +43,18 @@ steps:
     text: Search the sales list by fund, stock or ISIN. Click edit on a sale to correct its cost. Better still, import your full CAS from your first purchase.
   - name: Download for your ITR
     text: Download **Schedule 112A**, **All trades (Schedule CG)**, **Long-term statement** or **Short-term statement** as CSV, for the ITR portal or your CA.
+  - name: Download the tax pack for your CA
+    text: Pick one **Financial year** and click **Tax pack**. Choose the person. The window says **Ready**, or **Not final** with what is missing. Type any **Losses from earlier years**, pick **PDF** or **Excel, with Schedule 112A**, and click **Download**.
+    shot: tax-pack
 faq:
+  - q: What is in the tax pack?
+    a: "One person's year in one file: gains and how the tax is worked out, every sale, interest with TDS, dividends, and PMS and AIF gains. The Excel file also has Schedule 112A, and a list of the sales left out of it. A PDF can have a password. Family members with the same PAN get one file together."
+  - q: What does "Not final" mean?
+    a: Something the tax needs is missing or not sure, for example a sale without a known purchase, or a CAS that ends before 31 March. The window lists what to fix. You can still download the file, but every page says **NOT FINAL**. Don't file from it yet. **Ready** means Arthavi found nothing missing. It doesn't mean a CA has checked it.
+  - q: How do I add losses from earlier years?
+    a: Open **Tax pack**, choose the person and type the short-term and long-term losses that were still unused on 1 April. You find them in Schedule CFL of your last tax return. They are used after this year's own losses, short-term losses against any gain and long-term losses only against long-term gains. They count for 8 years, if you filed on time. Type them for each financial year. The tax on the page counts them when **Investments** is set to **All (funds, stocks, PMS)**.
+  - q: I am an NRI, or this is an HUF or company. Can I use it?
+    a: Tick **Files as an NRI, HUF or company** in the **Tax pack** window. Other tax rules apply, so the file lists the sales without a tax estimate.
   - q: Why is a sale marked "Purchase not known, not counted"?
     a: Arthavi has no purchase that matches it, usually because the CAS or tradebook doesn't go back far enough. The sale is shown but left out of the tax, because a guessed cost can make the tax far too high or too low. Import your full history. You can also tick **Count them with an estimated cost** under **Check before filing**.
   - q: Which sales are left out of the Schedule 112A file?
@@ -55,7 +70,7 @@ faq:
   - q: How does tax work for All Family?
     a: Tax is worked out for each member separately and then added. Holdings saved without a member count only for your main profile.
   - q: Is the estimated tax exact?
-    a: No. It leaves out losses from earlier years, the 4% cess, surcharge, the rebate and your basic exemption, and gains taxed at your slab rate need your slab to be set. A minor child's gains may count as a parent's income. No CA has checked the figures, so check with yours before filing.
+    a: No. It leaves out the 4% cess, surcharge, the rebate and your basic exemption, and gains taxed at your slab rate need your slab to be set. Losses from earlier years count only if you type them in the **Tax pack** window. A minor child's gains may count as a parent's income. No CA has checked the figures, so check with yours before filing.
   - q: Does it include PMS and AIF gains?
     a: Yes, the yearly STCG and LTCG you enter on each PMS or AIF card. PMS gains are taxed like shares. For FY 2024-25 you can type the part from before 23 Jul 2024, when the rates were lower. Category III AIFs are left out because the fund normally pays the tax. Category I and II AIFs are taxed at your slab, and at 12.5% for long-term gains. You can change this for each one. See [PMS and AIF](/help/track-pms-aif/).
   - q: Can it tell me which units to sell to stay under the ₹1.25 lakh LTCG exemption?
