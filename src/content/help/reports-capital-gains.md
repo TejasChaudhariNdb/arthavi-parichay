@@ -22,6 +22,9 @@ keywords:
   - dividend income
   - gold etf
   - fund type
+  - buyback
+  - sovereign gold bond
+  - unlisted shares
 steps:
   - name: Open the tax report
     text: Click **Reports** in the sidebar to open the **Tax report**. Choose the **Financial year**, what to include under **Investments** (**All (funds, stocks, PMS)**, **Mutual funds**, **Stocks** or **PMS & AIF**) and **Your slab**.
@@ -29,26 +32,32 @@ steps:
   - name: Read the summary
     text: The top shows **Estimated tax**, **Short-term gains**, **Long-term gains** and **Profit / loss**. **How your tax is worked out** explains each step, and **By investment type** splits it up.
   - name: Check before filing
-    text: Read the **Check before filing** box. It lists sales marked **Cost estimated** (no matching purchase in Arthavi), sales of units bought before 1 Feb 2018 with no 31 Jan 2018 price, older debt sales that use indexed cost, and funds marked **Check fund type**. It also says how many sales are left out of the **Schedule 112A** file, so you can add them yourself.
+    text: Read the **Check before filing** box. It lists sales with no matching purchase in Arthavi, sales of units bought before 1 Feb 2018 with no 31 Jan 2018 price, older debt sales that use indexed cost, and funds marked **Check fund type**. It also says how many sales are left out of the **Schedule 112A** file, so you can add them yourself.
+  - name: Choose how something is taxed
+    text: Tap the type next to a sale, for example **Stock · Equity**. Pick another type, or tick **The company bought these shares back**. For a PMS or AIF, tap **Change how it is taxed** under **PMS & AIF gains**. The tax is worked out again. Pick **Automatic** to go back to Arthavi's rule.
   - name: Fix a sale
     text: Search the sales list by fund, stock or ISIN. Click edit on a sale to correct its cost. Better still, import your full CAS from your first purchase.
   - name: Download for your ITR
     text: Download **Schedule 112A**, **All trades (Schedule CG)**, **Long-term statement** or **Short-term statement** as CSV, for the ITR portal or your CA.
 faq:
-  - q: Why is a sale marked "Cost estimated"?
-    a: Arthavi has no purchase that matches it, usually because the CAS doesn't go back far enough. It uses your average cost instead. Import a CAS from before your first purchase, or edit the sale.
+  - q: Why is a sale marked "Purchase not known, not counted"?
+    a: Arthavi has no purchase that matches it, usually because the CAS or tradebook doesn't go back far enough. The sale is shown but left out of the tax, because a guessed cost can make the tax far too high or too low. Import your full history. You can also tick **Count them with an estimated cost** under **Check before filing**.
   - q: Which sales are left out of the Schedule 112A file?
     a: Long-term equity sales where Arthavi doesn't know the purchase, the price of 31 Jan 2018 or the original cost of a gift. A wrong figure in a filing is worse than a missing one. **Check before filing** shows how many there are.
   - q: How does Arthavi decide if a fund counts as equity or debt for tax?
-    a: From the fund's official AMFI category, and from its name if the fund isn't in AMFI's list. Balanced advantage, multi asset, retirement and children's funds can count as either. Arthavi treats most of them as equity and marks them **Check fund type**. Compare those with the fund house's capital gains statement.
+    a: From the fund's official AMFI category, and from its name if the fund isn't in AMFI's list. Balanced advantage, multi asset, retirement and children's funds can count as either. Arthavi treats most of them as equity and marks them **Check fund type**. Compare those with the fund house's capital gains statement, then tap the type to change it. Your choice counts for all sales of that fund by that member.
+  - q: How are buybacks taxed?
+    a: "Tick **The company bought these shares back** on the sale. If the sale was from 5 Jul 2019 to 30 Sep 2024, you pay no tax on it, because the company paid. From 1 Oct 2024 to 31 Mar 2026, the full amount is a dividend at your slab and your cost is a capital loss. From 1 Apr 2026 it is taxed like a normal sale. The dates before October 2024 are for listed companies."
+  - q: How are sovereign gold bonds, REITs and unlisted shares treated?
+    a: Gold bonds sold on the exchange are long term after 12 months, at 12.5%. Don't count a bond that RBI repaid to you at the end of its term as a sale, as that is tax free for the person who held it. REITs and InvITs are taxed like shares. Arthavi can't see that a share is unlisted, so tap its type and pick **Unlisted shares** (long term after 24 months, no ₹1.25 lakh limit).
   - q: How are gold, silver and international ETFs treated?
     a: As listed, non-equity units. If sold from 23 Jul 2024, Arthavi counts them as long term after 12 months, at 12.5%. Gold funds and funds of funds need 24 months. Units bought from 1 Apr 2023 and sold before 1 Apr 2025 are counted at your slab rate. This is an estimate, so ask your CA.
   - q: How does tax work for All Family?
     a: Tax is worked out for each member separately and then added. Holdings saved without a member count only for your main profile.
   - q: Is the estimated tax exact?
-    a: No. It leaves out the 4% cess and surcharge, and gains taxed at your slab rate need your slab to be set. Check with your CA before filing.
+    a: No. It leaves out losses from earlier years, the 4% cess, surcharge, the rebate and your basic exemption, and gains taxed at your slab rate need your slab to be set. A minor child's gains may count as a parent's income. No CA has checked the figures, so check with yours before filing.
   - q: Does it include PMS and AIF gains?
-    a: Yes, the yearly STCG and LTCG you enter on each PMS or AIF card. See [PMS and AIF](/help/track-pms-aif/).
+    a: Yes, the yearly STCG and LTCG you enter on each PMS or AIF card. PMS gains are taxed like shares. For FY 2024-25 you can type the part from before 23 Jul 2024, when the rates were lower. Category III AIFs are left out because the fund normally pays the tax. Category I and II AIFs are taxed at your slab, and at 12.5% for long-term gains. You can change this for each one. See [PMS and AIF](/help/track-pms-aif/).
   - q: Can it tell me which units to sell to stay under the ₹1.25 lakh LTCG exemption?
     a: The report covers sales you already made. Ask **Arthavi AI** to work out unrealised gains on units held over a year.
 related:
