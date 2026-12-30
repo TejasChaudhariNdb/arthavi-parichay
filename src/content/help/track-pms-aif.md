@@ -4,7 +4,7 @@ description: Add a PMS or AIF (Category I, II or III) to Arthavi by hand or from
 summary: Go to **Holdings → PMS & AIF** and click **Add PMS / AIF**. Enter the portfolio or fund manager, the strategy or scheme, the amount invested and date, and the current value from your latest statement. Add later top-ups, capital calls, withdrawals and distributions, so the XIRR is right. When new statements come, click **Update values** to type all the new values on one screen, or **Import** to upload them from an Excel file. If you don't know the amount invested, tick **I don't know the amount invested** and gain is counted from the first value.
 category: holdings
 order: 28
-updated: 2026-12-26
+updated: 2026-12-30
 appPath: /holdings/pms-aif
 keywords:
   - pms
@@ -44,7 +44,7 @@ steps:
   - name: See or correct old values
     text: On the investment card, click **Value history** to see the value on each statement date. Use the bin icon to remove a wrong one.
   - name: Record capital gains
-    text: On the investment card, click **Capital gains (STCG / LTCG)** and enter the yearly figures from your PMS tax statement. They count on the tax report.
+    text: On the investment card, click **Capital gains (STCG / LTCG)** and enter the yearly figures from your PMS tax statement. They count on the tax report. If the investment has no member, they count for your main profile only.
 faq:
   - q: Does the value update on its own?
     a: No. PMS and AIF values come from your statements. Click **Update values** when a new statement arrives.
